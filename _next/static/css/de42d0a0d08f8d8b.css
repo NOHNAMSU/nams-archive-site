@@ -1437,3 +1437,37 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
     transform: translateY(-2px);
   }
 }
+
+
+/* Equal visible letter height at the 1920px reference viewport. */
+@media (min-width: 900px) {
+  .redesigned-main {
+    grid-template-rows:
+      minmax(min(9.635417vw, 185px), max-content)
+      min(13.541667vw, 260px)
+      min(6.875vw, 132px)
+      min(11.302083vw, 217px);
+  }
+
+  .redesigned-main > .redesigned-main__design {
+    width: min(58.811vw, 1129.2px);
+  }
+
+  .redesigned-main > .redesigned-main__builder {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: min(1.25vw, 24px);
+  }
+
+  .redesigned-main__builder > .redesigned-main__ampersand {
+    flex: 0 0 min(6.64vw, 127.25px);
+    width: min(6.64vw, 127.25px);
+  }
+
+  .redesigned-main__builder > svg:not(.redesigned-main__ampersand) {
+    flex: 0 0 min(69.419vw, 1332.85px);
+    width: min(69.419vw, 1332.85px);
+  }
+}
