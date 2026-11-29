@@ -1211,13 +1211,15 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 .redesigned-main {
   --main-grid-gap: 24px;
   --main-line-columns: 6;
+  /* One type scale drives both outlined words and the desktop row rhythm. */
+  --main-type-size: min(11.197916667vw, 215px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows:
     minmax(min(9.635417vw, 185px), max-content)
-    min(13.541667vw, 260px)
-    min(6.875vw, 132px)
-    min(7.552083vw, 145px);
+    calc(var(--main-type-size) * 260 / 215)
+    calc(var(--main-type-size) * 132 / 215)
+    calc(var(--main-type-size) * 145 / 215);
   column-gap: var(--main-grid-gap);
   row-gap: 0;
   align-content: start;
@@ -1247,7 +1249,7 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 
 .redesigned-main > .redesigned-main__design {
   grid-area: 2 / 1 / 3 / 8;
-  width: min(40vw, 768px);
+  width: calc(var(--main-type-size) * 768 / 215);
 }
 
 /* Account for transparent SVG padding so the drawn letters meet the grid edges. */
@@ -1292,7 +1294,11 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 .redesigned-main__builder > svg:not(.redesigned-main__ampersand) {
   grid-area: 1 / 2 / 2 / -1;
   justify-self: end;
-  width: min(46.510416667vw, 893px);
+  width: calc(var(--main-type-size) * 893 / 215);
+  /* Match DESIGN's ink height while keeping the original tracking and baseline.
+     The baseline lies 144 units down the 146-unit BUILDER viewBox. */
+  transform-origin: right calc(100% * 144 / 146);
+  scale: 1 calc(146.2 / 144.05);
   transform: translate(min(.3125vw, 6px), min(.052083333vw, 1px));
 }
 
