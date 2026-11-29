@@ -1,4 +1,4 @@
-(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[220],{1487:(e,t,a)=>{"use strict";a.d(t,{dt:()=>r,eP:()=>o,t1:()=>l});let r=[{id:"gentlemonster-pocket",title:"포켓 X 젠틀 몬스터",categories:["uiux","web"],categoryLabel:"UI/UX",year:2026,image:"/assets/projects/gentlemonster-pocket/motion-poster.webp",workImage:"/assets/projects/work/pocket-device-mockup-1600.webp",workImageSrcSet:"/assets/projects/work/pocket-device-mockup-960.webp 960w, /assets/projects/work/pocket-device-mockup-1600.webp 1600w",poster:"/assets/projects/gentlemonster-pocket/motion-poster.webp",video:"/assets/projects/gentlemonster-pocket/persona-lab-1920x1080.mp4",slug:"gentlemonster-pocket",status:"published",summary:"POCKET COLLECTION을 중심으로 구성한 웹 리디자인과 모션 쇼잉입니다."},{id:"for-me",title:"FOR ME",categories:["uiux"],categoryLabel:"UI/UX",year:2026,image:"/assets/projects/for-me-cover-20261022.webp",workImage:"/assets/projects/work/for-me-device-mockup-1600.webp",workImageSrcSet:"/assets/projects/work/for-me-device-mockup-960.webp 960w, /assets/projects/work/for-me-device-mockup-1600.webp 1600w",externalUrl:"https://for-me-c67.pages.dev/",status:"published",summary:"내 옷과 하루의 상황을 연결하는 스마트 드레싱 UIUX 프로젝트입니다."},{id:"yohji-yamamoto-redesign",title:"요지 야마모토 리디자인",categories:["uiux"],categoryLabel:"UI/UX",year:null,image:null,summary:null,status:"draft"},{id:"sky-garden",title:"하늘정원",categories:["3d"],categoryLabel:"3D",year:null,image:null,summary:null,status:"draft"},{id:"pop-ing",title:"POP-ING",categories:["uiux","3d"],categoryLabel:"UI/UX / 3D",year:null,image:null,summary:null,status:"draft"},{id:"ten-storytelling",title:"10 Storytelling",categories:["uiux"],categoryLabel:"UI/UX",year:null,image:null,summary:null,status:"draft"}],o=[{id:"all",label:"All"},{id:"uiux",label:"UI/UX"},{id:"web",label:"Web"},{id:"branding",label:"Branding"},{id:"3d",label:"3D"}];function l(e){var t;return null!=(t=r.find(t=>t.id===e))?t:r[0]}},2865:(e,t,a)=>{"use strict";a.d(t,{ProjectSelectionProvider:()=>n,v:()=>c});var r=a(5155),o=a(2115),l=a(63),s=a(1487);let i=(0,o.createContext)(null);function n(e){let{children:t}=e,a=(0,l.useRouter)(),n=(0,l.usePathname)(),[c,u]=(0,o.useState)(s.dt[0].id),[d,m]=(0,o.useState)("all"),[p,b]=(0,o.useState)("latest");(0,o.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.search);if(u((0,s.t1)(e.get("project")).id),"/work"===window.location.pathname){let t=e.get("category");m(s.eP.some(e=>e.id===t)?t:"all"),b("original"===e.get("order")?"original":"latest")}}return e(),window.addEventListener("popstate",e),()=>window.removeEventListener("popstate",e)},[n]);let h=(0,o.useCallback)((e,t,a)=>{let r=new URL(window.location.href);t===a?r.searchParams.delete(e):r.searchParams.set(e,t),r.href!==window.location.href&&window.history.pushState({},"",r)},[]),_=(0,o.useCallback)((e,t)=>{let r=(0,s.t1)(e);u(r.id),t?a.push("".concat(t,"?").concat(new URLSearchParams({project:r.id}))):h("project",r.id)},[a,h]),g=(0,o.useCallback)(e=>{let t=(0,s.t1)(e);u(t.id);let a=new URL(window.location.href);a.searchParams.set("project",t.id),window.history.replaceState(window.history.state,"",a)},[]),w=(0,o.useCallback)(e=>{m(e),h("category",e,"all")},[h]),f=(0,o.useCallback)(e=>{b(e),h("order",e,"latest")},[h]),y=(0,o.useCallback)(e=>{let t=new URLSearchParams({project:c});return"/work"===e&&("all"!==d&&t.set("category",d),"latest"!==p&&t.set("order",p)),"".concat(e,"?").concat(t)},[c,d,p]),v=(0,o.useMemo)(()=>({project:(0,s.t1)(c),category:d,order:p,selectProject:_,rememberProject:g,setCategory:w,setOrder:f,hrefFor:y}),[c,d,p,_,g,w,f,y]);return(0,r.jsx)(i.Provider,{value:v,children:t})}function c(){let e=(0,o.useContext)(i);if(!e)throw Error("ProjectSelectionProvider is required");return e}},4350:(e,t,a)=>{Promise.resolve().then(a.t.bind(a,4579,23)),Promise.resolve().then(a.bind(a,5399))},4579:e=>{e.exports={about:"about_about__DwoMu",content:"about_content__KbPak",summary:"about_summary__RX1HU",principles:"about_principles__m08XB",facts:"about_facts__YN7_F",portrait:"about_portrait__F4fgu",appear:"about_appear__tFifC",eyebrow:"about_eyebrow__D5WoY",identity:"about_identity__DjeT4",role:"about_role__YG1aI",headline:"about_headline__54v_v",introduction:"about_introduction___o20R",principle:"about_principle__qnJPp",tools:"about_tools__uznYr",education:"about_education__vy8h0",period:"about_period__T_bSZ"}},5399:(e,t,a)=>{var module={exports:{}};var exports=module.exports;function require(name){if(name==="react")return a(2115);if(name==="react/jsx-runtime")return a(5155);if(name==="nams-selection")return{useProjectSelection:a(2865).v};if(name==="nams-projects")return{projects:a(1487).dt};if(name==="nams-navigation")return{usePathname:a(63).usePathname};if(name==="nams-link")return a.n(a(2619))();throw Error("Unexpected dependency: "+name)}
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[246],{1487:(e,t,a)=>{"use strict";a.d(t,{dt:()=>r,eP:()=>l,t1:()=>s});let r=[{id:"gentlemonster-pocket",title:"포켓 X 젠틀 몬스터",categories:["uiux","web"],categoryLabel:"UI/UX",year:2026,image:"/assets/projects/gentlemonster-pocket/motion-poster.webp",workImage:"/assets/projects/work/pocket-device-mockup-1600.webp",workImageSrcSet:"/assets/projects/work/pocket-device-mockup-960.webp 960w, /assets/projects/work/pocket-device-mockup-1600.webp 1600w",poster:"/assets/projects/gentlemonster-pocket/motion-poster.webp",video:"/assets/projects/gentlemonster-pocket/persona-lab-1920x1080.mp4",slug:"gentlemonster-pocket",status:"published",summary:"POCKET COLLECTION을 중심으로 구성한 웹 리디자인과 모션 쇼잉입니다."},{id:"for-me",title:"FOR ME",categories:["uiux"],categoryLabel:"UI/UX",year:2026,image:"/assets/projects/for-me-cover-20261022.webp",workImage:"/assets/projects/work/for-me-device-mockup-1600.webp",workImageSrcSet:"/assets/projects/work/for-me-device-mockup-960.webp 960w, /assets/projects/work/for-me-device-mockup-1600.webp 1600w",externalUrl:"https://for-me-c67.pages.dev/",status:"published",summary:"내 옷과 하루의 상황을 연결하는 스마트 드레싱 UIUX 프로젝트입니다."},{id:"yohji-yamamoto-redesign",title:"요지 야마모토 리디자인",categories:["uiux"],categoryLabel:"UI/UX",year:null,image:null,summary:null,status:"draft"},{id:"sky-garden",title:"하늘정원",categories:["3d"],categoryLabel:"3D",year:null,image:null,summary:null,status:"draft"},{id:"pop-ing",title:"POP-ING",categories:["uiux","3d"],categoryLabel:"UI/UX / 3D",year:null,image:null,summary:null,status:"draft"},{id:"ten-storytelling",title:"10 Storytelling",categories:["uiux"],categoryLabel:"UI/UX",year:null,image:null,summary:null,status:"draft"}],l=[{id:"all",label:"All"},{id:"uiux",label:"UI/UX"},{id:"web",label:"Web"},{id:"branding",label:"Branding"},{id:"3d",label:"3D"}];function s(e){var t;return null!=(t=r.find(t=>t.id===e))?t:r[0]}},2865:(e,t,a)=>{"use strict";a.d(t,{ProjectSelectionProvider:()=>o,v:()=>c});var r=a(5155),l=a(2115),s=a(63),i=a(1487);let n=(0,l.createContext)(null);function o(e){let{children:t}=e,a=(0,s.useRouter)(),o=(0,s.usePathname)(),[c,d]=(0,l.useState)(i.dt[0].id),[u,h]=(0,l.useState)("all"),[m,p]=(0,l.useState)("latest");(0,l.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.search);if(d((0,i.t1)(e.get("project")).id),"/work"===window.location.pathname){let t=e.get("category");h(i.eP.some(e=>e.id===t)?t:"all"),p("original"===e.get("order")?"original":"latest")}}return e(),window.addEventListener("popstate",e),()=>window.removeEventListener("popstate",e)},[o]);let g=(0,l.useCallback)((e,t,a)=>{let r=new URL(window.location.href);t===a?r.searchParams.delete(e):r.searchParams.set(e,t),r.href!==window.location.href&&window.history.pushState({},"",r)},[]),j=(0,l.useCallback)((e,t)=>{let r=(0,i.t1)(e);d(r.id),t?a.push("".concat(t,"?").concat(new URLSearchParams({project:r.id}))):g("project",r.id)},[a,g]),b=(0,l.useCallback)(e=>{let t=(0,i.t1)(e);d(t.id);let a=new URL(window.location.href);a.searchParams.set("project",t.id),window.history.replaceState(window.history.state,"",a)},[]),x=(0,l.useCallback)(e=>{h(e),g("category",e,"all")},[g]),v=(0,l.useCallback)(e=>{p(e),g("order",e,"latest")},[g]),f=(0,l.useCallback)(e=>{let t=new URLSearchParams({project:c});return"/work"===e&&("all"!==u&&t.set("category",u),"latest"!==m&&t.set("order",m)),"".concat(e,"?").concat(t)},[c,u,m]),w=(0,l.useMemo)(()=>({project:(0,i.t1)(c),category:u,order:m,selectProject:j,rememberProject:b,setCategory:x,setOrder:v,hrefFor:f}),[c,u,m,j,b,x,v,f]);return(0,r.jsx)(n.Provider,{value:w,children:t})}function c(){let e=(0,l.useContext)(n);if(!e)throw Error("ProjectSelectionProvider is required");return e}},4385:(e,t,a)=>{"use strict";a.d(t,{WorkGallery:()=>u});var r=a(5155),l=a(2619),s=a.n(l),i=a(1487),n=a(8435),o=a(7114),c=a(6715),d=a(2865);function u(){let{project:e,category:t,order:a,selectProject:l,rememberProject:u,setCategory:h,setOrder:m}=(0,d.v)(),p=i.dt.filter(e=>"all"===t||e.categories.includes(t)),g="latest"===a?[...p].sort((e,t)=>{var a,r;return(null!=(a=t.year)?a:0)-(null!=(r=e.year)?r:0)}):p;return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsxs)("div",{className:"work-heading",children:[(0,r.jsxs)("div",{children:[(0,r.jsx)("p",{className:"eyebrow",children:"02 / SELECTED WORK"}),(0,r.jsx)("h1",{children:"작업물"})]}),(0,r.jsxs)("div",{className:"project-filters","aria-label":"프로젝트 분류",children:[i.eP.map(e=>(0,r.jsx)("button",{type:"button","aria-pressed":e.id===t,onClick:()=>h(e.id),children:e.label},e.id)),(0,r.jsx)("span",{className:"filter-separator"}),(0,r.jsxs)("select",{"aria-label":"프로젝트 정렬",value:a,onChange:e=>m("latest"===e.target.value?"latest":"original"),children:[(0,r.jsx)("option",{value:"latest",children:"Latest"}),(0,r.jsx)("option",{value:"original",children:"원본순"})]})]})]}),(0,r.jsxs)("p",{className:"sr-only",role:"status",children:[g.length,"개 프로젝트"]}),(0,r.jsx)("div",{className:"project-grid",children:g.map(t=>{let a=(0,n.X)(t);return(0,r.jsxs)("article",{className:"project-card","data-project-id":t.id,"data-selected":t.id===e.id,children:[a?(0,r.jsxs)(s(),{className:"project-card-media",href:a,onClick:()=>u(t.id),"aria-label":"".concat(t.title," 쇼잉 열기"),children:[(0,r.jsx)(c.G,{project:t},t.id),(0,r.jsx)("span",{className:"card-selection-label",children:"프로젝트 보기"})]}):(0,r.jsxs)("button",{type:"button",className:"project-card-media","aria-label":"".concat(t.title," 미디어 보기"),onClick:()=>l(t.id,"/"),children:[(0,r.jsx)(c.G,{project:t},t.id),(0,r.jsx)("span",{className:"card-selection-label",children:"미디어 준비 중"})]}),(0,r.jsxs)("div",{className:"project-card-caption",children:[(0,r.jsx)("h2",{children:(0,r.jsx)("button",{type:"button",className:"project-title-select","aria-label":"".concat(t.title," Main에서 보기"),onClick:()=>l(t.id,"/"),children:t.title})}),(0,r.jsx)("span",{className:"category-chip",children:t.categoryLabel}),a?(0,r.jsx)(s(),{className:"project-detail-link",href:a,onClick:()=>u(t.id),"aria-label":"".concat(t.title," 자세히 보기"),children:(0,r.jsx)(o.H,{})}):(0,r.jsx)("button",{className:"project-detail-link",type:"button",disabled:!0,"aria-label":"".concat(t.title," 상세 준비 중"),children:(0,r.jsx)(o.H,{})})]})]},t.id)})}),!g.length&&(0,r.jsxs)("div",{className:"empty-projects",children:[(0,r.jsx)("p",{children:"해당 분류의 프로젝트가 없습니다."}),(0,r.jsx)("button",{type:"button",onClick:()=>h("all"),children:"전체 작업 보기"})]})]})}},5399:(e,t,a)=>{var module={exports:{}};var exports=module.exports;function require(name){if(name==="react")return a(2115);if(name==="react/jsx-runtime")return a(5155);if(name==="nams-selection")return{useProjectSelection:a(2865).v};if(name==="nams-projects")return{projects:a(1487).dt};if(name==="nams-navigation")return{usePathname:a(63).usePathname};if(name==="nams-link")return a.n(a(2619))();throw Error("Unexpected dependency: "+name)}
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -671,449 +671,228 @@ function PageFrame({ children, className = "" }) {
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("main", { className: `page-frame page-width ${className}`, id: "main-content", children });
 }
 
-a.d(t,{SiteShell:()=>module.exports.SiteShell,PageFrame:()=>module.exports.PageFrame});;ContactPage=(()=>{var module={exports:{}};var exports=module.exports;function require(name){if(name==='react')return a(2115);if(name==='react/jsx-runtime')return a(5155);if(name==='nams-link')return a.n(a(2619))();if(name==='nams-selection')return{useProjectSelection:a(2865).v};if(name==='nams-shell')return{PageFrame};throw Error('Unexpected Contact dependency '+name)}
-var __create = Object.create;
+a.d(t,{SiteShell:()=>module.exports.SiteShell,PageFrame:()=>module.exports.PageFrame});;ContactPage=(()=>{var module={exports:{}};var exports=module.exports;function require(name){if(name==="nams-current")return{useLocale};if(name==="react")return a(2115);if(name==="react/jsx-runtime")return a(5155);throw Error(name)}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __export = (target, all) => {
   for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
+    __defProp(target, name, { get: all[name], enumerable: !0 });
+}, __copyProps = (to, from, except, desc) => {
+  if (from && typeof from == "object" || typeof from == "function")
     for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
+      !__hasOwnProp.call(to, key) && key !== except && __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
   return to;
 };
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-  mod
-));
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: !0 }), mod);
 
-// outputs/nams-archive/design/ContactRedesign.jsx
-var ContactRedesign_exports = {};
-__export(ContactRedesign_exports, {
+// work/about-contact-20261130/ContactPage.jsx
+var ContactPage_exports = {};
+__export(ContactPage_exports, {
   ContactPage: () => ContactPage
 });
-module.exports = __toCommonJS(ContactRedesign_exports);
-var import_react2 = __toESM(require("react"), 1);
-var import_nams_link = __toESM(require("nams-link"), 1);
-var import_nams_selection = require("nams-selection");
-var import_nams_shell = require("nams-shell");
+module.exports = __toCommonJS(ContactPage_exports);
+var import_react = require("react"), import_nams_current = require("nams-current");
 
-// outputs/nams-archive/design/use-locale.js
-var import_react = require("react");
-var uiCopy = {
-  ko: { language: "\uC5B8\uC5B4 \uC120\uD0DD", appearance: "\uD654\uBA74 \uBAA8\uB4DC", dark: "\uB2E4\uD06C \uBAA8\uB4DC", light: "\uD654\uC774\uD2B8 \uBAA8\uB4DC", switchDark: "\uB2E4\uD06C \uBAA8\uB4DC\uB85C \uC804\uD658", switchLight: "\uD654\uC774\uD2B8 \uBAA8\uB4DC\uB85C \uC804\uD658", navigation: "\uC8FC\uC694 \uBA54\uB274", home: "NAMS ARCHIVE \uBA54\uC778", skip: "\uBCF8\uBB38\uC73C\uB85C \uAC74\uB108\uB6F0\uAE30", screen: "\uC791\uD488 \uC0C1\uC601\uAD00", view: "\uD504\uB85C\uC81D\uD2B8 \uBCF4\uAE30", motion: "\uBAA8\uC158", failed: "\uC791\uD488 \uBBF8\uB514\uC5B4\uB97C \uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.", instructions: "\uD654\uBA74\uC744 \uD074\uB9AD\uD558\uAC70\uB098 \uC2A4\uD06C\uB864\uD558\uACE0, \uC88C\uC6B0\uB85C \uC2A4\uC640\uC774\uD504\uD558\uAC70\uB098 \uBC29\uD5A5\uD0A4\uB97C \uB20C\uB7EC \uC791\uD488\uC744 \uC774\uB3D9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC2A4\uD398\uC774\uC2A4 \uD0A4\uB85C \uC601\uC0C1\uC744 \uC815\uC9C0\uD558\uAC70\uB098 \uC7AC\uC0DD\uD569\uB2C8\uB2E4." },
-  ja: { language: "\u8A00\u8A9E\u3092\u9078\u629E", appearance: "\u8868\u793A\u30E2\u30FC\u30C9", dark: "\u30C0\u30FC\u30AF\u30E2\u30FC\u30C9", light: "\u30E9\u30A4\u30C8\u30E2\u30FC\u30C9", switchDark: "\u30C0\u30FC\u30AF\u30E2\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048", switchLight: "\u30E9\u30A4\u30C8\u30E2\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048", navigation: "\u30E1\u30A4\u30F3\u30E1\u30CB\u30E5\u30FC", home: "NAMS ARCHIVE \u30DB\u30FC\u30E0", skip: "\u672C\u6587\u3078\u30B9\u30AD\u30C3\u30D7", screen: "\u4F5C\u54C1\u30AE\u30E3\u30E9\u30EA\u30FC", view: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3092\u898B\u308B", motion: "\u30E2\u30FC\u30B7\u30E7\u30F3", failed: "\u4F5C\u54C1\u306E\u30E1\u30C7\u30A3\u30A2\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002", instructions: "\u753B\u9762\u306E\u30AF\u30EA\u30C3\u30AF\u3001\u30B9\u30AF\u30ED\u30FC\u30EB\u3001\u5DE6\u53F3\u3078\u306E\u30B9\u30EF\u30A4\u30D7\u3001\u307E\u305F\u306F\u77E2\u5370\u30AD\u30FC\u3067\u4F5C\u54C1\u3092\u5207\u308A\u66FF\u3048\u3089\u308C\u307E\u3059\u3002\u30B9\u30DA\u30FC\u30B9\u30AD\u30FC\u3067\u52D5\u753B\u3092\u4E00\u6642\u505C\u6B62\u30FB\u518D\u751F\u3057\u307E\u3059\u3002" },
-  en: { language: "Choose language", appearance: "Appearance", dark: "Dark mode", light: "Light mode", switchDark: "Switch to dark mode", switchLight: "Switch to light mode", navigation: "Main navigation", home: "NAMS ARCHIVE home", skip: "Skip to content", screen: "Project cinema", view: "View project", motion: "motion", failed: "The project media could not be loaded.", instructions: "Click, scroll, swipe left or right, or use the arrow keys to move between projects. Press Space to pause or play the video." }
+// work/about-contact-20261130/biography.json
+var biography_default = {
+  ko: [
+    "\uC548\uB155\uD558\uC138\uC694, UI/UX \uB514\uC790\uC774\uB108\uB97C \uAFC8\uAFB8\uB294 \uB178\uB0A8\uC218\uC785\uB2C8\uB2E4. \uACC4\uC6D0\uC608\uC220\uB300\uD559\uAD50 \uB514\uC9C0\uD138\uBBF8\uB514\uC5B4\uB514\uC790\uC778\uACFC\uB97C \uC804\uACF5\uD558\uC600\uC73C\uBA70, 2\uB144 \uB3D9\uC548 \uB514\uC790\uC778\uACFC \uD504\uB85C\uADF8\uB798\uBC0D\uC5D0 \uB300\uD55C \uAE30\uBCF8\uC801\uC778 \uC9C0\uC2DD\uC744 \uC313\uACE0 \uD504\uB85C\uC81D\uD2B8\uB97C \uC9C4\uD589\uD588\uC2B5\uB2C8\uB2E4.",
+    "\uD2B9\uD788 \uB300\uD559\uC5D0 \uB4E4\uC5B4\uC624\uAE30 \uC804 1\uB144 \uC815\uB3C4 \uC778\uD134\uC73C\uB85C \uD504\uB860\uD2B8\uC5D4\uB4DC\uC640 \uBC31\uC5D4\uB4DC \uAC1C\uBC1C\uC790\uB85C \uC77C\uD55C \uC801\uC774 \uC788\uC73C\uBA70, \uB514\uC790\uC778\uBFD0\uB9CC \uC544\uB2C8\uB77C \uCF54\uB4DC \uCABD\uC73C\uB85C\uB3C4 \uC9C0\uC2DD\uC744 \uAC16\uACE0 \uC791\uC5C5\uC744 \uC9C4\uD589\uD588\uC2B5\uB2C8\uB2E4.",
+    "\uD2B9\uD788 \uC138\uB828\uB418\uACE0 \uBBF8\uB2C8\uBA40\uD55C \uC6F9\uC0AC\uC774\uD2B8\uB97C \uB9CC\uB4DC\uB294 \uCABD\uC5D0 \uC788\uC5B4\uC11C\uB294 \uC790\uC2E0\uC774 \uC788\uC73C\uBA70, \uC0AC\uC6A9\uC790\uC758 \uB2C8\uC988\uB97C \uC815\uD655\uD788 \uD30C\uC545\uD558\uACE0 \uB9CC\uB4DC\uB294 \uC791\uC5C5\uC5D0 \uD765\uBBF8\uB97C \uB290\uB08D\uB2C8\uB2E4."
+  ],
+  ja: [
+    "\u3053\u3093\u306B\u3061\u306F\u3002UI/UX\u30C7\u30B6\u30A4\u30CA\u30FC\u3092\u76EE\u6307\u3059\u30CE\u30FB\u30CA\u30E0\u30B9\u3067\u3059\u3002\u6842\u5712\u82B8\u8853\u5927\u5B66\u3067\u30C7\u30B8\u30BF\u30EB\u30E1\u30C7\u30A3\u30A2\u30C7\u30B6\u30A4\u30F3\u3092\u5C02\u653B\u3057\u30012\u5E74\u9593\u306B\u308F\u305F\u308A\u30C7\u30B6\u30A4\u30F3\u3068\u30D7\u30ED\u30B0\u30E9\u30DF\u30F3\u30B0\u306E\u57FA\u790E\u3092\u5B66\u3073\u3001\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306B\u53D6\u308A\u7D44\u3093\u3067\u304D\u307E\u3057\u305F\u3002",
+    "\u5927\u5B66\u5165\u5B66\u524D\u306B\u306F\u7D041\u5E74\u9593\u3001\u30D5\u30ED\u30F3\u30C8\u30A8\u30F3\u30C9\u30FB\u30D0\u30C3\u30AF\u30A8\u30F3\u30C9\u958B\u767A\u306E\u30A4\u30F3\u30BF\u30FC\u30F3\u3092\u7D4C\u9A13\u3057\u307E\u3057\u305F\u3002\u30C7\u30B6\u30A4\u30F3\u3060\u3051\u3067\u306A\u304F\u3001\u30B3\u30FC\u30C9\u306E\u77E5\u8B58\u3082\u751F\u304B\u3057\u306A\u304C\u3089\u5236\u4F5C\u3057\u3066\u3044\u307E\u3059\u3002",
+    "\u6D17\u7DF4\u3055\u308C\u305F\u30DF\u30CB\u30DE\u30EB\u306A\u30A6\u30A7\u30D6\u30B5\u30A4\u30C8\u306E\u5236\u4F5C\u3092\u5F97\u610F\u3068\u3057\u3001\u30E6\u30FC\u30B6\u30FC\u306E\u30CB\u30FC\u30BA\u3092\u7684\u78BA\u306B\u6349\u3048\u3001\u5F62\u306B\u3057\u3066\u3044\u304F\u3053\u3068\u306B\u3084\u308A\u304C\u3044\u3092\u611F\u3058\u3066\u3044\u307E\u3059\u3002"
+  ],
+  en: [
+    "Hello, I\u2019m Namsu Noh, an aspiring UI/UX designer. I studied Digital Media Design at Kaywon University of Art & Design, building a foundation in design and programming through two years of projects.",
+    "Before entering university, I spent about a year working as a frontend and backend development intern. That experience helps me bring both design and coding knowledge into my work.",
+    "I\u2019m confident in creating polished, minimal websites. I enjoy understanding users\u2019 needs precisely and turning those insights into thoughtful experiences."
+  ]
 };
-function useLocale() {
-  const [locale, setLocale] = (0, import_react.useState)("ko");
-  (0, import_react.useEffect)(() => {
-    const sync = () => setLocale(window.NamsLocale?.get() || "ko");
-    sync();
-    window.addEventListener("nams:localechange", sync);
-    return () => window.removeEventListener("nams:localechange", sync);
-  }, []);
-  const chooseLocale = (0, import_react.useCallback)((next) => window.NamsLocale?.set(next), []);
-  return { locale, chooseLocale, copy: uiCopy[locale] };
-}
 
-// outputs/nams-archive/design/contact-copy.js
-var contactCopy = {
+// work/about-contact-20261130/ContactPage.jsx
+var import_jsx_runtime = require("react/jsx-runtime"), email = "jujono2@gmail.com", instagram = "https://www.instagram.com/beginnerboy.design/", copy = {
   ko: {
-    profile: "\uD504\uB85C\uD544 \uBC14\uB85C\uAC00\uAE30",
-    send: "\uBA54\uC2DC\uC9C0 \uBCF4\uB0B4\uAE30",
-    draftHint: "\uBA54\uC77C \uC571\uC5D0\uC11C \uC791\uC131\uD55C \uB0B4\uC6A9\uC744 \uD655\uC778\uD55C \uB4A4 \uC804\uC1A1\uD574 \uC8FC\uC138\uC694.",
-    coverLetter: "\uC790\uAE30\uC18C\uAC1C\uC11C \uBCF4\uAE30 (PDF)",
-    coverUnavailable: "\uC790\uAE30\uC18C\uAC1C\uC11C PDF\uAC00 \uC544\uC9C1 \uC81C\uACF5\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.",
-    biography: [
-      "\uC548\uB155\uD558\uC138\uC694, UI/UX \uB514\uC790\uC774\uB108\uB97C \uAFC8\uAFB8\uB294 \uB178\uB0A8\uC218\uC785\uB2C8\uB2E4. \uACC4\uC6D0\uC608\uC220\uB300\uD559\uAD50 \uB514\uC9C0\uD138\uBBF8\uB514\uC5B4\uB514\uC790\uC778\uACFC\uB97C \uC804\uACF5\uD558\uC600\uC73C\uBA70, 2\uB144 \uB3D9\uC548 \uB514\uC790\uC778\uACFC \uD504\uB85C\uADF8\uB798\uBC0D\uC5D0 \uB300\uD55C \uAE30\uBCF8\uC801\uC778 \uC9C0\uC2DD\uC744 \uC313\uACE0 \uD504\uB85C\uC81D\uD2B8\uB97C \uC9C4\uD589\uD588\uC2B5\uB2C8\uB2E4.",
-      "\uD2B9\uD788 \uB300\uD559\uC5D0 \uB4E4\uC5B4\uC624\uAE30 \uC804 1\uB144 \uC815\uB3C4 \uC778\uD134\uC73C\uB85C \uD504\uB860\uD2B8\uC5D4\uB4DC\uC640 \uBC31\uC5D4\uB4DC \uAC1C\uBC1C\uC790\uB85C \uC77C\uD55C \uC801\uC774 \uC788\uC73C\uBA70, \uB514\uC790\uC778\uBFD0\uB9CC \uC544\uB2C8\uB77C \uCF54\uB4DC \uCABD\uC73C\uB85C\uB3C4 \uC9C0\uC2DD\uC744 \uAC16\uACE0 \uC791\uC5C5\uC744 \uC9C4\uD589\uD588\uC2B5\uB2C8\uB2E4.",
-      "\uD2B9\uD788 \uC138\uB828\uB418\uACE0 \uBBF8\uB2C8\uBA40\uD55C \uC6F9\uC0AC\uC774\uD2B8\uB97C \uB9CC\uB4DC\uB294 \uCABD\uC5D0 \uC788\uC5B4\uC11C\uB294 \uC790\uC2E0\uC774 \uC788\uC73C\uBA70, \uC0AC\uC6A9\uC790\uC758 \uB2C8\uC988\uB97C \uC815\uD655\uD788 \uD30C\uC545\uD558\uACE0 \uB9CC\uB4DC\uB294 \uC791\uC5C5\uC5D0 \uD765\uBBF8\uB97C \uB290\uB08D\uB2C8\uB2E4."
-    ]
-  },
-  ja: {
-    profile: "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u3092\u898B\u308B",
-    send: "\u30E1\u30C3\u30BB\u30FC\u30B8\u3092\u9001\u308B",
-    draftHint: "\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3067\u5185\u5BB9\u3092\u78BA\u8A8D\u3057\u3066\u304B\u3089\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
-    coverLetter: "\u81EA\u5DF1\u7D39\u4ECB\u66F8\u3092\u898B\u308B (PDF)",
-    coverUnavailable: "\u81EA\u5DF1\u7D39\u4ECB\u66F8\u306EPDF\u306F\u307E\u3060\u7528\u610F\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
-    biography: [
-      "\u3053\u3093\u306B\u3061\u306F\u3002UI/UX\u30C7\u30B6\u30A4\u30CA\u30FC\u3092\u76EE\u6307\u3059\u30CE\u30FB\u30CA\u30E0\u30B9\u3067\u3059\u3002\u6842\u5712\u82B8\u8853\u5927\u5B66\u3067\u30C7\u30B8\u30BF\u30EB\u30E1\u30C7\u30A3\u30A2\u30C7\u30B6\u30A4\u30F3\u3092\u5C02\u653B\u3057\u30012\u5E74\u9593\u306B\u308F\u305F\u308A\u30C7\u30B6\u30A4\u30F3\u3068\u30D7\u30ED\u30B0\u30E9\u30DF\u30F3\u30B0\u306E\u57FA\u790E\u3092\u5B66\u3073\u3001\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306B\u53D6\u308A\u7D44\u3093\u3067\u304D\u307E\u3057\u305F\u3002",
-      "\u5927\u5B66\u5165\u5B66\u524D\u306B\u306F\u7D041\u5E74\u9593\u3001\u30D5\u30ED\u30F3\u30C8\u30A8\u30F3\u30C9\u30FB\u30D0\u30C3\u30AF\u30A8\u30F3\u30C9\u958B\u767A\u306E\u30A4\u30F3\u30BF\u30FC\u30F3\u3092\u7D4C\u9A13\u3057\u307E\u3057\u305F\u3002\u30C7\u30B6\u30A4\u30F3\u3060\u3051\u3067\u306A\u304F\u3001\u30B3\u30FC\u30C9\u306E\u77E5\u8B58\u3082\u751F\u304B\u3057\u306A\u304C\u3089\u5236\u4F5C\u3057\u3066\u3044\u307E\u3059\u3002",
-      "\u6D17\u7DF4\u3055\u308C\u305F\u30DF\u30CB\u30DE\u30EB\u306A\u30A6\u30A7\u30D6\u30B5\u30A4\u30C8\u306E\u5236\u4F5C\u3092\u5F97\u610F\u3068\u3057\u3001\u30E6\u30FC\u30B6\u30FC\u306E\u30CB\u30FC\u30BA\u3092\u7684\u78BA\u306B\u6349\u3048\u3001\u5F62\u306B\u3057\u3066\u3044\u304F\u3053\u3068\u306B\u3084\u308A\u304C\u3044\u3092\u611F\u3058\u3066\u3044\u307E\u3059\u3002"
-    ]
+    intro: `\uD504\uB85C\uC81D\uD2B8 \uC0C1\uB2F4, \uD611\uC5C5 \uC81C\uC548, \uC791\uC5C5 \uC758\uB8B0 \uB4F1
+\uD568\uAED8\uD560 \uC218 \uC788\uB294 \uB2E4\uC591\uD55C \uC774\uC57C\uAE30\uB97C \uD3B8\uD558\uAC8C \uB098\uB220\uC8FC\uC138\uC694.`,
+    title: "\uD504\uB85C\uC81D\uD2B8\uB098 \uD611\uC5C5\uC5D0 \uB300\uD574 \uC774\uC57C\uAE30\uD574\uC694.",
+    invitation: `\uC0C8\uB85C\uC6B4 \uD504\uB85C\uC81D\uD2B8, \uB514\uC790\uC778\xB7\uAC1C\uBC1C \uC791\uC5C5 \uC758\uB8B0,
+\uB610\uB294 \uD611\uC5C5\uC5D0 \uB300\uD55C \uC544\uC774\uB514\uC5B4\uAC00 \uC788\uB2E4\uBA74
+\uC5B8\uC81C\uB4E0 \uD3B8\uD558\uAC8C \uC5F0\uB77D\uD574 \uC8FC\uC138\uC694.`,
+    jump: "\uBA54\uC2DC\uC9C0 \uBCF4\uB0B4\uAE30",
+    form: `\uD568\uAED8\uD558\uB294 \uD504\uB85C\uC81D\uD2B8\uB97C
+\uC2DC\uC791\uD574\uBCFC\uAE4C\uC694?`,
+    name: "\uC774\uB984",
+    reply: "\uC774\uBA54\uC77C",
+    message: "\uBA54\uC2DC\uC9C0",
+    who: "\uC774\uB984\uC744 \uC785\uB825\uD574 \uC8FC\uC138\uC694",
+    what: "\uC5B4\uB5A4 \uD504\uB85C\uC81D\uD2B8\uC778\uC9C0 \uC54C\uB824 \uC8FC\uC138\uC694",
+    send: "\uBB38\uC758 \uBCF4\uB0B4\uAE30",
+    subject: "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758",
+    draft: "\uBA54\uC77C \uC571\uC5D0\uC11C \uB0B4\uC6A9\uC744 \uD655\uC778\uD55C \uB4A4 \uC804\uC1A1\uD574 \uC8FC\uC138\uC694.",
+    invalid: "\uB0B4\uC6A9\uC744 \uC785\uB825\uD574 \uC8FC\uC138\uC694.",
+    idea: `\uC88B\uC740 \uC544\uC774\uB514\uC5B4\uAC00 \uC788\uB2E4\uBA74,
+\uB514\uC790\uC778\uBD80\uD130 \uAD6C\uD604\uAE4C\uC9C0 \uD568\uAED8 \uACE0\uBBFC\uD558\uACA0\uC2B5\uB2C8\uB2E4.`,
+    craft: "\uAD6C\uC0C1\uC5D0\uC11C \uC2E4\uC81C \uC0AC\uC6A9 \uACBD\uD5D8\uAE4C\uC9C0 \uD568\uAED8 \uB9CC\uB4ED\uB2C8\uB2E4.",
+    open: "\uC0C8\uB85C\uC6B4 \uD611\uC5C5\uACFC \uD504\uB85C\uC81D\uD2B8\uB97C \uAE30\uB2E4\uB9BD\uB2C8\uB2E4."
   },
   en: {
-    profile: "View profile",
-    send: "Send a message",
-    draftHint: "Review the draft in your email app, then send it when you are ready.",
-    coverLetter: "View personal statement (PDF)",
-    coverUnavailable: "The personal statement PDF has not been provided yet.",
-    biography: [
-      "Hello, I\u2019m Namsu Noh, an aspiring UI/UX designer. I studied Digital Media Design at Kaywon University of Art & Design, building a foundation in design and programming through two years of projects.",
-      "Before entering university, I spent about a year working as a frontend and backend development intern. That experience helps me bring both design and coding knowledge into my work.",
-      "I\u2019m confident in creating polished, minimal websites. I enjoy understanding users\u2019 needs precisely and turning those insights into thoughtful experiences."
-    ]
-  }
-};
-
-// outputs/nams-archive/design/ContactRedesign.jsx
-var import_jsx_runtime = require("react/jsx-runtime");
-var copy = {
-  ko: {
-    workLabel: "\uC791\uC5C5\uBB3C",
-    workEyebrow: "02 / SELECTED WORK",
-    category: "\uD504\uB85C\uC81D\uD2B8 \uBD84\uB958",
-    sort: "\uD504\uB85C\uC81D\uD2B8 \uC815\uB82C",
-    all: "\uC804\uCCB4",
-    latest: "\uCD5C\uC2E0\uC21C",
-    original: "\uC6D0\uBCF8\uC21C",
-    count: (n) => `${n}\uAC1C \uD504\uB85C\uC81D\uD2B8`,
-    view: "\uD504\uB85C\uC81D\uD2B8 \uBCF4\uAE30",
-    unavailable: "\uC900\uBE44 \uC911",
-    mediaUnavailable: "\uBBF8\uB514\uC5B4 \uC900\uBE44 \uC911",
-    mediaFailed: "\uBBF8\uB514\uC5B4\uB97C \uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
-    detail: (title) => `${title} \uC790\uC138\uD788 \uBCF4\uAE30`,
-    main: (title) => `${title} Main\uC5D0\uC11C \uBCF4\uAE30`,
-    noProjects: "\uD574\uB2F9 \uBD84\uB958\uC758 \uD504\uB85C\uC81D\uD2B8\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.",
-    viewAll: "\uC804\uCCB4 \uC791\uC5C5 \uBCF4\uAE30",
-    image: (title) => `${title} \uB300\uD45C \uC774\uBBF8\uC9C0`,
-    aboutEyebrow: "03 / ABOUT THE DESIGNER",
-    aboutLabel: "\uB514\uC790\uC774\uB108 \uC18C\uAC1C",
-    name: "\uB178\uB0A8\uC218",
-    role: "UI/UX \uB514\uC790\uC774\uB108 / \uBC31\uC5D4\uB4DC \uAC1C\uBC1C\uC790",
-    headline: ["\uAD00\uCC30\uD558\uACE0, \uAE30\uB85D\uD558\uACE0,", "\uACBD\uD5D8\uC744 \uB514\uC790\uC778\uD569\uB2C8\uB2E4."],
-    introduction: "\uC77C\uC0C1\uC758 \uC791\uC740 \uB9E5\uB77D\uACFC \uC0AC\uC6A9\uC790\uC758 \uD589\uB3D9\uC5D0\uC11C \uB2E8\uC11C\uB97C \uBC1C\uACAC\uD558\uACE0, \uADF8\uAC83\uC744 \uAE30\uB85D\uD558\uACE0 \uAD6C\uC870\uD654\uD574 \uB354 \uC790\uC5F0\uC2A4\uB7FD\uACE0 \uC758\uBBF8 \uC788\uB294 \uACBD\uD5D8\uC73C\uB85C \uB514\uC790\uC778\uD569\uB2C8\uB2E4.",
-    principlesLabel: "\uB514\uC790\uC778 \uC6D0\uCE59",
-    principles: [["\uAD00\uCC30", "\uC77C\uC0C1\uC758 \uB9E5\uB77D\uACFC \uC0AC\uC6A9\uC790\uC758 \uD589\uB3D9\uC744 \uC138\uC2EC\uD558\uAC8C \uAD00\uCC30\uD558\uBA70, \uB514\uC790\uC778\uC758 \uC2E4\uB9C8\uB9AC\uB97C \uBC1C\uACAC\uD569\uB2C8\uB2E4."], ["\uAE30\uB85D", "\uAD00\uCC30\uD55C \uC774\uC57C\uAE30\uB97C \uC0DD\uAC01\uACFC \uC790\uB8CC\uB85C \uC815\uB9AC\uD558\uACE0, \uD544\uC694\uD55C \uBCF8\uC9C8\uC744 \uC120\uBCC4\uD574 \uB514\uC790\uC778\uC758 \uBC29\uD5A5\uC744 \uAD6C\uCCB4\uD654\uD569\uB2C8\uB2E4."], ["\uC5F0\uACB0", "\uC0AC\uC6A9\uC790, \uB9E5\uB77D, \uAE30\uC220\uC744 \uC720\uAE30\uC801\uC73C\uB85C \uC5F0\uACB0\uD574, \uB354 \uC790\uC5F0\uC2A4\uB7FD\uACE0 \uC9C0\uC18D \uAC00\uB2A5\uD55C \uACBD\uD5D8\uC73C\uB85C \uC644\uC131\uD569\uB2C8\uB2E4."]],
-    tools: "\uB3C4\uAD6C / \uC791\uC5C5 \uBC29\uC2DD",
-    education: "\uD559\uB825",
-    school: "\uACC4\uC6D0\uC608\uC220\uB300\uD559\uAD50 \xB7 \uB514\uC9C0\uD138\uBBF8\uB514\uC5B4\uB514\uC790\uC778\uACFC \xB7 2\uD559\uB144 \uC878\uC5C5 \uC608\uC815",
-    portrait: "\uC778\uBB3C \uC0AC\uC9C4 / \uCD94\uAC00 \uC608\uC815",
-    contactEyebrow: "04 / CONTACT",
-    contactHeading: "\uD568\uAED8 \uC774\uC57C\uAE30\uD574\uC694.",
-    contactIntroduction: ["\uD504\uB85C\uC81D\uD2B8 \uD611\uC5C5, \uC791\uC5C5 \uC758\uB8B0, \uB610\uB294 \uAC00\uBCBC\uC6B4 \uBB38\uC758\uAE4C\uC9C0 \uC5B8\uC81C\uB4E0 \uD3B8\uD558\uAC8C \uC5F0\uB77D \uC8FC\uC138\uC694.", "\uC88B\uC740 \uC544\uC774\uB514\uC5B4\uC640 \uBA4B\uC9C4 \uD504\uB85C\uC81D\uD2B8\uB97C \uD568\uAED8 \uB9CC\uB4E4\uC5B4\uAC00\uB294 \uAC83\uC744 \uB298 \uD658\uC601\uD569\uB2C8\uB2E4."],
-    methodsLabel: "\uC5F0\uB77D \uBC29\uBC95",
-    methods: [{ title: "\uC774\uBA54\uC77C", lines: ["\uD504\uB85C\uC81D\uD2B8 \uC81C\uC548, \uD611\uC5C5 \uBB38\uC758 \uB4F1", "\uC790\uC138\uD55C \uC774\uC57C\uAE30\uB97C \uBCF4\uB0B4\uC8FC\uC138\uC694."], label: "\uBA54\uC77C \uBCF4\uB0B4\uAE30" }, { title: "\uC778\uC2A4\uD0C0\uADF8\uB7A8", lines: ["\uC791\uC5C5 \uC18C\uC2DD\uACFC \uC77C\uC0C1\uC758 \uAE30\uB85D\uC744", "\uAC00\uC7A5 \uBE60\uB974\uAC8C \uB9CC\uB098\uBCF4\uC2E4 \uC218 \uC788\uC5B4\uC694."], label: "\uD504\uB85C\uD544 \uBCF4\uAE30" }, { title: "\uC804\uD654", lines: ["\uC791\uC5C5 \uC77C\uC815\uC774\uB098 \uAE09\uD55C \uBB38\uC758\uB294", "\uC804\uD654\uB85C \uC774\uC57C\uAE30\uD574 \uC8FC\uC138\uC694."] }],
-    emailAction: (email) => `${email}\uC73C\uB85C \uC774\uBA54\uC77C \uBCF4\uB0B4\uAE30`,
-    phoneAction: (phone) => `${phone}\uC73C\uB85C \uC804\uD654 \uAC78\uAE30`,
-    formLabel: "\uD504\uB85C\uC81D\uD2B8 \uBB38\uC758",
-    fields: { name: "\uC774\uB984", email: "\uC774\uBA54\uC77C", subject: "\uC81C\uBAA9", message: "\uBA54\uC2DC\uC9C0", website: "\uC6F9\uC0AC\uC774\uD2B8" },
-    send: "\uBA54\uC77C \uC571\uC5D0\uC11C \uBCF4\uB0B4\uAE30",
-    sending: "\uBA54\uC77C \uCD08\uC548 \uC5EC\uB294 \uC911\u2026",
-    status: { initial: "\uC804\uC1A1 \uC11C\uBC84 \uB300\uC2E0 \uBA54\uC77C \uC571\uC5D0\uC11C \uCD08\uC548\uC744 \uC5FD\uB2C8\uB2E4. \uBA54\uC77C\uC740 \uC9C1\uC811 \uBCF4\uB0B4 \uC8FC\uC138\uC694.", invalid: "\uC785\uB825 \uB0B4\uC6A9\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694. \uBA54\uC77C \uCD08\uC548\uC740 \uC544\uC9C1 \uC5F4\uB9AC\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.", opened: "\uBA54\uC77C \uC571\uC774 \uC5F4\uB9AC\uBA74 \uB0B4\uC6A9\uC744 \uD655\uC778\uD558\uACE0 \uC9C1\uC811 \uBCF4\uB0B4 \uC8FC\uC138\uC694. \uC774 \uD654\uBA74\uC5D0\uC11C\uB294 \uBA54\uC77C\uC774 \uBC1C\uC1A1\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4." },
-    error: { required: (label) => `${label}${label === "\uBA54\uC2DC\uC9C0" ? "\uB97C" : "\uC744"} \uC785\uB825\uD574 \uC8FC\uC138\uC694.`, length: (label, max) => `${label}\uC740 ${max}\uC790 \uC774\uB0B4\uB85C \uC785\uB825\uD574 \uC8FC\uC138\uC694.`, line: (label) => `${label}\uC744 \uD55C \uC904\uB85C \uC785\uB825\uD574 \uC8FC\uC138\uC694.`, email: "\uC62C\uBC14\uB978 \uC774\uBA54\uC77C \uC8FC\uC18C\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694.", nul: "\uBA54\uC2DC\uC9C0\uC5D0 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uB294 \uBB38\uC790\uAC00 \uC788\uC2B5\uB2C8\uB2E4.", honeypot: "\uC694\uCCAD\uC744 \uCC98\uB9AC\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC785\uB825 \uB0B4\uC6A9\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694.", mail: "\uBA54\uC77C \uC571\uC744 \uC5F4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC704\uC758 \uC774\uBA54\uC77C \uB9C1\uD06C\uB97C \uC774\uC6A9\uD574 \uC8FC\uC138\uC694." },
-    asideLabel: "\uBB38\uC758 \uC548\uB0B4\uC640 \uBE60\uB978 \uB9C1\uD06C",
-    note: ["\uC9C0\uAE08 \uC0DD\uAC01\uD558\uACE0 \uC788\uB294 \uD504\uB85C\uC81D\uD2B8\uAC00 \uC788\uB2E4\uBA74, \uBD80\uB2F4 \uC5C6\uC774 \uC774\uC57C\uAE30\uD574 \uC8FC\uC138\uC694.", "\uC791\uC740 \uC544\uC774\uB514\uC5B4\uB77C\uB3C4 \uC88B\uC544\uC694. \uD568\uAED8 \uC815\uB9AC\uD558\uACE0, \uB354 \uC88B\uC740 \uBC29\uD5A5\uC73C\uB85C \uBC1C\uC804\uC2DC\uCF1C \uB098\uAC00\uC694. :)"],
-    quick: "\uBE60\uB978 \uB9C1\uD06C",
-    portfolio: "\uD3EC\uD2B8\uD3F4\uB9AC\uC624 \uBCF4\uAE30",
-    resume: "\uC774\uB825\uC11C \uBCF4\uAE30 (PDF)",
-    faq: "\uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38",
-    resumeUnavailable: "\uC774\uB825\uC11C PDF\uAC00 \uC544\uC9C1 \uC81C\uACF5\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.",
-    faqUnavailable: "\uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38\uC758 \uB0B4\uC6A9\uC774 \uC544\uC9C1 \uC81C\uACF5\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."
+    intro: `For project inquiries, collaborations or commissions,
+get in touch and tell me what you have in mind.`,
+    title: "Let\u2019s talk about a project or collaboration.",
+    invitation: `Have a new project, a design or development brief,
+or an idea for a collaboration?
+I\u2019d love to hear from you.`,
+    jump: "Send a message",
+    form: `Shall we start a
+project together?`,
+    name: "Name",
+    reply: "Email",
+    message: "Message",
+    who: "Your name",
+    what: "Tell me about your project",
+    send: "Send inquiry",
+    subject: "Project inquiry",
+    draft: "Review and send your message in your email app.",
+    invalid: "Please enter a value.",
+    idea: `Have an idea? Let\u2019s work through it together,
+from design to implementation.`,
+    craft: "From the first concept to the experience people use.",
+    open: "Open to new projects and collaborations."
   },
   ja: {
-    workLabel: "\u5236\u4F5C\u5B9F\u7E3E",
-    workEyebrow: "02 / SELECTED WORK",
-    category: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u5206\u985E",
-    sort: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u4E26\u3073\u9806",
-    all: "\u3059\u3079\u3066",
-    latest: "\u65B0\u3057\u3044\u9806",
-    original: "\u5143\u306E\u9806\u756A",
-    count: (n) => `${n}\u4EF6\u306E\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8`,
-    view: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3092\u898B\u308B",
-    unavailable: "\u6E96\u5099\u4E2D",
-    mediaUnavailable: "\u30E1\u30C7\u30A3\u30A2\u3092\u6E96\u5099\u4E2D",
-    mediaFailed: "\u30E1\u30C7\u30A3\u30A2\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
-    detail: (title) => `${title}\u306E\u8A73\u7D30\u3092\u898B\u308B`,
-    main: (title) => `${title}\u3092Main\u3067\u898B\u308B`,
-    noProjects: "\u3053\u306E\u5206\u985E\u306E\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306F\u3042\u308A\u307E\u305B\u3093\u3002",
-    viewAll: "\u3059\u3079\u3066\u306E\u5236\u4F5C\u5B9F\u7E3E\u3092\u898B\u308B",
-    image: (title) => `${title}\u306E\u30E1\u30A4\u30F3\u753B\u50CF`,
-    aboutEyebrow: "03 / ABOUT THE DESIGNER",
-    aboutLabel: "\u30C7\u30B6\u30A4\u30CA\u30FC\u7D39\u4ECB",
-    name: "\u30CE\u30FB\u30CA\u30E0\u30B9",
-    role: "UI/UX\u30C7\u30B6\u30A4\u30CA\u30FC / \u30D0\u30C3\u30AF\u30A8\u30F3\u30C9\u958B\u767A\u8005",
-    headline: ["\u89B3\u5BDF\u3057\u3001\u8A18\u9332\u3057\u3001", "\u4F53\u9A13\u3092\u30C7\u30B6\u30A4\u30F3\u3057\u307E\u3059\u3002"],
-    introduction: "\u65E5\u5E38\u306E\u5C0F\u3055\u306A\u6587\u8108\u3084\u30E6\u30FC\u30B6\u30FC\u306E\u884C\u52D5\u304B\u3089\u624B\u304C\u304B\u308A\u3092\u898B\u3064\u3051\u3001\u8A18\u9332\u3057\u3001\u69CB\u9020\u5316\u3059\u308B\u3053\u3068\u3067\u3001\u3088\u308A\u81EA\u7136\u3067\u610F\u5473\u306E\u3042\u308B\u4F53\u9A13\u3092\u30C7\u30B6\u30A4\u30F3\u3057\u307E\u3059\u3002",
-    principlesLabel: "\u30C7\u30B6\u30A4\u30F3\u306E\u539F\u5247",
-    principles: [["\u89B3\u5BDF", "\u65E5\u5E38\u306E\u6587\u8108\u3084\u30E6\u30FC\u30B6\u30FC\u306E\u884C\u52D5\u3092\u4E01\u5BE7\u306B\u89B3\u5BDF\u3057\u3001\u30C7\u30B6\u30A4\u30F3\u306E\u624B\u304C\u304B\u308A\u3092\u898B\u3064\u3051\u307E\u3059\u3002"], ["\u8A18\u9332", "\u89B3\u5BDF\u3057\u305F\u3053\u3068\u3092\u8003\u5BDF\u3068\u8CC7\u6599\u306B\u6574\u7406\u3057\u3001\u5FC5\u8981\u306A\u672C\u8CEA\u3092\u9078\u3073\u53D6\u3063\u3066\u3001\u30C7\u30B6\u30A4\u30F3\u306E\u65B9\u5411\u6027\u3092\u5177\u4F53\u5316\u3057\u307E\u3059\u3002"], ["\u3064\u306A\u3050", "\u30E6\u30FC\u30B6\u30FC\u3001\u6587\u8108\u3001\u6280\u8853\u3092\u6709\u6A5F\u7684\u306B\u3064\u306A\u304E\u3001\u3088\u308A\u81EA\u7136\u3067\u6301\u7D9A\u53EF\u80FD\u306A\u4F53\u9A13\u3078\u3068\u4ED5\u4E0A\u3052\u307E\u3059\u3002"]],
-    tools: "\u30C4\u30FC\u30EB / \u30EF\u30FC\u30AF\u30D5\u30ED\u30FC",
-    education: "\u5B66\u6B74",
-    school: "\u6842\u5712\u82B8\u8853\u5927\u5B66 \xB7 \u30C7\u30B8\u30BF\u30EB\u30E1\u30C7\u30A3\u30A2\u30C7\u30B6\u30A4\u30F3\u5B66\u79D1 \xB7 2\u5E74\u6B21\u5352\u696D\u4E88\u5B9A",
-    portrait: "\u30DD\u30FC\u30C8\u30EC\u30FC\u30C8 / \u8FFD\u52A0\u4E88\u5B9A",
-    contactEyebrow: "04 / CONTACT",
-    contactHeading: "\u304A\u8A71\u3057\u3057\u307E\u3057\u3087\u3046\u3002",
-    contactIntroduction: ["\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3067\u306E\u5354\u696D\u3084\u5236\u4F5C\u306E\u3054\u4F9D\u983C\u3001\u3061\u3087\u3063\u3068\u3057\u305F\u304A\u554F\u3044\u5408\u308F\u305B\u307E\u3067\u3001\u3044\u3064\u3067\u3082\u304A\u6C17\u8EFD\u306B\u3054\u9023\u7D61\u304F\u3060\u3055\u3044\u3002", "\u826F\u3044\u30A2\u30A4\u30C7\u30A2\u3084\u7D20\u6575\u306A\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3092\u4E00\u7DD2\u306B\u5F62\u306B\u3059\u308B\u3053\u3068\u3092\u3001\u3044\u3064\u3067\u3082\u6B53\u8FCE\u3057\u3066\u3044\u307E\u3059\u3002"],
-    methodsLabel: "\u9023\u7D61\u65B9\u6CD5",
-    methods: [{ title: "\u30E1\u30FC\u30EB", lines: ["\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u3054\u63D0\u6848\u3084\u5354\u696D\u306E\u3054\u76F8\u8AC7\u306A\u3069\u3001", "\u8A73\u3057\u3044\u304A\u8A71\u3092\u304A\u805E\u304B\u305B\u304F\u3060\u3055\u3044\u3002"], label: "\u30E1\u30FC\u30EB\u3092\u9001\u308B" }, { title: "Instagram", lines: ["\u5236\u4F5C\u306E\u304A\u77E5\u3089\u305B\u3084\u65E5\u3005\u306E\u8A18\u9332\u3092\u3001", "\u3044\u3061\u65E9\u304F\u3054\u89A7\u3044\u305F\u3060\u3051\u307E\u3059\u3002"], label: "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u3092\u898B\u308B" }, { title: "\u96FB\u8A71", lines: ["\u5236\u4F5C\u65E5\u7A0B\u3084\u304A\u6025\u304E\u306E\u304A\u554F\u3044\u5408\u308F\u305B\u306F\u3001", "\u304A\u96FB\u8A71\u3067\u304A\u8A71\u3057\u304F\u3060\u3055\u3044\u3002"] }],
-    emailAction: (email) => `${email}\u306B\u30E1\u30FC\u30EB\u3092\u9001\u308B`,
-    phoneAction: (phone) => `${phone}\u306B\u96FB\u8A71\u3092\u304B\u3051\u308B`,
-    formLabel: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u304A\u554F\u3044\u5408\u308F\u305B",
-    fields: { name: "\u304A\u540D\u524D", email: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9", subject: "\u4EF6\u540D", message: "\u30E1\u30C3\u30BB\u30FC\u30B8", website: "\u30A6\u30A7\u30D6\u30B5\u30A4\u30C8" },
-    send: "\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3067\u9001\u308B",
-    sending: "\u30E1\u30FC\u30EB\u306E\u4E0B\u66F8\u304D\u3092\u958B\u3044\u3066\u3044\u307E\u3059\u2026",
-    status: { initial: "\u9001\u4FE1\u30B5\u30FC\u30D0\u30FC\u306E\u4EE3\u308F\u308A\u306B\u3001\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3067\u4E0B\u66F8\u304D\u3092\u958B\u304D\u307E\u3059\u3002\u30E1\u30FC\u30EB\u306F\u3054\u81EA\u8EAB\u3067\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\u3002", invalid: "\u5165\u529B\u5185\u5BB9\u3092\u3054\u78BA\u8A8D\u304F\u3060\u3055\u3044\u3002\u30E1\u30FC\u30EB\u306E\u4E0B\u66F8\u304D\u306F\u307E\u3060\u958B\u3044\u3066\u3044\u307E\u305B\u3093\u3002", opened: "\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u304C\u958B\u3044\u305F\u3089\u3001\u5185\u5BB9\u3092\u78BA\u8A8D\u3057\u3066\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u3053\u306E\u753B\u9762\u304B\u3089\u30E1\u30FC\u30EB\u306F\u9001\u4FE1\u3055\u308C\u307E\u305B\u3093\u3002" },
-    error: { required: (label) => `${label}\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002`, length: (label, max) => `${label}\u306F${max}\u6587\u5B57\u4EE5\u5185\u3067\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002`, line: (label) => `${label}\u306F1\u884C\u3067\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002`, email: "\u6B63\u3057\u3044\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002", nul: "\u30E1\u30C3\u30BB\u30FC\u30B8\u306B\u4F7F\u7528\u3067\u304D\u306A\u3044\u6587\u5B57\u304C\u542B\u307E\u308C\u3066\u3044\u307E\u3059\u3002", honeypot: "\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u51E6\u7406\u3067\u304D\u307E\u305B\u3093\u3002\u5165\u529B\u5185\u5BB9\u3092\u3054\u78BA\u8A8D\u304F\u3060\u3055\u3044\u3002", mail: "\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3092\u958B\u3051\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u4E0A\u306E\u30E1\u30FC\u30EB\u30EA\u30F3\u30AF\u3092\u3054\u5229\u7528\u304F\u3060\u3055\u3044\u3002" },
-    asideLabel: "\u304A\u554F\u3044\u5408\u308F\u305B\u306E\u3054\u6848\u5185\u3068\u30AF\u30A4\u30C3\u30AF\u30EA\u30F3\u30AF",
-    note: ["\u4ECA\u3001\u8003\u3048\u3066\u3044\u308B\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u304C\u3042\u308C\u3070\u3001\u304A\u6C17\u8EFD\u306B\u304A\u8A71\u3057\u304F\u3060\u3055\u3044\u3002", "\u5C0F\u3055\u306A\u30A2\u30A4\u30C7\u30A2\u3067\u3082\u69CB\u3044\u307E\u305B\u3093\u3002\u4E00\u7DD2\u306B\u6574\u7406\u3057\u3001\u3088\u308A\u826F\u3044\u65B9\u5411\u3078\u80B2\u3066\u3066\u3044\u304D\u307E\u3057\u3087\u3046\u3002 :)"],
-    quick: "\u30AF\u30A4\u30C3\u30AF\u30EA\u30F3\u30AF",
-    portfolio: "\u30DD\u30FC\u30C8\u30D5\u30A9\u30EA\u30AA\u3092\u898B\u308B",
-    resume: "\u5C65\u6B74\u66F8\u3092\u898B\u308B (PDF)",
-    faq: "\u3088\u304F\u3042\u308B\u3054\u8CEA\u554F",
-    resumeUnavailable: "\u5C65\u6B74\u66F8\u306EPDF\u306F\u307E\u3060\u7528\u610F\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
-    faqUnavailable: "\u3088\u304F\u3042\u308B\u3054\u8CEA\u554F\u306E\u5185\u5BB9\u306F\u307E\u3060\u7528\u610F\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002"
-  },
-  en: {
-    workLabel: "Selected projects",
-    workEyebrow: "02 / SELECTED WORK",
-    category: "Project categories",
-    sort: "Project order",
-    all: "All",
-    latest: "Latest",
-    original: "Original order",
-    count: (n) => `${n} projects`,
-    view: "View project",
-    unavailable: "Coming soon",
-    mediaUnavailable: "Media coming soon",
-    mediaFailed: "The media could not be loaded.",
-    detail: (title) => `View ${title} details`,
-    main: (title) => `View ${title} on Main`,
-    noProjects: "There are no projects in this category.",
-    viewAll: "View all work",
-    image: (title) => `${title} cover image`,
-    aboutEyebrow: "03 / ABOUT THE DESIGNER",
-    aboutLabel: "About the designer",
-    name: "Namsu Noh",
-    role: "UI/UX designer / Backend developer",
-    headline: ["Observe, document,", "and design experiences."],
-    introduction: "I find clues in the small contexts of everyday life and in user behavior, then document and structure them to design more natural and meaningful experiences.",
-    principlesLabel: "Design principles",
-    principles: [["Observe", "I carefully observe everyday contexts and user behavior to discover clues for design."], ["Document", "I organize observations into thoughts and references, identify what matters, and give the design a clear direction."], ["Connect", "I connect users, context, and technology to create more natural and sustainable experiences."]],
-    tools: "Tools / Workflow",
-    education: "Education",
-    school: "Kaywon University of Art & Design \xB7 Digital Media Design \xB7 Year 2, expected graduation",
-    portrait: "Portrait / To be added",
-    contactEyebrow: "04 / CONTACT",
-    contactHeading: "Let\u2019s talk.",
-    contactIntroduction: ["For project collaborations, commissions, or a quick question, feel free to get in touch anytime.", "I always welcome the chance to work together on good ideas and exciting projects."],
-    methodsLabel: "Contact methods",
-    methods: [{ title: "Email", lines: ["For project proposals, collaborations,", "and anything you would like to share."], label: "Send an email" }, { title: "Instagram", lines: ["Find the latest updates on my work", "and records of everyday life."], label: "View profile" }, { title: "Phone", lines: ["For project schedules or urgent inquiries,", "let\u2019s talk over the phone."] }],
-    emailAction: (email) => `Email ${email}`,
-    phoneAction: (phone) => `Call ${phone}`,
-    formLabel: "Project inquiry",
-    fields: { name: "Name", email: "Email", subject: "Subject", message: "Message", website: "Website" },
-    send: "Open in your email app",
-    sending: "Opening email draft\u2026",
-    status: { initial: "This opens a draft in your email app instead of using a sending server. Please send the email yourself.", invalid: "Please check your entries. The email draft has not been opened yet.", opened: "When your email app opens, review the draft and send it yourself. No email is sent from this page." },
-    error: { required: (label) => `Please enter your ${label.toLowerCase()}.`, length: (label, max) => `Keep ${label.toLowerCase()} within ${max} characters.`, line: (label) => `Enter ${label.toLowerCase()} on one line.`, email: "Please enter a valid email address.", nul: "The message contains a character that cannot be used.", honeypot: "The request could not be processed. Please check your entries.", mail: "The email app could not be opened. Please use the email link above." },
-    asideLabel: "Inquiry notes and quick links",
-    note: ["If you have a project in mind, feel free to tell me about it.", "Even a small idea is welcome. Let\u2019s organize it together and develop it in a better direction. :)"],
-    quick: "Quick links",
-    portfolio: "View portfolio",
-    resume: "View r\xE9sum\xE9 (PDF)",
-    faq: "Frequently asked questions",
-    resumeUnavailable: "The r\xE9sum\xE9 PDF has not been provided yet.",
-    faqUnavailable: "The frequently asked questions have not been provided yet."
+    intro: `\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u3054\u76F8\u8AC7\u3001\u5354\u696D\u306E\u3054\u63D0\u6848\u3001\u5236\u4F5C\u306E\u3054\u4F9D\u983C\u306A\u3069\u3001
+\u3069\u3046\u305E\u304A\u6C17\u8EFD\u306B\u304A\u8A71\u3057\u304F\u3060\u3055\u3044\u3002`,
+    title: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3084\u5354\u696D\u306B\u3064\u3044\u3066\u8A71\u3057\u307E\u3057\u3087\u3046\u3002",
+    invitation: `\u65B0\u3057\u3044\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3084\u30C7\u30B6\u30A4\u30F3\u30FB\u958B\u767A\u306E\u3054\u4F9D\u983C\u3001
+\u30B3\u30E9\u30DC\u30EC\u30FC\u30B7\u30E7\u30F3\u306E\u30A2\u30A4\u30C7\u30A2\u304C\u3042\u308A\u307E\u3057\u305F\u3089\u3001
+\u304A\u6C17\u8EFD\u306B\u3054\u9023\u7D61\u304F\u3060\u3055\u3044\u3002`,
+    jump: "\u30E1\u30C3\u30BB\u30FC\u30B8\u3092\u9001\u308B",
+    form: `\u4E00\u7DD2\u306B\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3092
+\u59CB\u3081\u307E\u305B\u3093\u304B\uFF1F`,
+    name: "\u304A\u540D\u524D",
+    reply: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9",
+    message: "\u30E1\u30C3\u30BB\u30FC\u30B8",
+    who: "\u304A\u540D\u524D\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044",
+    what: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306B\u3064\u3044\u3066\u304A\u77E5\u3089\u305B\u304F\u3060\u3055\u3044",
+    send: "\u554F\u3044\u5408\u308F\u305B\u308B",
+    subject: "\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u306E\u304A\u554F\u3044\u5408\u308F\u305B",
+    draft: "\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3067\u5185\u5BB9\u3092\u78BA\u8A8D\u3057\u3066\u9001\u4FE1\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    invalid: "\u5185\u5BB9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    idea: `\u30A2\u30A4\u30C7\u30A2\u304C\u3042\u308C\u3070\u3001\u30C7\u30B6\u30A4\u30F3\u304B\u3089\u5B9F\u88C5\u307E\u3067
+\u4E00\u7DD2\u306B\u8003\u3048\u307E\u3059\u3002`,
+    craft: "\u69CB\u60F3\u304B\u3089\u5B9F\u969B\u306E\u4F53\u9A13\u307E\u3067\u3001\u4E00\u7DD2\u306B\u5F62\u306B\u3057\u307E\u3059\u3002",
+    open: "\u65B0\u3057\u3044\u5354\u696D\u3084\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3092\u304A\u5F85\u3061\u3057\u3066\u3044\u307E\u3059\u3002"
   }
 };
-function usePageCopy() {
-  const { locale } = useLocale();
-  const language = Object.hasOwn(copy, locale) ? locale : "ko";
-  return { locale: language, t: copy[language] };
-}
-function Arrow({ diagonal = false }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: diagonal ? "M5 19 19 5M5 5h14v14" : "M3 12h18m-8-8 8 8-8 8", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) });
-}
-var contact = { email: "jujono2@gmail.com", phone: "010-5177-8426", phoneHref: "tel:+821051778426" };
-var fieldLimits = { name: 80, email: 254, subject: 120, message: 3e3, website: 200 };
-var fieldKeys = ["name", "email", "subject", "message"];
-var emptyFields = { name: "", email: "", subject: "", message: "", website: "" };
-var controlCharacter = /[\u0000-\u001f\u007f]/u;
-function validateFields(input) {
-  const values = { name: input.name.trim(), email: input.email.trim(), subject: input.subject.trim(), message: input.message.replace(/\r\n?/gu, "\n").trim(), website: input.website.trim() };
-  const errors = {};
-  for (const name of fieldKeys) {
-    if (!values[name]) errors[name] = "required";
-    else if (values[name].length > fieldLimits[name]) errors[name] = "length";
-  }
-  for (const name of ["name", "subject"]) if (values[name] && controlCharacter.test(values[name])) errors[name] = "line";
-  if (values.email && (controlCharacter.test(values.email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(values.email))) errors.email = "email";
-  if (values.message.includes("\0")) errors.message = "nul";
-  return { values, errors, formError: values.website ? "honeypot" : null, valid: !values.website && Object.keys(errors).length === 0 };
-}
-function ContactIcon({ name }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { width: "32", height: "32", viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", focusable: "false", children: [
-    name === "email" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M2 6h28v21H2z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m2 6 14 12L30 6" })
-    ] }),
-    name === "instagram" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "1", y: "1", width: "30", height: "30", rx: "7" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "16", cy: "16", r: "6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "25", cy: "7", r: "1", fill: "currentColor", stroke: "none" })
-    ] }),
-    name === "phone" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m8 2 5 7-4 4c2 5 5 8 10 10l4-4 7 5-3 6C13 31 1 19 2 5Z" })
-  ] });
-}
-function ContactMethods({ t }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "archive-contact-methods", "aria-label": t.methodsLabel, children: ["email", "instagram", "phone"].map((id, index) => {
-    const method = t.methods[index];
-    const href = id === "email" ? `mailto:${contact.email}` : id === "phone" ? contact.phoneHref : "https://www.instagram.com/beginnerboy.design/";
-    const label = id === "phone" ? contact.phone : method.label;
-    const aria = id === "email" ? t.emailAction(contact.email) : id === "phone" ? t.phoneAction(contact.phone) : label;
-    const title = id === "email" ? contact.email : id === "phone" ? contact.phone : "@beginnerboy.design";
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "archive-contact-method", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "archive-contact-method__icon", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactIcon, { name: id }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: method.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: method.lines.map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: line }, line)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", { href, "aria-label": aria, title, target: id === "instagram" ? "_blank" : void 0, rel: id === "instagram" ? "noopener noreferrer" : void 0, children: [
-          label,
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, { diagonal: true })
-        ] })
-      ] })
-    ] }, id);
-  }) });
-}
-function ContactForm({ t }) {
-  const [values, setValues] = (0, import_react2.useState)(emptyFields);
-  const [errors, setErrors] = (0, import_react2.useState)({});
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [status, setStatus] = (0, import_react2.useState)("initial");
-  const [formError, setFormError] = (0, import_react2.useState)(null);
-  const locked = (0, import_react2.useRef)(false);
-  const timer = (0, import_react2.useRef)(null);
-  (0, import_react2.useEffect)(() => () => clearTimeout(timer.current), []);
-  function change(name, value) {
-    setValues((previous) => ({ ...previous, [name]: value }));
-    if (name !== "website") setErrors((previous) => ({ ...previous, [name]: void 0 }));
-    setFormError(null);
-  }
+function InquiryForm({ t }) {
+  let [draft, setDraft] = (0, import_react.useState)(!1);
   function submit(event) {
     event.preventDefault();
-    if (locked.current) return;
-    const form = event.currentTarget;
-    const result = validateFields(values);
-    setErrors(result.errors);
-    setValues(result.values);
-    setFormError(result.formError);
-    if (!result.valid) {
-      setStatus("invalid");
-      const first = fieldKeys.find((name2) => result.errors[name2]);
-      if (first) form.elements.namedItem(first)?.focus();
-      return;
-    }
-    const { name, email, subject, message } = result.values;
-    const body = `${t.fields.name}: ${name}
-${t.fields.email}: ${email}
-
-${message}`;
-    const url = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    locked.current = true;
-    setBusy(true);
-    try {
-      window.location.assign(url);
-      setStatus("opened");
-    } catch {
-      setFormError("mail");
-    } finally {
-      timer.current = setTimeout(() => {
-        locked.current = false;
-        setBusy(false);
-      }, 600);
-    }
+    let form = event.currentTarget, [name, reply, message] = ["name", "email", "message"].map((key) => form.elements.namedItem(key));
+    for (let input of [name, message])
+      if (!input.value.trim()) {
+        input.setCustomValidity(t.invalid), input.reportValidity();
+        return;
+      }
+    let body = t.name + ": " + name.value.trim() + `\r
+` + t.reply + ": " + reply.value.trim() + `\r
+\r
+` + message.value.trim();
+    window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(t.subject) + "&body=" + encodeURIComponent(body), setDraft(!0);
   }
-  function fieldError(name) {
-    const code = errors[name];
-    if (!code) return null;
-    if (code === "required" || code === "line") return t.error[code](t.fields[name]);
-    if (code === "length") return t.error.length(t.fields[name], fieldLimits[name]);
-    return t.error[code];
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { className: "archive-contact-form", onSubmit: submit, noValidate: true, "aria-label": t.formLabel, "aria-describedby": "contact-form-status", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "archive-contact-form__honeypot", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: "contact-website", children: t.fields.website }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { id: "contact-website", name: "website", value: values.website, onChange: (event) => change("website", event.target.value), autoComplete: "off", tabIndex: -1, maxLength: fieldLimits.website })
-    ] }),
-    fieldKeys.map((name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: `archive-contact-field ${name === "subject" || name === "message" ? "archive-contact-field--wide" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { htmlFor: `contact-${name}`, children: [
-        t.fields[name],
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", children: "*" })
-      ] }),
-      name === "message" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", { id: `contact-${name}`, name, placeholder: `${t.fields[name]} *`, required: true, maxLength: fieldLimits[name], rows: 5, value: values[name], onChange: (event) => change(name, event.target.value), "aria-invalid": Boolean(errors[name]), "aria-describedby": errors[name] ? `contact-${name}-error` : void 0 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { id: `contact-${name}`, name, type: name === "email" ? "email" : "text", placeholder: `${t.fields[name]} *`, required: true, maxLength: fieldLimits[name], autoComplete: name === "name" ? "name" : name === "email" ? "email" : "off", value: values[name], onChange: (event) => change(name, event.target.value), "aria-invalid": Boolean(errors[name]), "aria-describedby": errors[name] ? `contact-${name}-error` : void 0 }),
-      " ",
-      errors[name] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "archive-contact-field__error", id: `contact-${name}-error`, children: fieldError(name) })
-    ] }, name)),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "archive-contact-form__submit", type: "submit", disabled: busy, children: [
-      busy ? t.sending : t.send,
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, { diagonal: true })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "archive-contact-form__status", id: "contact-form-status", role: "status", "aria-live": "polite", children: t.status[status] }),
-    formError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "archive-contact-form__error", role: "alert", children: t.error[formError] })
-  ] });
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+    "form",
+    {
+      id: "inquiry-form",
+      "aria-labelledby": "inquiry-title",
+      tabIndex: -1,
+      action: "mailto:" + email,
+      method: "post",
+      encType: "text/plain",
+      onSubmit: submit,
+      onInput: (event) => {
+        event.target.setCustomValidity(""), setDraft(!1);
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inquiry-brand", children: "NAMS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { id: "inquiry-title", children: t.form }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+          t.name,
+          " *",
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { name: "name", autoComplete: "name", maxLength: 80, required: !0, placeholder: t.who })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+          t.reply,
+          " *",
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "email", name: "email", autoComplete: "email", maxLength: 254, required: !0, placeholder: "example@email.com" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+          t.message,
+          " *",
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", { name: "message", rows: 1, maxLength: 3e3, required: !0, placeholder: t.what })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "submit", children: t.send }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { role: "status", children: draft ? t.draft : "" })
+      ]
+    }
+  );
+}
+function Arrow() {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { "aria-hidden": "true", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M2 22 22 2M3 2h19v19", stroke: "currentColor", strokeWidth: "1.5" }) });
 }
 function ContactPage() {
-  const { locale, t } = usePageCopy();
-  const c = contactCopy[locale];
-  const text = { ...t, send: c.send, status: { ...t.status, initial: c.draftHint }, methods: t.methods.map((method, index) => index === 1 ? { ...method, label: c.profile } : method) };
-  const { hrefFor } = (0, import_nams_selection.useProjectSelection)();
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_nams_shell.PageFrame, { className: "archive-page archive-page--contact", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "archive-contact", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "archive-contact__main", "aria-label": t.formLabel, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { className: "contact-intro", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "contact-eyebrow", children: "CONTACT" }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { className: "contact-title", children: t.contactHeading }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "archive-contact__introduction", children: t.contactIntroduction.map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: line }, line)) })
+  let { locale } = (0, import_nams_current.useLocale)(), t = copy[locale];
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", { className: "contact-studio", id: "main-content", tabIndex: -1, "data-locale": locale, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "contact-overview", "aria-labelledby": "contact-title", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { id: "contact-title", className: "contact-display", children: "Contact Me" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t.intro })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactMethods, { t: text }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ContactForm, { t: text })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", { className: "archive-contact__aside", "aria-label": t.asideLabel, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "archive-contact-note", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true" }),
-        c.biography.map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: line }, line))
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", { className: "archive-contact-quick", "aria-label": t.quick, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: t.quick }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_nams_link.default, { href: hrefFor("/work"), children: [
-          t.portfolio,
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "contact-spread", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "contact-invite", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: t.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t.invitation })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", disabled: true, title: t.resumeUnavailable, children: [
-          t.resume,
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.unavailable }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("aside", { children: biography_default[locale].map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: line }, line)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "contact-channels", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", { href: "mailto:" + email, children: [
+            "E-mail",
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", { href: instagram, target: "_blank", rel: "noopener noreferrer", children: [
+            "Instagram",
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
+          ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", disabled: true, title: c.coverUnavailable, children: [
-          c.coverLetter,
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.unavailable }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", disabled: true, title: t.faqUnavailable, children: [
-          t.faq,
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.unavailable }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", { className: "contact-jump", href: "#inquiry-form", children: [
+          t.jump,
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Arrow, {})
         ] })
       ] })
-    ] })
-  ] }) });
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { className: "contact-inquiry", "aria-labelledby": "talk-title", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inquiry-inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "inquiry-brand", children: "NAMS" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inquiry-columns", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InquiryForm, { t }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inquiry-talk", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { className: "contact-display", id: "talk-title", children: "LET\u2019S TALK." }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t.idea }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "DESIGN \xD7 CODE" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t.craft }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "OPEN TO COLLABORATE" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: t.open })
+        ] })
+      ] })
+    ] }) })
+  ] });
 }
 
-return module.exports;})().ContactPage;;var __pageRequire=require;var revisedPages=(function(){var module={exports:{}};var exports=module.exports;var originalRequire=__pageRequire;function require(name){if(name==='nams-current')return{useLocale,projects:originalRequire('nams-projects').projects,useProjectSelection:originalRequire('nams-selection').useProjectSelection,Link:originalRequire('nams-link')};return originalRequire(name)}
+return module.exports.ContactPage;})();var __pageRequire=require;var revisedPages=(function(){var module={exports:{}};var exports=module.exports;var originalRequire=__pageRequire;function require(name){if(name==='nams-current')return{useLocale,projects:originalRequire('nams-projects').projects,useProjectSelection:originalRequire('nams-selection').useProjectSelection,Link:originalRequire('nams-link')};return originalRequire(name)}
 "use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2136,7 +1915,7 @@ function RedesignedMain() {
   ] });
 }
 function RedesignedShell({ children }) {
-  const pathname = (0, import_nams_navigation.usePathname)();
+  const pathname = (0, import_nams_navigation.usePathname)().replace(/^\/(about|contact)(?:\/|\.html)$/, "/$1");
   const { copy } = useLocale();
   const previousPath = (0, import_react5.useRef)(pathname);
   const Page = { "/": RedesignedMain, "/work": import_nams_current_shell.WorkPage, "/about": import_nams_current_shell.AboutPage, "/contact": import_nams_current_shell.ContactPage }[pathname];
@@ -2157,4 +1936,4 @@ function RedesignedShell({ children }) {
   ] });
 }
 
-return module.exports;})().RedesignedShell;}},e=>{e.O(0,[580,619,394,441,255,358],()=>e(e.s=4350)),_N_E=e.O()}]);
+return module.exports;})().RedesignedShell;},6715:(e,t,a)=>{"use strict";a.d(t,{G:()=>i});var r=a(5155),l=a(2115),s=a(5239);function i(e){let{project:t,stage:a=!1}=e,i=(0,l.useRef)(null),[n,o]=(0,l.useState)(!1),[c,d]=(0,l.useState)(!1),[u,h]=(0,l.useState)(!1),[m,p]=(0,l.useState)(!1),g=a&&t.video&&!n;if((0,l.useEffect)(()=>{let e=i.current;if(!e)return;let t=window.matchMedia("(prefers-reduced-motion: reduce)"),a=navigator.connection;function r(){if(!e)return;let r=!t.matches&&!(null==a?void 0:a.saveData);p(r),!r||document.hidden?e.pause():e.play().catch(()=>{})}return r(),t.addEventListener("change",r),document.addEventListener("visibilitychange",r),null==a||a.addEventListener("change",r),()=>{e.pause(),t.removeEventListener("change",r),document.removeEventListener("visibilitychange",r),null==a||a.removeEventListener("change",r)}},[g]),g)return(0,r.jsx)("video",{ref:i,className:"project-media",src:t.video,poster:t.poster,muted:!0,playsInline:!0,loop:!0,autoPlay:m,preload:"metadata","aria-label":"".concat(t.title," 모션"),onError:()=>o(!0)});let j=a&&n&&t.poster&&!c?t.poster:t.image;return j&&!(j===t.image&&u)?(0,r.jsx)(s.default,{className:"project-media",src:j,alt:"".concat(t.title," ").concat(a&&n?"미디어":"대표 이미지"),fill:!0,unoptimized:!0,sizes:a?"(max-width: 767px) 100vw, 90vw":"(max-width: 767px) 100vw, (max-width: 1439px) 50vw, 33vw",priority:a,onError:()=>{j===t.poster?d(!0):h(!0)}}):(0,r.jsx)("span",{className:a?"media-empty media-empty--stage":"media-empty",children:(0,r.jsx)("span",{className:a&&t.image?void 0:"sr-only",children:t.image?"미디어를 불러오지 못했습니다.":"미디어 준비 중"})})}},7114:(e,t,a)=>{"use strict";a.d(t,{H:()=>l});var r=a(5155);function l(e){let{direction:t="right"}=e;return(0,r.jsx)("svg",{width:"24",height:"24",viewBox:"0 0 24 24",fill:"none","aria-hidden":"true",style:{transform:"left"===t?"rotate(180deg)":"down"===t?"rotate(90deg)":void 0},children:(0,r.jsx)("path",{d:"M3 12h18M13 4l8 8-8 8",stroke:"currentColor",strokeWidth:"1.5",strokeLinecap:"round",strokeLinejoin:"round"})})}},7186:(e,t,a)=>{Promise.resolve().then(a.bind(a,5399)),Promise.resolve().then(a.bind(a,4385))},8435:(e,t,a)=>{"use strict";function r(e){if("published"!==e.status)return null;if(e.externalUrl)try{let t=new URL(e.externalUrl);return"https:"!==t.protocol||t.username||t.password?null:t.href}catch(e){return null}return e.slug&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug)?"/work/".concat(e.slug):null}a.d(t,{X:()=>r})}},e=>{e.O(0,[619,394,441,255,358],()=>e(e.s=7186)),_N_E=e.O()}]);
