@@ -876,9 +876,10 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
   transition: opacity 160ms ease-out;
 }
 .nams-about-mark[data-reading] > svg { opacity: 1; }
+.about-reading-face { fill: var(--paper); fill-opacity: .32; }
 .about-reading-line {
   stroke: var(--paper);
-  stroke-width: 2;
+  stroke-width: 3;
   vector-effect: non-scaling-stroke;
   transition: transform 280ms cubic-bezier(.2,.65,.3,1);
 }
@@ -889,7 +890,7 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
   inset-inline-start: 0;
   bottom: -4px;
   width: 24px;
-  height: 1px;
+  height: 2px;
   background: currentColor;
   transform-origin: left;
   transform: scaleX(0);
