@@ -866,38 +866,8 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 }
 
 .nams-about-mark { position: relative; }
-.nams-about-mark > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 160ms ease-out;
-}
-.nams-about-mark[data-reading] > svg { opacity: 1; }
-.about-reading-face { fill: var(--paper); fill-opacity: .32; }
-.about-reading-line {
-  stroke: var(--paper);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-  transition: transform 280ms cubic-bezier(.2,.65,.3,1);
-}
-.nams-about-facts h2 { position: relative; }
-.nams-about-facts h2::after {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: -4px;
-  width: 24px;
-  height: 2px;
-  background: currentColor;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 180ms ease-out;
-}
-.nams-about-facts [data-reading] h2::after { transform: scaleX(1); }
+.nams-fold { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: currentColor; }
+.nams-about-mark[data-fold-active] { mask: none; background: transparent; }
+.nams-about-mark[data-fold-active] .nams-fold { display: block; }
+.nams-fold-side { fill: var(--muted); }
 .nams-about-explore a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) {
-  .nams-about-mark > svg, .about-reading-line, .nams-about-facts h2::after { transition: none; }
-}
