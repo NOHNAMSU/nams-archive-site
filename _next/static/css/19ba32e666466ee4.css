@@ -93,13 +93,6 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 @keyframes language-menu-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 .page-transition { animation: none; }
 .site-footer { color: var(--muted); font-size: 10px; line-height: 18px; letter-spacing: 2px; min-height: 88px; padding: 28px var(--edge); }
-:root[data-theme] .showcase-page,
-:root[data-theme] .showcase-topbar,
-:root[data-theme] .showcase-content,
-:root[data-theme] .showcase-motion,
-:root[data-theme] .showcase-footer-actions { color: var(--ink); background: var(--paper); border-color: var(--line); }
-:root[data-theme] .showcase-video-error,
-:root[data-theme] .showcase-top-link { color: var(--ink); background: var(--surface); border-color: var(--line); }
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) {
