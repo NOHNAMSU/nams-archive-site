@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[2865,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-1f11f8bc2c4cd0e9.js","177","static/chunks/app/layout-8695c099b0053d3e.js"],"ProjectSelectionProvider"]
-3:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-1f11f8bc2c4cd0e9.js","246","static/chunks/app/work/page-e75488628c88b6dc.js"],"SiteShell"]
+2:I[2865,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-aa653e7d819e732d.js","177","static/chunks/app/layout-8695c099b0053d3e.js"],"ProjectSelectionProvider"]
+3:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-aa653e7d819e732d.js","246","static/chunks/app/work/page-e75488628c88b6dc.js"],"SiteShell"]
 4:I[9766,[],""]
 5:I[8924,[],""]
 7:I[4431,[],"OutletBoundary"]
