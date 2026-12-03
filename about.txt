@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-2:I[2865,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-20ddf79e5cb001eb.js","177","static/chunks/app/layout-e5542d0026168731.js"],"ProjectSelectionProvider"]
-3:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-20ddf79e5cb001eb.js","220","static/chunks/app/about/page-d24901acf8935b38.js"],"SiteShell"]
+2:I[2865,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-537ad64b4d517c70.js","177","static/chunks/app/layout-e5542d0026168731.js"],"ProjectSelectionProvider"]
+3:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-537ad64b4d517c70.js","220","static/chunks/app/about/page-d24901acf8935b38.js"],"SiteShell"]
 4:I[9766,[],""]
 5:I[8924,[],""]
-6:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-20ddf79e5cb001eb.js","220","static/chunks/app/about/page-d24901acf8935b38.js"],"PageFrame"]
+6:I[5399,["619","static/chunks/619-ba102abea3e3d0e4.js","394","static/chunks/394-537ad64b4d517c70.js","220","static/chunks/app/about/page-d24901acf8935b38.js"],"PageFrame"]
 e:I[7150,[],""]
 :HL["/_next/static/css/19ba32e666466ee4.css","style"]
 :HL["/_next/static/css/11f6cc89a4a160bf.css","style"]
