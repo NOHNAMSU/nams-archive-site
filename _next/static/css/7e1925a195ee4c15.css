@@ -854,3 +854,5 @@ html:has(.contact-gallery) { scrollbar-gutter: auto; }
   .contact-gallery-intro h1 { font-size: clamp(28px,7.8vw,40px); }
   .contact-gallery[data-locale="ja"] h1 { font-size: clamp(24px,7.8vw,40px); word-break: normal; }
 }
+
+.nams-work-card[data-project-id="no-fixed-form"] .nams-work-card__media img{object-fit:contain;background:#090909}
