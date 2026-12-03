@@ -805,14 +805,21 @@ body, .archive-layout, .page-frame { transition: background-color 280ms ease, co
 
 .nams-work-card[data-project-id="no-fixed-form"] .nams-work-card__media img{object-fit:contain;background:#090909}
 
-html:has(.contact-artboard) {
-  background: #fff;
-  color-scheme: light;
-  scrollbar-gutter: auto;
+.contact-artboard-surface { flex: 1; background: #fff; }
+.contact-artboard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 968;
+  overflow: hidden;
 }
-html:has(.contact-artboard) body { background: #fff; }
-.contact-artboard { position: relative; width: 100%; }
-.contact-artboard__image { display: block; width: 100%; height: auto; }
+.contact-artboard__image {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .contact-artboard__link { position: absolute; display: block; }
 .contact-artboard__link:focus-visible {
   outline: 2px solid #2467b2;
