@@ -1,0 +1,39 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: inset(-10px -4px 10px -4px)) {
+    :is(:root:not([data-nams-main-note-entered]) .redesigned-main__note, .redesigned-main__note[data-note-revealing]) > p {
+      animation: nams-main-note-reveal 550ms cubic-bezier(.165, .84, .44, 1) var(--note-reveal-delay, 0ms) backwards;
+      /* Equally spaced samples of GSAP power3.out, 1 - (1 - t)^4. */
+      animation-timing-function: linear(
+        0, .119262, .227524, .325484, .413818, .493178, .564194, .627471,
+        .683594, .733123, .776596, .814528, .847412, .875716, .899887, .920348,
+        .9375, .95172, .963364, .972762, .980225, .986037, .990463, .993743,
+        .996094, .99771, .998764, .999404, .999756, .999923, .999985, .999999, 1
+      );
+    }
+
+    .redesigned-main__note > p:nth-child(2) { --note-reveal-delay: 120ms; }
+    .redesigned-main__note > p:nth-child(3) { --note-reveal-delay: 240ms; }
+  }
+}
+
+@keyframes nams-main-note-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    clip-path: inset(-10px -4px 10px -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 -4px 0 -4px);
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .redesigned-main[data-locale='ko'] .redesigned-main__note > p:nth-child(2) {
+    transition: transform 220ms ease-out;
+  }
+  .redesigned-main[data-locale='ko'] .redesigned-main__note:not([data-note-revealing]):hover > p:nth-child(2) {
+    transform: translateY(-2px);
+  }
+}
