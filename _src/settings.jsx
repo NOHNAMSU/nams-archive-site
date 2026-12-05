@@ -25,9 +25,9 @@ export function Settings({locale}) {
     return ()=>window.removeEventListener('nams:themechange',sync);
   },[]);
   return <div className="settings">
-    <select aria-label={{ko:'언어 선택',en:'Choose language',ja:'言語を選択'}[locale]} value={locale} onChange={e=>window.NamsLocale.set(e.target.value)}>
-      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+    <select aria-label={{ko:'언어 선택',en:'Choose language'}[locale]} value={locale} onChange={e=>window.NamsLocale.set(e.target.value)}>
+      <option value="ko">한국어</option><option value="en">English</option>
     </select>
-    <button type="button" aria-label={{ko:'다크 모드',en:'Dark mode',ja:'ダークモード'}[locale]} aria-pressed={theme==='dark'} onClick={e=>window.NamsTheme.set(theme==='dark'?'light':'dark',e)}><span aria-hidden="true">◩</span></button>
+    <button type="button" aria-label={{ko:'다크 모드',en:'Dark mode'}[locale]} aria-pressed={theme==='dark'} onClick={e=>window.NamsTheme.set(theme==='dark'?'light':'dark',e)}><span aria-hidden="true">◩</span></button>
   </div>;
 }

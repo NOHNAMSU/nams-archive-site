@@ -2,9 +2,13 @@
 (() => {
   if (window.NamsLocale) return;
   const key = 'nams-locale';
-  const valid = value => ['ko', 'ja', 'en'].includes(value);
+  const valid = value => value === 'ko' || value === 'en';
   let locale = 'ko';
-  try { const saved = localStorage.getItem(key); if (valid(saved)) locale = saved; } catch {}
+  try {
+    const saved = localStorage.getItem(key);
+    if (valid(saved)) locale = saved;
+    else if (saved) localStorage.setItem(key, locale);
+  } catch {}
   const apply = (next, persist = true) => {
     if (!valid(next)) return;
     locale = next;

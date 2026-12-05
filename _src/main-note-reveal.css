@@ -1,6 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (clip-path: inset(-10px -4px 10px -4px)) {
-    :is(:root:not([data-nams-main-note-entered]) .redesigned-main__note, .redesigned-main__note[data-note-revealing]) > p {
+    :root:not([data-nams-main-note-entered]) .redesigned-main__note > p:not(:nth-child(2)) {
       animation: nams-main-note-reveal 550ms cubic-bezier(.165, .84, .44, 1) var(--note-reveal-delay, 0ms) backwards;
       /* Equally spaced samples of GSAP power3.out, 1 - (1 - t)^4. */
       animation-timing-function: linear(
@@ -11,7 +11,6 @@
       );
     }
 
-    .redesigned-main__note > p:nth-child(2) { --note-reveal-delay: 120ms; }
     .redesigned-main__note > p:nth-child(3) { --note-reveal-delay: 240ms; }
   }
 }
@@ -26,14 +25,5 @@
     opacity: 1;
     transform: translateY(0);
     clip-path: inset(0 -4px 0 -4px);
-  }
-}
-
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .redesigned-main[data-locale='ko'] .redesigned-main__note > p:nth-child(2) {
-    transition: transform 220ms ease-out;
-  }
-  .redesigned-main[data-locale='ko'] .redesigned-main__note:not([data-note-revealing]):hover > p:nth-child(2) {
-    transform: translateY(-2px);
   }
 }
