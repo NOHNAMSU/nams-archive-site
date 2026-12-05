@@ -23,7 +23,7 @@ main:focus{outline:0}
 .settings{display:flex;align-items:center;gap:8px;color:var(--sub)}
 .settings select,.settings button,.nams-work-sort select{border:0;background:var(--paper);min-height:32px;font-size:13px}
 .settings select:focus{outline:none;box-shadow:none}
-.settings select:focus-visible{text-decoration:underline;text-underline-offset:.25em;color:var(--ink)}
+.settings select:focus-visible{color:var(--ink)}
 .settings button{font-size:18px}
 .foot{margin-top:auto;background:#000;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;padding:1.67vw 4.6875vw;min-height:6.25vw;font-size:clamp(13px,.833vw,20px)}
 .foot .brand{min-height:24px}.foot p{margin-top:4px}
