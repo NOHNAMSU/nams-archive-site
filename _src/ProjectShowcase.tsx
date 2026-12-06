@@ -1,0 +1,167 @@
+import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
+import {createPortal} from 'react-dom';
+import type {Showcase} from './showcases';
+
+const prefix = '#project=';
+type Visit = {project: Showcase; scroll: number; closing: boolean};
+
+export function useShowcaseNavigation(projects: Showcase[]) {
+  const [visit, setVisit] = useState<Visit | null>(null);
+  const trigger = useRef<HTMLAnchorElement | null>(null);
+  const leaving = useRef(false);
+  useEffect(() => {
+    function sync() {
+      leaving.current = false;
+      const project = projects.find(p => location.hash === prefix + p.slug);
+      if (!project) {
+        setVisit(current => current && {...current, closing:true});
+        return;
+      }
+      // Give bookmarks and new tabs a real Work entry for Back and Forward.
+      if (history.state?.showcase !== project.slug) {
+        const detail = location.href;
+        history.replaceState(history.state, '', location.pathname + location.search);
+        history.pushState({showcase:project.slug, workScroll:window.scrollY}, '', detail);
+      }
+      setVisit({project, scroll:history.state.workScroll ?? 0, closing:false});
+    }
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, [projects]);
+
+  function open(project: Showcase, anchor: HTMLAnchorElement) {
+    if (visit || location.hash === prefix + project.slug) return;
+    trigger.current = anchor;
+    const scroll = window.scrollY;
+    history.pushState({showcase:project.slug, workScroll:scroll}, '', prefix + project.slug);
+    setVisit({project, scroll, closing:false});
+  }
+  const close = useCallback(() => {
+    if (!leaving.current && location.hash.startsWith(prefix)) {
+      leaving.current = true;
+      history.back();
+    }
+  }, []);
+  const finish = useCallback(() => setVisit(current => current?.closing ? null : current), []);
+  return {visit, open, close, finish, trigger};
+}
+
+type Props = {
+  visit: Visit; locale: string; onClose: () => void; onExit: () => void;
+  trigger: {current: HTMLAnchorElement | null};
+};
+
+export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props) {
+  const {project, closing, scroll} = visit;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const hero = useRef<HTMLImageElement>(null);
+  const [prepared, setPrepared] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [failed, setFailed] = useState<string[]>([]);
+  const [retries, setRetries] = useState<Record<string, number>>({});
+  const heroRetry = retries[project.sections[0].asset];
+  const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const en = locale === 'en';
+
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setReduce(media.matches);
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
+
+  useLayoutEffect(() => {
+    const panel = dialog.current!;
+    const doc = document.documentElement;
+    const archive = document.getElementById('archive')!;
+    const overflow = doc.style.overflow, gutter = doc.style.scrollbarGutter;
+    const returnTo = trigger.current?.isConnected ? trigger.current :
+      Array.from(archive.querySelectorAll<HTMLAnchorElement>('.showcase-link')).find(a => a.hash === prefix + project.slug);
+    if (window.innerWidth > doc.clientWidth) doc.style.scrollbarGutter = 'stable';
+    doc.style.overflow = 'hidden';
+    panel.showModal();
+    panel.focus({preventScroll:true});
+    archive.style.setProperty('--showcase-origin', (scroll + window.innerHeight / 2) + 'px');
+    return () => {
+      panel.close();
+      archive.removeAttribute('data-showcase');
+      archive.style.removeProperty('--showcase-origin');
+      doc.style.overflow = overflow;
+      doc.style.scrollbarGutter = gutter;
+      if (returnTo?.isConnected) returnTo.focus({preventScroll:true});
+      window.scrollTo({top:scroll, behavior:'instant'});
+    };
+  }, [project, scroll, trigger]);
+
+  useEffect(() => {
+    let active = true;
+    const img = hero.current;
+    if (img) img.decode().then(() => {if (active) setPrepared(true);}).catch(() => {
+      if (active) {
+        setFailed(prev => Array.from(new Set([...prev, project.sections[0].asset])));
+        setPrepared(true);
+      }
+    });
+    return () => {active = false;};
+  }, [project, heroRetry]);
+
+  // Preserve the on-screen transform when Back/Forward reverses a transition.
+  useLayoutEffect(() => {
+    const panel = dialog.current!;
+    const archive = document.getElementById('archive')!;
+    if (closing && !prepared) {onExit(); return;}
+    if (!prepared) return;
+    archive.dataset.showcase = closing ? 'return' : 'open';
+    setSettled(false);
+    const from = getComputedStyle(panel).transform;
+    const to = closing ? 'translateY(100%)' : 'translateY(0%)';
+    panel.style.transform = to;
+    const finish = () => {if (closing) onExit(); else setSettled(true);};
+    if (reduce || !panel.animate) {finish(); return;}
+    const motion = panel.animate([{transform:from}, {transform:to}], {
+      duration:closing ? 700 : 900,
+      easing:closing ? 'cubic-bezier(.76,0,.24,1)' : 'cubic-bezier(.22,1,.36,1)',
+    });
+    motion.onfinish = finish;
+    return () => {
+      panel.style.transform = getComputedStyle(panel).transform;
+      motion.onfinish = null;
+      motion.cancel();
+    };
+  }, [prepared, closing, reduce, onExit]);
+
+  return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase"
+    aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
+    onKeyDown={event => {
+      if (event.key !== 'Tab') return;
+      const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (!first) {event.preventDefault(); return;}
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }}
+    onCancel={event => {event.preventDefault(); onClose();}}>
+    {project.sections.map((section, index) => <div key={section.asset} className="showcase-section">
+      <img ref={index === 0 ? hero : undefined} src={project.directory + section.asset + '.svg' + (retries[section.asset] ? '?retry=' + retries[section.asset] : '')}
+        width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"
+        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>
+      {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
+      {failed.includes(section.asset) && <button type="button" className="showcase-retry" onClick={() => {
+        setFailed(prev => prev.filter(asset => asset !== section.asset));
+        setRetries(prev => ({...prev, [section.asset]:(prev[section.asset] || 0)+1}));
+      }}>
+        {en ? 'Retry image' : '이미지 다시 불러오기'}</button>}
+      {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
+        className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
+        disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
+    </div>)}
+  </dialog>, document.body);
+}

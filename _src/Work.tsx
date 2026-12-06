@@ -3,6 +3,8 @@ import {useLocale} from './settings';
 import {WorkHeading} from './WorkHeading';
 import {useWorkMotion} from './useWorkMotion';
 import {useWorkSelection} from './work-selection';
+import {ProjectShowcase, useShowcaseNavigation} from './ProjectShowcase';
+import {pocketShowcase} from './showcases';
 
 const categories = ['all', 'uiux', 'web', 'branding', 'graphic', '3d'] as const;
 type Category = typeof categories[number];
@@ -13,17 +15,16 @@ const copy = {
 const entries = [
   {id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design']},
   {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction']},
-  {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign']},
+  {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], showcase:pocketShowcase},
   {id:'no-fixed-form', title:'NO FIEXD FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction']},
   {id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space']},
   {id:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', categories:['web','uiux'], label:['웹 · 인터랙션','Web · Interaction']},
 ];
+const showcases = entries.flatMap(entry => entry.showcase ? [entry.showcase] : []);
 
 function ProjectCover({src, srcSet, title, failedLabel}: {src:string; srcSet?:string; title:string; failedLabel:string}) {
   const [failed, setFailed] = useState(false);
   return failed ? <span className="nams-work-card__failure" role="status">{failedLabel}</span> :
-    // Existing responsive assets are served directly by the static Cloudflare export.
-    // eslint-disable-next-line @next/next/no-img-element
     <img src={src} srcSet={srcSet} sizes="(max-width: 700px) 90vw, 45vw" alt={title} loading="lazy" decoding="async" ref={image=>{
       // An SSR image can fail before hydration attaches the error event handler.
       if(image?.complete && image.naturalWidth===0) setFailed(true);
@@ -44,6 +45,7 @@ export function WorkPage() {
   const allFilter=useRef<HTMLButtonElement>(null);
   useWorkMotion(gridRef);
   const selection=useWorkSelection();
+  const showcase=useShowcaseNavigation(showcases);
   const category=categories.includes(selection.category as Category)?selection.category:'all';
   const order=selection.order;
   const choose=(value:Category)=>selection.change('category',value);
@@ -55,7 +57,7 @@ export function WorkPage() {
   const announcement=locale==='ko'
     ? `${categoryLabel} 작업 ${count}개`
     : `${count} ${count===1?'project':'projects'} in ${categoryLabel}`;
-  const languageIndex={ko:0,en:1}[locale];
+  const languageIndex=locale==='en'?1:0;
   return <main id="main-content" tabIndex={-1} className="nams-work-page" data-locale={locale} data-work-ready={selection.ready || undefined}>
     <WorkHeading category={category} count={count} ready={selection.ready} announcement={announcement}>
       <div className="nams-work-toolbar">
@@ -77,6 +79,12 @@ export function WorkPage() {
           <div className="nams-work-card__media">{cover ?
             <ProjectCover src={cover[0]+'-852.webp'} srcSet={cover[0]+'-852.webp 852w, '+cover[0]+'-'+cover[1]+'.webp '+cover[1]+'w'} title={title} failedLabel={t.failed}/>
             : <span className="sr-only">{t.pending}</span>}</div>
+          {entry.showcase && <a className="showcase-link" href={'#project='+entry.showcase.slug}
+            aria-label={title+' — '+t.detail} aria-haspopup="dialog" onClick={event=>{
+              if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              showcase.open(entry.showcase!,event.currentTarget);
+            }}/>}
         </article>;
       })}
     </div>
@@ -84,5 +92,7 @@ export function WorkPage() {
       choose('all');
       allFilter.current?.focus();
     }}>{t.reset}</button></div>}
+    {showcase.visit && <ProjectShowcase visit={showcase.visit} locale={locale} trigger={showcase.trigger}
+      onClose={showcase.close} onExit={showcase.finish}/>}
   </main>;
 }

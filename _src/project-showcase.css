@@ -1,0 +1,48 @@
+.nams-work-card:has(.showcase-link) { position: relative; }
+.showcase-link { position: absolute; inset: 0; }
+.nams-work-card:has(.showcase-link) .nams-work-card__media img {
+  transition-duration: 450ms;
+}
+#archive[data-showcase] {
+  transform-origin: 50% var(--showcase-origin);
+  transition: transform 800ms var(--ease), opacity 800ms var(--ease);
+}
+#archive[data-showcase="open"] { transform: scale(.985); opacity: .65; }
+#archive[data-showcase="return"] { transition-duration: 700ms; }
+
+dialog.project-showcase {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #171717;
+  background: white;
+  transform: translateY(100%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.project-showcase::backdrop { background: transparent; }
+.project-showcase[data-settled="true"] { overflow-y: auto; }
+.showcase-section { position: relative; }
+.showcase-section > img { display: block; width: 100%; height: auto; }
+.showcase-control {
+  position: absolute;
+  min-width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  /* Keep the entire hit target inside the image at phone widths. */
+  left: clamp(22px, var(--control-x), calc(100% - 22px));
+  top: max(22px, var(--control-y));
+  padding: 0;
+}
+.showcase-control:focus-visible { outline: 2px solid #171717; outline-offset: -2px; }
+.showcase-retry { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 8px 16px; }

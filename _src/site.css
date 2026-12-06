@@ -1,4 +1,5 @@
 @import './main-note-reveal.css';
+@import './project-showcase.css';
 @font-face{font-family:Wanted;src:url('/assets/fonts/WantedSansVariable.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 :root{--paper:#fff;--ink:#111;--sub:#666;--fine:#dedede;--slot:#f4f4f4;--bar:#fafafa;--ease:cubic-bezier(.22,1,.36,1);font-family:Wanted,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 :root[data-theme=dark]{--paper:#141518;--ink:#f3f2ef;--sub:#b3b4bc;--fine:#414248;--slot:#232429;--bar:#1c1d21}
