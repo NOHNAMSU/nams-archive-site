@@ -1,6 +1,8 @@
-import {useEffect, useRef, useState} from 'react';
+import {useRef, useState} from 'react';
 import {useLocale} from './settings';
+import {WorkHeading} from './WorkHeading';
 import {useWorkMotion} from './useWorkMotion';
+import {useWorkSelection} from './work-selection';
 
 const categories = ['all', 'uiux', 'web', 'branding', 'graphic', '3d'] as const;
 type Category = typeof categories[number];
@@ -36,10 +38,10 @@ const covers:Record<string,[string,number]>={
   'sky-garden':['/assets/projects/work/sky-garden-glow',1704],
   'uniqlo-uiux-redesign':['/assets/projects/work/uniqlo-app',1704],
 };
-import {useWorkSelection} from './work-selection';
 export function WorkPage() {
   const {locale}=useLocale();
   const t=copy[locale], gridRef=useRef<HTMLDivElement>(null);
+  const allFilter=useRef<HTMLButtonElement>(null);
   useWorkMotion(gridRef);
   const selection=useWorkSelection();
   const category=categories.includes(selection.category as Category)?selection.category:'all';
@@ -48,17 +50,21 @@ export function WorkPage() {
   const sort=(value:string)=>selection.change('order',value);
   // Published dates are tied or unspecified. Preserve the authored order for ties.
   const displayed=entries.filter(entry=>category==='all'||entry.categories.includes(category));
+  const count=displayed.length;
+  const categoryLabel=t.filters[categories.indexOf(category as Category)];
+  const announcement=locale==='ko'
+    ? `${categoryLabel} 작업 ${count}개`
+    : `${count} ${count===1?'project':'projects'} in ${categoryLabel}`;
   const languageIndex={ko:0,en:1}[locale];
-  return <main id="main-content" tabIndex={-1} className="nams-work-page" data-locale={locale}>
-    <div className="nams-work-heading">
-      <span className="work-count" role="status" aria-live="polite"><span key={displayed.length}>{displayed.length}</span></span><h1>WORK.</h1>
+  return <main id="main-content" tabIndex={-1} className="nams-work-page" data-locale={locale} data-work-ready={selection.ready || undefined}>
+    <WorkHeading category={category} count={count} ready={selection.ready} announcement={announcement}>
       <div className="nams-work-toolbar">
         <div className="nams-work-filters" role="group" aria-label={locale==='ko'?'작업 분류':'Work categories'}>
-          {categories.map((id,index)=><button type="button" key={id} data-category={id} aria-pressed={category===id} onClick={()=>choose(id)}>{t.filters[index]}</button>)}
+          {categories.map((id,index)=><button type="button" key={id} ref={id==='all'?allFilter:undefined} data-category={id} aria-pressed={category===id} onClick={()=>choose(id)}>{t.filters[index]}</button>)}
         </div>
         <label className="nams-work-sort"><span className="sr-only">{t.sort}</span><select aria-label={t.sort} value={order} onChange={event=>sort(event.target.value)}><option value="latest">{t.latest}</option><option value="original">{t.original}</option></select></label>
       </div>
-    </div>
+    </WorkHeading>
     <div className="nams-work-grid" ref={gridRef}>
       {displayed.map(entry=>{
         const title=locale==='en' && entry.id==='sky-garden' ? 'Sky Garden'
@@ -74,6 +80,9 @@ export function WorkPage() {
         </article>;
       })}
     </div>
-    {!displayed.length&&<div className="nams-work-empty" role="status"><p>{t.empty}</p><button onClick={()=>choose('all')}>{t.reset}</button></div>}
+    {!count&&<div className="nams-work-empty"><p>{t.empty}</p><button type="button" onClick={()=>{
+      choose('all');
+      allFilter.current?.focus();
+    }}>{t.reset}</button></div>}
   </main>;
 }

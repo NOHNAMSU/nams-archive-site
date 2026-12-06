@@ -40,9 +40,15 @@ main:focus{outline:0}
 .slogan .line{display:block;text-wrap:balance}
 .redesigned-main__note{left:4.6875%;top:34.35vw;font-size:clamp(14px,.9375vw,22px);line-height:1.45;letter-spacing:-.018em}
 .nams-work-page{width:90%;margin:0 auto;padding:6.15vw 0 8.54vw}
-.nams-work-heading{display:grid;grid-template-columns:16.55% 1fr auto;align-items:end;margin-bottom:2.91vw}
+.nams-work-heading{display:grid;grid-template-columns:minmax(max-content,16.55%) minmax(0,1fr) auto;align-items:end;margin-bottom:2.91vw}
 .work-count,.nams-work-heading h1{font-size:6.25vw;font-weight:400;line-height:.9;letter-spacing:-.045em}
-.work-count{overflow:hidden;font-variant-numeric:tabular-nums}.work-count>span{display:block}
+.work-count{position:relative;overflow:hidden;justify-self:start;min-inline-size:2ch;margin-block:-8px;padding-block:8px;font-variant-numeric:tabular-nums}
+.work-count__current{display:block}
+.work-count__previous{position:absolute;inset:8px 0 auto;opacity:0}
+.work-title{position:relative;justify-self:start;white-space:nowrap}
+.work-title__glyph,.work-title__period{display:inline-block}
+.work-title__sweep{position:absolute;inset:0;opacity:0;pointer-events:none;color:color-mix(in srgb,var(--ink) 55%,var(--paper))}
+[data-work-pending] .nams-work-page:not([data-work-ready]) :is(.work-count,.work-title,.work-result-status,.nams-work-toolbar,.nams-work-grid){visibility:hidden}
 .nams-work-toolbar,.nams-work-filters{display:flex;align-items:center;gap:clamp(6px,.52vw,12px)}
 .nams-work-filters button,.nams-work-empty button{padding:0 clamp(12px,1.15vw,24px);min-height:clamp(32px,2.19vw,48px);border:1px solid var(--fine);border-radius:32px;background:var(--paper);font-size:clamp(13px,.83vw,18px);transition:background 160ms,color 160ms}
 .nams-work-filters button[aria-pressed=true],.nams-work-filters button:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
@@ -81,7 +87,18 @@ main:focus{outline:0}
 .contact dt{font-weight:690;min-width:6.9vw}.contact dd a+a{margin-left:3.25vw}
 .missing{padding:10vw}
 @media(prefers-reduced-motion:no-preference){
-  .enter-line,.work-count span{animation:line-in 340ms var(--ease)}
+  .enter-line{animation:line-in 340ms var(--ease)}
+  :is(:root:not([data-work-pending]) .nams-work-page,.nams-work-page[data-work-ready]) .nams-work-heading:not([data-work-interacted]) :is(.work-count__current,.work-title__letters .work-title__glyph){
+    animation:work-heading-enter 240ms var(--ease) var(--work-entry-delay,0ms) backwards
+  }
+  .work-title__glyph:nth-child(2){--work-entry-delay:40ms}
+  .work-title__glyph:nth-child(3){--work-entry-delay:80ms}
+  .work-title__glyph:nth-child(4){--work-entry-delay:120ms}
+  .work-title__glyph:nth-child(5){--work-entry-delay:160ms}
+  @keyframes work-heading-enter{
+    from{transform:translateY(16px);opacity:0;clip-path:inset(-8px -8px 16px)}
+    to{transform:translateY(0);opacity:1;clip-path:inset(-8px)}
+  }
   @keyframes line-in{from{opacity:0;transform:translateY(.27em);clip-path:inset(0 0 70%)}to{opacity:1;transform:none;clip-path:inset(0)}}
   .contact-intro,.nams-about-intro{animation:line-in 360ms var(--ease)}
   :root[data-theme-motion=reveal]::view-transition-new(root){animation:theme-in 420ms ease-out}
@@ -89,7 +106,7 @@ main:focus{outline:0}
   @keyframes theme-in{from{clip-path:circle(0 at var(--theme-x) var(--theme-y))}to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}}
 }
 @media(max-width:1000px){
-  .nams-work-heading{grid-template-columns:16.5% 1fr;row-gap:24px}.nams-work-toolbar{grid-column:1/-1;justify-self:end}.nams-work-card__bar{min-height:40px}
+  .nams-work-heading{grid-template-columns:minmax(max-content,16.5%) minmax(0,1fr);row-gap:24px}.nams-work-toolbar{grid-column:1/-1;justify-self:end}.nams-work-card__bar{min-height:40px}
   .nams-about-hero{margin-left:6vw;grid-template-columns:29vw 1fr}.nams-about-facts,.nams-about-explore{margin-inline:6vw;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .nams-about-page,.contact{min-height:65vw}.slogan{top:20vw;font-size:clamp(18px,2.4vw,25px)}
 }
@@ -102,7 +119,7 @@ main:focus{outline:0}
   .redesigned-main__design{width:85%}.redesigned-main__builder{align-self:flex-end;width:88%;gap:5vw}
   .slogan{width:83%;align-self:flex-end;min-height:3.5em;font-size:clamp(19px,4.5vw,28px);display:grid;align-content:center}
   .redesigned-main__note{margin-top:16px}
-  .nams-work-page{width:88%;padding:32px 0 64px}.nams-work-heading{margin-bottom:24px;grid-template-columns:20% 1fr}.nams-work-heading h1,.work-count{font-size:64px}
+  .nams-work-page{width:88%;padding:32px 0 64px}.nams-work-heading{margin-bottom:24px;grid-template-columns:minmax(max-content,20%) minmax(0,1fr);column-gap:8px}.nams-work-heading h1,.work-count{font-size:64px}
   .nams-work-toolbar{justify-self:start;flex-wrap:wrap;gap:8px}.nams-work-filters{flex-wrap:wrap;gap:8px}.nams-work-sort{border:0;padding:0}
   .nams-work-grid{grid-template-columns:1fr;gap:32px}.nams-work-card__bar{gap:8px;padding:8px 12px;border-radius:8px;flex-wrap:wrap;margin-bottom:8px}.nams-work-card h2{font-size:15px;min-width:45%}.nams-work-card__dots{display:none}.nams-work-card__media{border-radius:12px}
   .nams-about-page,.contact{min-height:0;padding:32px 6vw 56px}

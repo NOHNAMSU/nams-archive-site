@@ -1,10 +1,10 @@
-import {useEffect, useState} from 'react';
+import {useLayoutEffect, useState} from 'react';
 export function useWorkSelection() {
-  const [query,setQuery]=useState({category:'all',order:'latest'});
-  useEffect(()=>{
+  const [query,setQuery]=useState({category:'all',order:'latest',ready:false});
+  useLayoutEffect(()=>{
     function sync() {
       const params=new URLSearchParams(location.search);
-      setQuery({category:params.get('category') || 'all',order:params.get('order')==='original'?'original':'latest'});
+      setQuery({category:params.get('category') || 'all',order:params.get('order')==='original'?'original':'latest',ready:true});
     }
     sync();
     window.addEventListener('popstate',sync);
