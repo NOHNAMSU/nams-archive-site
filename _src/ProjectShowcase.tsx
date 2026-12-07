@@ -119,7 +119,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     archive.dataset.showcase = closing ? 'return' : 'open';
     setSettled(false);
     const from = getComputedStyle(panel).transform;
-    const to = closing ? 'translateY(100%)' : 'translateY(0%)';
+    const to = closing ? 'translateX(100%)' : 'translateX(0%)';
     panel.style.transform = to;
     const finish = () => {if (closing) onExit(); else setSettled(true);};
     if (reduce || !panel.animate) {finish(); return;}
