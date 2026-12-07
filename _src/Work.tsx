@@ -34,7 +34,7 @@ function ProjectCover({src, srcSet, title, failedLabel}: {src:string; srcSet?:st
 
 const covers:Record<string,[string,number]>={
   'pop-ing':['/assets/projects/work/pop-ing-imac-marble',1704],
-  'gentlemonster-pocket':['/assets/edition/pocket',1704],
+  'gentlemonster-pocket':['/assets/edition/pocket-silver',1704],
   'no-fixed-form':['/assets/projects/work/no-fixed-form-ink',1599],
   'sky-garden':['/assets/projects/work/sky-garden-glow',1704],
   'uniqlo-uiux-redesign':['/assets/projects/work/uniqlo-app',1704],
