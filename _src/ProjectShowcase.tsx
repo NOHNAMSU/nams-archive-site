@@ -85,8 +85,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       Array.from(archive.querySelectorAll<HTMLAnchorElement>('.showcase-link')).find(a => a.hash === prefix + project.slug);
     if (window.innerWidth > doc.clientWidth) doc.style.scrollbarGutter = 'stable';
     doc.style.overflow = 'hidden';
+    // Set native dialog focus before opening so it cannot scroll to a footer link.
+    panel.autofocus = true;
     panel.showModal();
     panel.focus({preventScroll:true});
+    panel.scrollTop = 0;
     archive.style.setProperty('--showcase-origin', (scroll + window.innerHeight / 2) + 'px');
     return () => {
       panel.close();
@@ -140,6 +143,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
     onKeyDown={event => {
       if (event.key !== 'Tab') return;
+      if (!settled || closing) {event.preventDefault(); return;}
       const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
       const first = controls[0], last = controls[controls.length - 1];
       if (!first) {event.preventDefault(); return;}
@@ -169,7 +173,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
-      {section.links && <nav className="showcase-external-links" aria-label={en?'Project links':'프로젝트 링크'}>
+      {section.links && <nav className="showcase-external-links" inert={!settled || closing} aria-label={en?'Project links':'프로젝트 링크'}>
         {section.links.map(({href,label,x,y,width,height})=><a href={href} key={href}
           target="_blank" rel="noreferrer"
           style={{'--link-right':(1920-x-width)/1920*100+'%', '--link-top':(y+height/2)/section.height*100+'%', '--link-width':width/1920*100+'%'} as CSSProperties}>
