@@ -186,7 +186,9 @@ export const uniqloShowcase: Showcase = {
   slug:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', directory:'/assets/projects/uniqlo-showcase/', controls,
   sections:[
     {asset:'hero',height:1080,alt:'UNIQLO 모바일 앱 리디자인 대표 목업'},
-    {asset:'overview',height:863,alt:'UNIQLO Mobile App Redesign 프로젝트 소개',links:[
+    {asset:'overview-uniqlo-redesign',height:863,alt:'UNIQLO Mobile App Redesign 프로젝트 소개',paragraphs:[
+      '유니클로 모바일 앱에서 상품을 찾고 구매 전후 정보를 확인하는 흐름을 재설계한 UI/UX 프로젝트입니다. 홈에서는 브랜드 콘텐츠와 상품 탐색을 연결하고, 카테고리와 상품 목록에서는 원하는 상품을 쉽게 찾고 비교할 수 있도록 정보의 우선순위를 정리했습니다. 알림과 마이페이지에는 주문 내역과 쿠폰 등 주요 정보를 이용 목적에 맞춰 배치했습니다.',
+    ],links:[
       {href:'https://www.figma.com/proto/XUWtmpCk24Q10moKG2mPF3/2026_UIUX_%EC%A7%81%EB%AC%B4%EC%88%98%ED%96%89%ED%8F%89%EA%B0%802_%EB%85%B8%EB%82%A8%EC%88%98?node-id=1223-75&viewport=663%2C122%2C0.04&t=dFUmNPkMM9CqTFCi-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1223%3A75&page-id=949%3A93',label:'앱 쇼잉 보기',x:130,y:447,width:103,height:25},
     ]},
     {asset:'app',height:900,alt:'유니클로 앱 홈, 카테고리와 제품 목록 목업'},
