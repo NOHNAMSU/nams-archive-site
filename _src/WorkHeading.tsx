@@ -1,4 +1,5 @@
 import {useLayoutEffect, useRef, type ReactNode} from 'react';
+import glyphs from './work-title-paths.json';
 
 const title = 'WORK.';
 const easing = 'cubic-bezier(.22, 1, .36, 1)';
@@ -75,6 +76,12 @@ export function WorkHeading({category, count, ready, announcement, children}: Wo
     };
   }, [category, count, ready]);
 
+  const titles = glyphs.map(({x, width, d}) => (
+    <svg key={x} width={width} height={90} viewBox={`${x} 244 ${width} 90`}>
+      <path d={d} fill="currentColor"/>
+    </svg>
+  ));
+
   return <div className="nams-work-heading" ref={heading}>
     <span className="work-count" aria-hidden="true">
       <span className="work-count__current" ref={incoming}>{count}</span>
@@ -82,12 +89,12 @@ export function WorkHeading({category, count, ready, announcement, children}: Wo
     </span>
     <h1 className="work-title" aria-label={title}>
       <span className="work-title__letters" aria-hidden="true">
-        {Array.from(title, letter => <span className="work-title__glyph" key={letter}>
-          {letter === '.' ? <span ref={period} className="work-title__period">.</span> : letter}
+        {titles.map((glyph, index) => <span className="work-title__glyph" key={glyph.key}>
+          {index === titles.length - 1 ? <span ref={period} className="work-title__period">{glyph}</span> : glyph}
         </span>)}
       </span>
       <span ref={sweep} className="work-title__sweep" aria-hidden="true">
-        {Array.from(title, letter => <span className="work-title__glyph" key={letter}>{letter}</span>)}
+        {titles}
       </span>
     </h1>
     <span className="sr-only work-result-status" role="status" aria-atomic="true">{announcement}</span>

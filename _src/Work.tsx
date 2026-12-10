@@ -9,21 +9,24 @@ import {pocketShowcase} from './showcases';
 const categories = ['all', 'uiux', 'web', 'branding', 'graphic', '3d'] as const;
 type Category = typeof categories[number];
 const copy = {
-  ko: {filters:['전체','UI/UX','웹','브랜딩','그래픽','3D'], sort:'정렬', latest:'최신순', original:'기존순', empty:'이 분류의 작업은 준비 중입니다.', reset:'전체 보기', pending:'준비 중', failed:'이미지를 불러오지 못했습니다.', detail:'프로젝트 보기'},
-  en: {filters:['All','UI/UX','Web','Branding','Graphic','3D'], sort:'Sort', latest:'Latest', original:'Original', empty:'Work in this category is being prepared.', reset:'View all', pending:'Coming soon', failed:'The image could not be loaded.', detail:'View project'},
+  ko: {filters:['전체','UI/UX','웹','브랜딩','그래픽','3D'], sort:'정렬', latest:'최신순', original:'기존순', empty:'이 분류의 작업은 준비 중입니다.', reset:'전체 보기', failed:'이미지를 불러오지 못했습니다.', detail:'프로젝트 보기'},
+  en: {filters:['All','UI/UX','Web','Branding','Graphic','3D'], sort:'Sort', latest:'Latest', original:'Original', empty:'Work in this category is being prepared.', reset:'View all', failed:'The image could not be loaded.', detail:'View project'},
 };
 const entries = [
-  {id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design']},
-  {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction']},
-  {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], showcase:pocketShowcase},
-  {id:'no-fixed-form', title:'NO FIEXD FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction']},
-  {id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space']},
-  {id:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', categories:['web','uiux'], label:['웹 · 인터랙션','Web · Interaction']},
+  {id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design'], cover:'for-me', coverWidth:1704},
+  {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction'], cover:'pop-ing', coverWidth:1599},
+  {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], cover:'pocket', coverWidth:852, showcase:pocketShowcase},
+  {id:'no-fixed-form', title:'NO FIEXD FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction'], cover:'no-fixed-form', coverWidth:852},
+  {id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space'], cover:'sky-garden', coverWidth:852},
+  {id:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', categories:['web','uiux'], label:['웹 · 인터랙션','Web · Interaction'], cover:'uniqlo', coverWidth:1599},
 ];
 const showcases = entries.flatMap(entry => entry.showcase ? [entry.showcase] : []);
 
-function ProjectCover({src, srcSet, title, failedLabel}: {src:string; srcSet?:string; title:string; failedLabel:string}) {
+function ProjectCover({asset, width, title, failedLabel}: {asset:string; width:number; title:string; failedLabel:string}) {
   const [failed, setFailed] = useState(false);
+  const path = '/assets/projects/work-20261210/' + asset;
+  const src = path + '-852.webp';
+  const srcSet = width > 852 ? `${src} 852w, ${path}-${width}.webp ${width}w` : undefined;
   return failed ? <span className="nams-work-card__failure" role="status">{failedLabel}</span> :
     <img src={src} srcSet={srcSet} sizes="(max-width: 700px) 90vw, 45vw" alt={title} loading="lazy" decoding="async" ref={image=>{
       // An SSR image can fail before hydration attaches the error event handler.
@@ -32,13 +35,6 @@ function ProjectCover({src, srcSet, title, failedLabel}: {src:string; srcSet?:st
 }
 
 
-const covers:Record<string,[string,number]>={
-  'pop-ing':['/assets/projects/work/pop-ing-imac-marble',1704],
-  'gentlemonster-pocket':['/assets/edition/pocket-silver',1704],
-  'no-fixed-form':['/assets/projects/work/no-fixed-form-ink',1599],
-  'sky-garden':['/assets/projects/work/sky-garden-glow',1704],
-  'uniqlo-uiux-redesign':['/assets/projects/work/uniqlo-app',1704],
-};
 export function WorkPage() {
   const {locale}=useLocale();
   const t=copy[locale], gridRef=useRef<HTMLDivElement>(null);
@@ -73,12 +69,11 @@ export function WorkPage() {
           : locale==='en' && entry.id==='uniqlo-uiux-redesign' ? 'UNIQLO UI/UX Redesign' : entry.title;
         const number=String(entries.findIndex(item=>item.id===entry.id)+1).padStart(2,'0');
         const header=<><span className="nams-work-card__number">{number}</span><h2>{title}</h2><span className="nams-work-card__category">{entry.label[languageIndex]}</span><span className="nams-work-card__dots" aria-hidden="true"><span/><span/><span/></span></>;
-        const cover=covers[entry.id];
         return <article className="nams-work-card" key={entry.id} data-project-id={entry.id}>
           <div className="nams-work-card__bar">{header}</div>
-          <div className="nams-work-card__media">{cover ?
-            <ProjectCover src={cover[0]+'-852.webp'} srcSet={cover[0]+'-852.webp 852w, '+cover[0]+'-'+cover[1]+'.webp '+cover[1]+'w'} title={title} failedLabel={t.failed}/>
-            : <span className="sr-only">{t.pending}</span>}</div>
+          <div className="nams-work-card__media">
+            <ProjectCover asset={entry.cover} width={entry.coverWidth} title={title} failedLabel={t.failed}/>
+          </div>
           {entry.showcase && <a className="showcase-link" href={'#project='+entry.showcase.slug}
             aria-label={title+' — '+t.detail} aria-haspopup="dialog" onClick={event=>{
               if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

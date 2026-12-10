@@ -46,8 +46,10 @@ main:focus{outline:0}
 .work-count{position:relative;overflow:hidden;justify-self:start;min-inline-size:2ch;margin-block:-8px;padding-block:8px;font-variant-numeric:tabular-nums}
 .work-count__current{display:block}
 .work-count__previous{position:absolute;inset:8px 0 auto;opacity:0}
-.work-title{position:relative;justify-self:start;white-space:nowrap}
-.work-title__glyph,.work-title__period{display:inline-block}
+.work-title{position:relative;justify-self:start;display:flex;align-items:center;height:.9em}
+.work-title__letters,.work-title__sweep{display:flex;align-items:center}
+.work-title__glyph,.work-title__period{display:block}
+.work-title svg{display:block;width:auto;height:.75em}
 .work-title__sweep{position:absolute;inset:0;opacity:0;pointer-events:none;color:color-mix(in srgb,var(--ink) 55%,var(--paper))}
 [data-work-pending] .nams-work-page:not([data-work-ready]) :is(.work-count,.work-title,.work-result-status,.nams-work-toolbar,.nams-work-grid){visibility:hidden}
 .nams-work-toolbar,.nams-work-filters{display:flex;align-items:center;gap:clamp(6px,.52vw,12px)}
@@ -84,6 +86,10 @@ main:focus{outline:0}
 .email-cta:is(:hover,:focus-visible){color:var(--paper);background:var(--ink)}
 .contact small{white-space:pre-line;line-height:1.4;font-size:clamp(13px,.833vw,20px)}
 .metal{position:absolute;left:50.42%;top:9.32vw;width:30.1vw;height:auto}
+.metal>img{display:block;width:100%;height:auto}
+.metal>canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;opacity:0}
+.metal[data-active]>canvas{visibility:visible;opacity:1;transition:opacity 240ms var(--ease)}
+.metal[data-active]>img{visibility:hidden;transition:visibility 0s linear 240ms}
 .contact dl{margin:6.65vw 4.6875vw 6.5vw}.contact dl>div{display:flex;align-items:baseline;gap:12px;margin-bottom:2.38vw}
 .contact dt{font-weight:690;min-width:6.9vw}.contact dd a+a{margin-left:3.25vw}
 .missing{padding:10vw}
@@ -128,7 +134,7 @@ main:focus{outline:0}
   .nams-about-intro h2{margin-top:24px}.nams-about-intro p{margin-top:12px}
   .nams-about-facts,.nams-about-explore{margin:40px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.nams-about-facts section p{margin-top:8px}
   .contact-intro{width:100%;margin:0}.contact-intro p{margin-top:16px}.email-cta{min-height:40px;margin:24px 0 12px}
-  .metal{display:block;position:static;width:clamp(190px,55vw,300px);margin:24px auto}
+  .metal{display:block;position:relative;left:auto;top:auto;width:clamp(190px,55vw,300px);margin:24px auto}
   .contact dl{margin:24px 0 0}.contact dl>div{margin-bottom:16px}.contact dt{min-width:72px}
 }
 @media(max-width:450px){.nams-about-facts{grid-template-columns:1fr}.nams-about-explore{grid-template-columns:1fr 1fr}.nams-about-intro h2{font-size:18px}}
@@ -141,4 +147,13 @@ main:focus{outline:0}
   ::view-transition-group(*){animation-duration:240ms;animation-timing-function:var(--ease)}
   :root[data-theme-motion] .mast,:root[data-theme-motion] .foot{view-transition-name:none}
 }
-@media(min-width:1001px){.nams-work-filters button{min-width:3.4vw}.nams-work-toolbar{padding-bottom:.4vw}}
+@media(min-width:1001px){
+  .nams-work-filters button{min-width:var(--filter-width,3.4vw);padding-inline:.65vw;white-space:nowrap}
+  .nams-work-filters button[data-category="all"]{--filter-width:3.855vw}
+  .nams-work-filters button[data-category="uiux"]{--filter-width:4.74vw}
+  .nams-work-filters button[data-category="web"]{--filter-width:3.7vw}
+  .nams-work-filters button:is([data-category="branding"],[data-category="graphic"]){--filter-width:4.95vw}
+  .nams-work-toolbar{gap:.75vw;padding-bottom:.48vw}
+  .nams-work-sort{min-width:5.16vw;padding-left:.95vw}
+  .nams-work-sort select{width:100%}
+}
