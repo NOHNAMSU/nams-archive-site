@@ -6,6 +6,7 @@ const copy={
 };
 export function AboutPage(){
   const {locale}=useLocale(); const t=copy[locale];
+  const resumeDownload=locale==='en'?'Download PDF':'PDF 다운로드';
   return <main id="main-content" tabIndex={-1} className="nams-about-page" data-locale={locale}>
     <div className="nams-about-content">
       <section className="nams-about-hero" aria-labelledby="nams-about-title">
@@ -18,7 +19,14 @@ export function AboutPage(){
         <section><h2>EXPERTISE</h2><p>{t.expert[0]}<br/>{t.expert[1]}</p><p className="nams-about-muted">{t.expertDetail}</p></section>
         <section><h2>TOOLS</h2><p>Figma · VS Code<br/>Blender · After Effects</p><p className="nams-about-muted">AI : ChatGPT · Codex · Claude Code</p></section>
       </div>
-      <nav className="nams-about-explore" aria-label="Explore"><h2>EXPLORE</h2><span role="link" aria-disabled="true" title={t.pending}>{t.resume}<span className="sr-only"> — {t.pending}</span></span><span role="link" aria-disabled="true" title={t.pending}>{t.letter}<span className="sr-only"> — {t.pending}</span></span><a href='/work/'>{t.projects}</a></nav>
+      <nav className="nams-about-explore" aria-label="Explore">
+        <h2>EXPLORE</h2>
+        <a href="/assets/namsu-noh-resume.pdf" download="이력서.pdf" title={resumeDownload}>
+          {t.resume}<span className="sr-only"> — {resumeDownload}</span>
+        </a>
+        <span role="link" aria-disabled="true" title={t.pending}>{t.letter}<span className="sr-only"> — {t.pending}</span></span>
+        <a href="/work/">{t.projects}</a>
+      </nav>
     </div>
   </main>;
 }
