@@ -85,6 +85,26 @@ dialog.project-showcase {
   transform: translateY(-50%);
 }
 .showcase-external-links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 701px) {
+  .showcase-external-links[data-compact] a { min-width: 24px; height: 32px; }
+}
+.showcase-contact-links {
+  position: absolute;
+  top: 61.67%;
+  right: 4.6875%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: clamp(12px, .8333vw, 16px);
+}
+.showcase-contact-links a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.showcase-contact-links a:is(:hover, :focus-visible) { text-decoration: underline; }
 @media(max-width: 700px) {
   .showcase-external-links { padding: 0 6vw 16px; }
   .showcase-external-links a {
@@ -98,6 +118,15 @@ dialog.project-showcase {
     text-decoration: underline;
   }
   .showcase-external-links span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .showcase-contact-links {
+    position: static;
+    justify-content: flex-end;
+    padding: 0 4.6875% 8px;
+    transform: none;
+    background: #000;
+    font-size: 14px;
+  }
+  .showcase-contact-links a { min-height: 44px; }
 }
 
 @keyframes mockup-scroll {

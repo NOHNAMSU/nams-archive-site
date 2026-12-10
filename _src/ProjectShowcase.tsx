@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
 import {SkyGardenCompare} from './SkyGardenCompare';
+import {links as contactLinks} from './settings';
 
 const prefix = '#project=';
 type Visit = {project: Showcase; scroll: number; closing: boolean};
@@ -186,12 +187,19 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
-      {section.links && <nav className="showcase-external-links" inert={!settled || closing} aria-label={en?'Project links':'프로젝트 링크'}>
+      {section.links && <nav className="showcase-external-links" data-compact={section.compactLinks || undefined}
+        inert={!settled || closing} aria-label={en?'Project links':'프로젝트 링크'}>
         {section.links.map(({href,label,x,y,width,height})=><a href={href} key={href}
           target="_blank" rel="noreferrer"
           style={{'--link-right':(1920-x-width)/1920*100+'%', '--link-top':(y+height/2)/section.height*100+'%', '--link-width':width/1920*100+'%'} as CSSProperties}>
           <span>{label}</span>
         </a>)}
+      </nav>}
+      {section.footerContacts && <nav className="showcase-contact-links" inert={!settled || closing}
+        aria-label={en?'Contact links':'연락처 링크'}>
+        <a href={contactLinks.email}>E-mail</a>
+        <span aria-hidden="true">/</span>
+        <a href={contactLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
       </nav>}
     </div>)}
   </dialog>, document.body);

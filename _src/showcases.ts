@@ -17,7 +17,8 @@ export type Showcase = {
   title: string;
   directory: string;
   sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup;
-    embeddedMockup?:EmbeddedMockup; comparison?:ImageComparison; links?:ShowcaseLink[]; cards?:ShowcaseCard[]}[];
+    embeddedMockup?:EmbeddedMockup; comparison?:ImageComparison; links?:ShowcaseLink[];
+    compactLinks?:boolean; footerContacts?:boolean; cards?:ShowcaseCard[]}[];
   // Centers and widths of the controls drawn in the original 1920-wide hero.
   controls: {x: number; y: number; width: number}[];
 };
@@ -62,7 +63,7 @@ export const pocketShowcase: Showcase = {
     {asset:'closing', height:581, alt:'마무리', paragraphs:[
       'POCKET × GENTLE MONSTER는 가상의 브랜드 협업을 통해 새로운 미적 가능성을 탐구하는 디자인 프로젝트입니다. 제품과 이미지, 공간과 디지털 경험을 하나의 세계관으로 연결하며, 기존 브랜드의 정체성을 존중하는 동시에 새로운 방향성을 제안합니다.',
     ]},
-    {asset:'footer', height:120, alt:'NAMS. Design × Code · Implementation. E-mail / Instagram.'},
+    {asset:'footer-contacts', height:120, alt:'NAMS. Design × Code · Implementation.', footerContacts:true},
   ],
 };
 
@@ -167,7 +168,7 @@ export const skyGardenShowcase: Showcase = {
   slug:'sky-garden', title:'하늘 정원', directory:gardenDirectory, controls,
   sections:[
     {asset:'hero',height:1200,alt:'하늘 정원의 전체 3D 조감도'},
-    {asset:'overview',height:848,alt:'하늘 정원 3D 환경 디자인 프로젝트와 제작 도구',links:[
+    {asset:'overview-sky-garden',height:848,alt:'하늘 정원 3D 환경 디자인 프로젝트. 제작 도구 ChatGPT, Codex, Blender, After Effects.',compactLinks:true,links:[
       {href:'https://youtu.be/gr8fq4qMNEk',label:'3D 공간 영상',x:1539,y:640,width:112,height:25},
       {href:gardenDirectory+'sky-garden-vr.mp4',label:'VR 영상',x:1677,y:640,width:72,height:25},
     ]},
