@@ -85,11 +85,15 @@ export const popShowcase: Showcase = {
       'POP-ING은 물리적 공간의 한계를 넘어 브랜드의 세계관을 디지털 공간으로 확장하는 기업 맞춤형 온라인 팝업 전시 서비스입니다. 기업의 서비스 이용을 위한 공식 홈페이지와 관람객이 직접 탐색하고 체험할 수 있는 온라인 전시 웹사이트를 구축했습니다.',
       '브랜드의 목적과 관람객의 경험을 하나의 서비스로 연결하고, 공간 디자인과 웹 인터페이스, 인터랙션을 결합하여 새로운 형태의 브랜드 경험을 제안합니다.',
     ]},
-    {asset:'corporate', height:1080, alt:'모니터 안에서 스크롤되는 POP-ING 기업용 사이트의 메인, 서비스 및 솔루션, 제작 과정과 프로젝트 아카이브', mockup:{
-      poster:popDirectory+'corporate.webp', frame:popDirectory+'corporate.webp', duration:24,
+    {asset:'corporate', height:1080, alt:'모니터 안에서 POP-ING 기업용 사이트의 메인 화면부터 서비스, 프로젝트, 문의, FAQ와 푸터까지 스크롤되는 모습', mockup:{
+      poster:popDirectory+'corporate.webp', frame:popDirectory+'corporate.webp', duration:40,
       screen:{x:344,y:96,width:1238,height:650,
         clip:'polygon(.35% 0,99.7% 0,100% .6%,100% 99.4%,99.7% 100%,.65% 100%,.32% 99.4%,0 .6%)'},
-      panels:[{src:popDirectory+'corporate-track.svg',width:1238,height:3113}],
+      panels:[
+        {src:popDirectory+'corporate-screen-1.svg',width:1920,height:2576},
+        {src:popDirectory+'corporate-screen-2.svg',width:1920,height:3134},
+        {src:popDirectory+'corporate-screen-3.svg',width:1920,height:3960},
+      ],
     }},
     {asset:'corporate-notes', height:1946, alt:'브랜드와 경험을 연결하는 인터페이스. 기업용 서비스 및 솔루션, 제작 과정과 프로젝트 아카이브.', paragraphs:[
       '온라인 팝업 전시의 가치와 제작 서비스를 체계적으로 소개하고, 기업이 목적에 맞는 전시 형태를 선택하도록 정보 구조를 설계했습니다. 제작 과정과 프로젝트 아카이브를 연결해 서비스의 이해를 돕습니다.',
