@@ -10,11 +10,14 @@ export type ShowcaseLink = {href:string; label:string; x:number; y:number; width
 
 type ShowcaseCard = {asset:string; alt:string; x:number; y:number; width:number; height:number};
 
+type EmbeddedMockup = {x:number; y:number; width:number; height:number; alt:string; mockup:Mockup};
+export type ImageComparison = {day:string; night:string};
 export type Showcase = {
   slug: string;
   title: string;
   directory: string;
-  sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup; links?:ShowcaseLink[]; cards?:ShowcaseCard[]}[];
+  sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup;
+    embeddedMockup?:EmbeddedMockup; comparison?:ImageComparison; links?:ShowcaseLink[]; cards?:ShowcaseCard[]}[];
   // Centers and widths of the controls drawn in the original 1920-wide hero.
   controls: {x: number; y: number; width: number}[];
 };
@@ -72,7 +75,7 @@ const chessGallery = [
   {x:131,y:904,alt:'흰 체스 말과 조명으로 둘러싸인 전시 벽'},
   {x:694,y:904,alt:'원형 홀 중앙의 크리스마스 캐릭터'},
   {x:1262,y:904,alt:'체스판 전시장 전체를 내려다본 모습'},
-].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.webp',width:533,height:450}));
+].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.svg',width:533,height:450}));
 
 export const popShowcase: Showcase = {
   slug:'pop-ing',
@@ -86,7 +89,7 @@ export const popShowcase: Showcase = {
       '브랜드의 목적과 관람객의 경험을 하나의 서비스로 연결하고, 공간 디자인과 웹 인터페이스, 인터랙션을 결합하여 새로운 형태의 브랜드 경험을 제안합니다.',
     ]},
     {asset:'corporate', height:1080, alt:'모니터 안에서 POP-ING 기업용 사이트의 메인 화면부터 서비스, 프로젝트, 문의, FAQ와 푸터까지 스크롤되는 모습', mockup:{
-      poster:popDirectory+'corporate.webp', frame:popDirectory+'corporate.webp', duration:40,
+      poster:popDirectory+'corporate.svg', frame:popDirectory+'corporate.svg', duration:40,
       screen:{x:344,y:96,width:1238,height:650,
         clip:'polygon(.35% 0,99.7% 0,100% .6%,100% 99.4%,99.7% 100%,.65% 100%,.32% 99.4%,0 .6%)'},
       panels:[
@@ -113,5 +116,84 @@ export const popShowcase: Showcase = {
       {href:'https://kwdmd.github.io/CapStone/',label:'CHESS GAMBIT 월드 맵 구현',x:1532,y:291,width:258,height:24},
     ]},
     {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'},
+  ],
+};
+
+const controls = popShowcase.controls;
+const footer = {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'};
+const noFixedDirectory = '/assets/projects/no-fixed-form-showcase/';
+const noFixedDesktop = noFixedDirectory + 'desktop-poster.webp';
+
+export const noFixedFormShowcase: Showcase = {
+  slug:'no-fixed-form', title:'NO FIXED FORM', directory:noFixedDirectory, controls,
+  sections:[
+    {asset:'hero',height:1180,alt:'NO FIXED FORM — 검은 패브릭과 손글씨 캠페인 로고'},
+    {asset:'overview',height:760,alt:'Yohji Yamamoto 콘셉트 리브랜딩과 디지털 경험',links:[
+      {href:'https://www.behance.net/gallery/259763437/NO-FIXED-FORM-Yohji-Yamamoto-Rebranding',label:'Behance 보기',x:975,y:604,width:142,height:30},
+      {href:'https://www.figma.com/proto/yAghzQFSKQgbgeLxTQYbE3/%EA%B2%BD%ED%97%98%EB%94%94%EC%9E%90%EC%9D%B8?node-id=670-2&viewport=321%2C130%2C0.05&t=knuE949sxRGOEEQp-1&scaling=min-zoom&content-scaling=fixed&page-id=297%3A55',label:'웹 쇼잉 전체 보기',x:1227,y:604,width:164,height:30},
+    ]},
+    {asset:'tailoring',height:1364,alt:'해체와 재구성 — 소재, 해체, 재구성의 세 이미지'},
+    {asset:'identity',height:1264,alt:'손글씨 워드마크, 컬러, 그래픽 응용과 시그니처 아이콘'},
+    {asset:'campaign',height:1832,alt:'캠페인 포스터, 인스타그램 피드와 스토리'},
+    {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
+    {asset:'digital',height:1056,alt:'캠페인 데스크톱과 모바일 렌더링',embeddedMockup:{
+      x:131,y:285,width:1097,height:617,alt:'NO FIXED FORM 웹사이트가 푸터까지 내려갔다가 처음으로 돌아오는 화면',
+      mockup:{poster:noFixedDesktop,frame:noFixedDesktop,duration:18.34,
+        screen:{x:192,y:56,width:1536,height:864,clip:'inset(0 round .52% / .93%)'},
+        panels:[{src:noFixedDirectory+'homepage.webp',width:1536,height:6560}]},
+    }},
+    {asset:'space',height:1056,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
+    {asset:'closing',height:715,alt:'BEYOND FORM. BEYOND FUNCTION.'}, footer,
+  ],
+};
+
+export const forMeShowcase: Showcase = {
+  slug:'for-me', title:'FOR ME', directory:'/assets/projects/for-me-showcase/', controls,
+  sections:[
+    {asset:'hero',height:1080,alt:'FOR ME 개인 AI 스타일리스트 캐릭터'},
+    {asset:'overview',height:504,alt:'FOR ME Personal AI Stylist 프로젝트 소개',links:[
+      {href:'https://for-me-c67.pages.dev/',label:'FOR ME 보기',x:976,y:379,width:133,height:30},
+    ]},
+    {asset:'hardware',height:1456,alt:'스마트 미러와 옷장 하드웨어의 프레임과 소재'},
+    {asset:'mirror',height:1664,alt:'Personal Mirror — 스마트 미러와 스타일리스트의 하루 인사'},
+    {asset:'wardrobe',height:1440,alt:'Personal Wardrobe — 옷장과 오늘의 착장 추천'},
+    {asset:'care',height:1614,alt:'Personal Care — 의류 관리 안내와 관리 기기'},
+    {asset:'closing',height:1117,alt:'FOR ME 미러, 옷장과 의류 관리 기기'}, footer,
+  ],
+};
+
+const gardenDirectory = '/assets/projects/sky-garden-showcase/';
+export const skyGardenShowcase: Showcase = {
+  slug:'sky-garden', title:'하늘 정원', directory:gardenDirectory, controls,
+  sections:[
+    {asset:'hero',height:1200,alt:'하늘 정원의 전체 3D 조감도'},
+    {asset:'overview',height:848,alt:'하늘 정원 3D 환경 디자인 프로젝트와 제작 도구',links:[
+      {href:'https://youtu.be/gr8fq4qMNEk',label:'3D 공간 영상',x:1539,y:640,width:112,height:25},
+      {href:gardenDirectory+'sky-garden-vr.mp4',label:'VR 영상',x:1677,y:640,width:72,height:25},
+    ]},
+    {asset:'plan',height:1392,alt:'크리스털 광장과 하늘기록관을 잇는 공간 구성 및 동선 설계'},
+    {asset:'lighting',height:490,alt:'시간대별 조명 및 환경 연출'},
+    {asset:'plaza',height:0,alt:'크리스털 광장 낮·밤 비교',comparison:{
+      day:gardenDirectory+'plaza-day.webp',night:gardenDirectory+'plaza-night.webp',
+    }},
+    {asset:'spaces',height:1520,alt:'하늘기록관, 구름선착장, 광장, 전망대와 열람실'},
+    {asset:'assets',height:1152,alt:'오브젝트 디자인 및 12종 에셋 시스템'},
+    {asset:'process',height:2079,alt:'하늘 정원의 환경 설계와 제작 과정'}, footer,
+  ],
+};
+
+export const uniqloShowcase: Showcase = {
+  slug:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', directory:'/assets/projects/uniqlo-showcase/', controls,
+  sections:[
+    {asset:'hero',height:1080,alt:'UNIQLO 모바일 앱 리디자인 대표 목업'},
+    {asset:'overview',height:863,alt:'UNIQLO Mobile App Redesign 프로젝트 소개',links:[
+      {href:'https://www.figma.com/proto/XUWtmpCk24Q10moKG2mPF3/2026_UIUX_%EC%A7%81%EB%AC%B4%EC%88%98%ED%96%89%ED%8F%89%EA%B0%802_%EB%85%B8%EB%82%A8%EC%88%98?node-id=1223-75&viewport=663%2C122%2C0.04&t=dFUmNPkMM9CqTFCi-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1223%3A75&page-id=949%3A93',label:'앱 쇼잉 보기',x:130,y:447,width:103,height:25},
+    ]},
+    {asset:'app',height:900,alt:'유니클로 앱 홈, 카테고리와 제품 목록 목업'},
+    {asset:'architecture',height:1301,alt:'앱의 정보 구조, 홈과 제품 목록의 개선 전후 비교'},
+    {asset:'browse',height:1552,alt:'상품 탐색 흐름과 정보 접근성을 개선한 화면'},
+    {asset:'services',height:1337,alt:'알림과 마이페이지의 구매 전후 서비스 경험'},
+    {asset:'closing',height:840,alt:'LifeWear. Every day. 캠페인 마무리 화면'},
+    {...footer,height:127},
   ],
 };

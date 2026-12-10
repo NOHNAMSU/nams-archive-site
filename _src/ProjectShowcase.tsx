@@ -2,6 +2,7 @@ import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSPrope
 import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
+import {SkyGardenCompare} from './SkyGardenCompare';
 
 const prefix = '#project=';
 type Visit = {project: Showcase; scroll: number; closing: boolean};
@@ -144,7 +145,9 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     onKeyDown={event => {
       if (event.key !== 'Tab') return;
       if (!settled || closing) {event.preventDefault(); return;}
-      const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+      const selectors = 'button:not(:disabled), a[href], input:not(:disabled)';
+      const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(selectors))
+        .filter(control=>!control.closest('[inert]'));
       const first = controls[0], last = controls[controls.length - 1];
       if (!first) {event.preventDefault(); return;}
       if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
@@ -155,11 +158,21 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
     {project.sections.map((section, index) => <div key={section.asset} className="showcase-section">
-      {section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
+      {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
+      section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
         enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={project.directory + section.asset + '.svg' + (retries[section.asset] ? '?retry=' + retries[section.asset] : '')}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"
         alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
+      {section.embeddedMockup && <div className="showcase-embedded-mockup" style={{
+        left:section.embeddedMockup.x/1920*100+'%',
+        top:section.embeddedMockup.y/section.height*100+'%',
+        width:section.embeddedMockup.width/1920*100+'%',
+        height:section.embeddedMockup.height/section.height*100+'%',
+      }}>
+        <ShowcaseMockup mockup={section.embeddedMockup.mockup} alt={section.embeddedMockup.alt}
+          enabled={settled && !closing} reduce={reduce}/>
+      </div>}
       {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}>
