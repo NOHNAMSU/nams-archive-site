@@ -34,6 +34,19 @@ dialog.project-showcase {
 .project-showcase[data-settled="true"] { overflow-y: auto; }
 .showcase-section { position: relative; }
 .showcase-section > img { display: block; width: 100%; height: auto; }
+.showcase-gallery-card { position: absolute; }
+.showcase-gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.876% / 2.222%;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-gallery-card img { transition: transform 240ms var(--ease); }
+  .showcase-gallery-card:hover { z-index: 1; }
+  .showcase-gallery-card:hover img { transform: scale(1.04); }
+}
 .showcase-control {
   position: absolute;
   min-width: 44px;

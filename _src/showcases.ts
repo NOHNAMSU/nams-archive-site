@@ -8,11 +8,13 @@ export type Mockup = {
 
 export type ShowcaseLink = {href:string; label:string; x:number; y:number; width:number; height:number};
 
+type ShowcaseCard = {asset:string; alt:string; x:number; y:number; width:number; height:number};
+
 export type Showcase = {
   slug: string;
   title: string;
   directory: string;
-  sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup; links?:ShowcaseLink[]}[];
+  sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup; links?:ShowcaseLink[]; cards?:ShowcaseCard[]}[];
   // Centers and widths of the controls drawn in the original 1920-wide hero.
   controls: {x: number; y: number; width: number}[];
 };
@@ -62,6 +64,15 @@ export const pocketShowcase: Showcase = {
 };
 
 const popDirectory = '/assets/projects/pop-ing-showcase/';
+// Positions within the 1920 × 1463 gallery section of the supplied artwork.
+const chessGallery = [
+  {x:131,y:434,alt:'입구에 세운 크리스마스 캐릭터 일러스트'},
+  {x:694,y:434,alt:'선물 상자로 장식한 중앙 원형 무대'},
+  {x:1257,y:434,alt:'검은 체스 말과 캐릭터가 놓인 전시 공간'},
+  {x:131,y:904,alt:'흰 체스 말과 조명으로 둘러싸인 전시 벽'},
+  {x:694,y:904,alt:'원형 홀 중앙의 크리스마스 캐릭터'},
+  {x:1262,y:904,alt:'체스판 전시장 전체를 내려다본 모습'},
+].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.webp',width:533,height:450}));
 
 export const popShowcase: Showcase = {
   slug:'pop-ing',
@@ -87,7 +98,7 @@ export const popShowcase: Showcase = {
       '기업 홈페이지에서 제안한 온라인 팝업의 가치를 소비자용 웹사이트인 CHESS GAMBIT으로 구체화했습니다. 체스판을 모티프로 한 크리스마스 전시의 세계관을 웹에서 만나고, 전시와 컬렉션을 탐색할 수 있도록 구성했습니다.',
     ]},
     {asset:'chess-spread', height:1780, alt:'CHESS GAMBIT의 메인 화면, 굿즈 및 앞으로 나올 3D 맵, 전시 안내'},
-    {asset:'gallery', height:1463, alt:'공간을 탐색하며 완성하는 전시 경험. 각기 다른 위치에서 본 여섯 장의 3D 공간 이미지.', paragraphs:[
+    {asset:'gallery-intro', height:1463, alt:'공간을 탐색하며 완성하는 전시 경험', cards:chessGallery, paragraphs:[
       '체스판을 모티프로 구성한 3D 전시 공간에 캐릭터, 일러스트, 전시 오브젝트를 배치하여 하나의 브랜드 세계관을 구현했습니다. 관람객은 정해진 관람 순서에서 벗어나 공간을 자유롭게 이동하며 다양한 콘텐츠를 직접 탐색하고 경험할 수 있습니다.',
     ]},
     {asset:'closing', height:425, alt:'마무리', paragraphs:[

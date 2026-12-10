@@ -157,6 +157,10 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"
         alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
+      {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
+        style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}>
+        <img src={project.directory+asset} alt={alt} lang="ko" loading="lazy" decoding="async"/>
+      </div>)}
       {failed.includes(section.asset) && <button type="button" className="showcase-retry" onClick={() => {
         setFailed(prev => prev.filter(asset => asset !== section.asset));
         setRetries(prev => ({...prev, [section.asset]:(prev[section.asset] || 0)+1}));
