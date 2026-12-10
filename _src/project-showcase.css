@@ -105,6 +105,35 @@ dialog.project-showcase {
   min-height: 32px;
 }
 .showcase-contact-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+.showcase-footer {
+  min-height: 64px;
+  background: #111;
+}
+.showcase-footer:has(.showcase-contact-links) { background: #000; }
+.showcase-top {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  transition: background-color 160ms, border-color 160ms, color 160ms;
+}
+@media (hover: hover) {
+  .showcase-top:hover:not(:disabled) { background: #fff; border-color: #fff; color: #111; }
+}
+.showcase-top:active:not(:disabled) { background: #ddd; border-color: #ddd; color: #111; }
+.showcase-top:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.showcase-top:disabled { cursor: default; opacity: .5; }
 @media(max-width: 700px) {
   .showcase-external-links { padding: 0 6vw 16px; }
   .showcase-external-links a {
@@ -127,6 +156,13 @@ dialog.project-showcase {
     font-size: 14px;
   }
   .showcase-contact-links a { min-height: 44px; }
+  .showcase-footer { min-height: 88px; }
+  .showcase-footer:has(.showcase-contact-links) { padding-bottom: 64px; }
+  .showcase-top {
+    top: auto;
+    bottom: 8px;
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes mockup-scroll {

@@ -158,7 +158,9 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       }
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
-    {project.sections.map((section, index) => <div key={section.asset} className="showcase-section">
+    {project.sections.map((section, index) => {
+      const isFooter = section.asset === 'footer' || section.footerContacts;
+      return <div key={section.asset} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
         enabled={settled && !closing} reduce={reduce}/> :
@@ -201,6 +203,14 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         <span aria-hidden="true">/</span>
         <a href={contactLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
       </nav>}
-    </div>)}
+      {isFooter && <button className="showcase-top" type="button" disabled={!settled || closing}
+        aria-label={en?'Back to top of project':'상세 페이지 맨 위로'} onClick={()=>{
+          const panel = dialog.current;
+          if (!panel) return;
+          panel.focus({preventScroll:true});
+          panel.scrollTo({top:0, behavior:reduce?'instant':'smooth'});
+        }}><span aria-hidden="true">↑</span></button>}
+      </div>;
+    })}
   </dialog>, document.body);
 }
