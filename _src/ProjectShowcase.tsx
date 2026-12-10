@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
+import {ShowcaseMockup} from './ShowcaseMockup';
 
 const prefix = '#project=';
 type Visit = {project: Showcase; scroll: number; closing: boolean};
@@ -80,7 +81,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     const doc = document.documentElement;
     const archive = document.getElementById('archive')!;
     const overflow = doc.style.overflow, gutter = doc.style.scrollbarGutter;
-    const returnTo = trigger.current?.isConnected ? trigger.current :
+    const returnTo = trigger.current?.isConnected && trigger.current.hash === prefix + project.slug ? trigger.current :
       Array.from(archive.querySelectorAll<HTMLAnchorElement>('.showcase-link')).find(a => a.hash === prefix + project.slug);
     if (window.innerWidth > doc.clientWidth) doc.style.scrollbarGutter = 'stable';
     doc.style.overflow = 'hidden';
@@ -139,8 +140,8 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
     onKeyDown={event => {
       if (event.key !== 'Tab') return;
-      const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
-      const first = buttons[0], last = buttons[buttons.length - 1];
+      const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+      const first = controls[0], last = controls[controls.length - 1];
       if (!first) {event.preventDefault(); return;}
       if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) {
         event.preventDefault(); last.focus();
@@ -150,9 +151,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
     {project.sections.map((section, index) => <div key={section.asset} className="showcase-section">
+      {section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt} en={en}
+        enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={project.directory + section.asset + '.svg' + (retries[section.asset] ? '?retry=' + retries[section.asset] : '')}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"
-        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>
+        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {failed.includes(section.asset) && <button type="button" className="showcase-retry" onClick={() => {
         setFailed(prev => prev.filter(asset => asset !== section.asset));
@@ -162,6 +165,13 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
+      {section.links && <nav className="showcase-external-links" aria-label={en?'Project links':'프로젝트 링크'}>
+        {section.links.map(({href,label,x,y,width,height})=><a href={href} key={href}
+          target="_blank" rel="noreferrer"
+          style={{'--link-right':(1920-x-width)/1920*100+'%', '--link-top':(y+height/2)/section.height*100+'%', '--link-width':width/1920*100+'%'} as CSSProperties}>
+          <span>{label}</span>
+        </a>)}
+      </nav>}
     </div>)}
   </dialog>, document.body);
 }

@@ -4,7 +4,7 @@ import {WorkHeading} from './WorkHeading';
 import {useWorkMotion} from './useWorkMotion';
 import {useWorkSelection} from './work-selection';
 import {ProjectShowcase, useShowcaseNavigation} from './ProjectShowcase';
-import {pocketShowcase} from './showcases';
+import {pocketShowcase, popShowcase} from './showcases';
 
 const categories = ['all', 'uiux', 'web', 'branding', 'graphic', '3d'] as const;
 type Category = typeof categories[number];
@@ -14,7 +14,7 @@ const copy = {
 };
 const entries = [
   {id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design'], cover:'for-me', coverWidth:1704},
-  {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction'], cover:'pop-ing', coverWidth:1599},
+  {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction'], cover:'pop-ing', coverWidth:1599, showcase:popShowcase},
   {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], cover:'pocket', coverWidth:852, showcase:pocketShowcase},
   {id:'no-fixed-form', title:'NO FIEXD FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction'], cover:'no-fixed-form', coverWidth:852},
   {id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space'], cover:'sky-garden', coverWidth:852},
@@ -87,7 +87,7 @@ export function WorkPage() {
       choose('all');
       allFilter.current?.focus();
     }}>{t.reset}</button></div>}
-    {showcase.visit && <ProjectShowcase visit={showcase.visit} locale={locale} trigger={showcase.trigger}
+    {showcase.visit && <ProjectShowcase key={showcase.visit.project.slug} visit={showcase.visit} locale={locale} trigger={showcase.trigger}
       onClose={showcase.close} onExit={showcase.finish}/>}
   </main>;
 }
