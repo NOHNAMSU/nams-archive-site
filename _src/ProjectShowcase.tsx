@@ -151,7 +151,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
     {project.sections.map((section, index) => <div key={section.asset} className="showcase-section">
-      {section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt} en={en}
+      {section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
         enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={project.directory + section.asset + '.svg' + (retries[section.asset] ? '?retry=' + retries[section.asset] : '')}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"

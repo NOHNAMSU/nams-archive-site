@@ -1,19 +1,18 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import type {Mockup} from './showcases';
 
-export function ShowcaseMockup({mockup, alt, enabled, reduce, en}: {
-  mockup: Mockup; alt: string; enabled: boolean; reduce: boolean; en: boolean;
+export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
+  mockup: Mockup; alt: string; enabled: boolean; reduce: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [playingArea, setPlayingArea] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [paused, setPaused] = useState(false);
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const ready = near && !reduce && !failed && loaded.length === mockup.panels.length + 1;
-  const running = enabled && ready && playingArea && visible && !paused;
-  const {x,y,width,height,clip,insetTop=0,background} = mockup.screen;
+  const running = enabled && ready && playingArea && visible;
+  const {x,y,width,height,clip,insetTop=0} = mockup.screen;
   const trackLength = mockup.panels.reduce((total, panel) => total + panel.height / panel.width * width, insetTop);
   const travel = Math.max(0, (trackLength-height) / trackLength * 100);
 
@@ -57,7 +56,7 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce, en}: {
   // Position and travel use the authored pixel measurements, scaled only by the stage width.
   const screenStyle = {
     left:x/1920*100+'%', top:y/1080*100+'%', width:width/1920*100+'%', height:height/1080*100+'%',
-    clipPath:clip, backgroundColor:background,
+    clipPath:clip,
     '--mockup-travel': -travel+'%',
     '--mockup-duration': mockup.duration+'s',
   } as CSSProperties;
@@ -75,8 +74,5 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce, en}: {
         </div>
       </div>
     </>}
-    {enabled && ready && <button type="button" className="showcase-mockup__toggle" onClick={()=>setPaused(value=>!value)}>
-      {en ? (paused ? 'Play scroll' : 'Pause scroll') : (paused ? '스크롤 재생' : '스크롤 일시정지')}
-    </button>}
   </div>;
 }

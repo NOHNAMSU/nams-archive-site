@@ -2,7 +2,7 @@ export type Mockup = {
   poster: string;
   frame: string;
   duration: number;
-  screen: {x:number; y:number; width:number; height:number; clip?:string; insetTop?:number; background?:string};
+  screen: {x:number; y:number; width:number; height:number; clip?:string; insetTop?:number};
   panels: {src:string; width:number; height:number}[];
 };
 
@@ -86,11 +86,6 @@ export const popShowcase: Showcase = {
     {asset:'chess-notes', height:367, alt:'서비스의 소개에서 실제 경험으로', paragraphs:[
       '기업 홈페이지에서 제안한 온라인 팝업의 가치를 소비자용 웹사이트인 CHESS GAMBIT으로 구체화했습니다. 체스판을 모티프로 한 크리스마스 전시의 세계관을 웹에서 만나고, 전시와 컬렉션을 탐색할 수 있도록 구성했습니다.',
     ]},
-    {asset:'chess-preview', height:1080, alt:'노트북 안에서 스크롤되는 CHESS GAMBIT의 메인 화면과 전시 컬렉션, 참여 안내', mockup:{
-      ...laptop, poster:popDirectory+'chess-poster.webp', duration:26,
-      screen:{...laptop.screen,background:'#090d09'},
-      panels:[{src:popDirectory+'chess-track.svg',width:820,height:2820}],
-    }},
     {asset:'chess-spread', height:1780, alt:'CHESS GAMBIT의 메인 화면, 굿즈 및 앞으로 나올 3D 맵, 전시 안내'},
     {asset:'gallery', height:1463, alt:'공간을 탐색하며 완성하는 전시 경험. 각기 다른 위치에서 본 여섯 장의 3D 공간 이미지.', paragraphs:[
       '체스판을 모티프로 구성한 3D 전시 공간에 캐릭터, 일러스트, 전시 오브젝트를 배치하여 하나의 브랜드 세계관을 구현했습니다. 관람객은 정해진 관람 순서에서 벗어나 공간을 자유롭게 이동하며 다양한 콘텐츠를 직접 탐색하고 경험할 수 있습니다.',
