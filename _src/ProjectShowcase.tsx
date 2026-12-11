@@ -2,6 +2,7 @@ import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSPrope
 import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
+import {ShowcaseClip} from './ShowcaseClip';
 import {SkyGardenCompare} from './SkyGardenCompare';
 import {links as contactLinks} from './settings';
 
@@ -169,21 +170,16 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       return <div key={section.asset} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
-        enabled={settled && !closing} reduce={reduce} english={en}/> :
+        enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
         fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
         alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
-      {section.embeddedMockup && <div className="showcase-embedded-mockup" style={{
-        left:section.embeddedMockup.x/1920*100+'%',
-        top:section.embeddedMockup.y/section.height*100+'%',
-        width:section.embeddedMockup.width/1920*100+'%',
-        height:section.embeddedMockup.height/section.height*100+'%',
-      }}>
-        <ShowcaseMockup mockup={section.embeddedMockup.mockup} alt={section.embeddedMockup.alt}
-          enabled={settled && !closing} reduce={reduce} english={en}/>
-      </div>}
+      {section.clips?.map(({asset,smallAsset,x,y,width,height})=><ShowcaseClip key={asset}
+        src={project.directory+asset} smallSrc={smallAsset ? project.directory+smallAsset : undefined}
+        enabled={settled && !closing} reduce={reduce}
+        style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}/>)}
       {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}>

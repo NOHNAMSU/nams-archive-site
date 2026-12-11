@@ -1,17 +1,16 @@
 export type Mockup = {
   poster?: string;
   frame?: string;
-  playbackControls?: boolean;
   duration: number;
   screen: {x:number; y:number; width:number; height:number; clip?:string; insetTop?:number};
-  panels: {src:string; width:number; height:number; srcSet?:string; sizes?:string}[];
+  panels: {src:string; width:number; height:number}[];
 };
 
 export type ShowcaseLink = {href:string; label:string; x:number; y:number; width:number; height:number};
 
 type ShowcaseCard = {asset:string; alt:string; x:number; y:number; width:number; height:number};
 
-type EmbeddedMockup = {x:number; y:number; width:number; height:number; alt:string; mockup:Mockup};
+type ShowcaseClip = {asset:string; smallAsset?:string; x:number; y:number; width:number; height:number};
 export type ImageComparison = {day:string; night:string};
 export type Showcase = {
   slug: string;
@@ -20,7 +19,7 @@ export type Showcase = {
   opening?: {duration:number; background:string};
   sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup;
     image?:{src:string; srcSet?:string};
-    embeddedMockup?:EmbeddedMockup; comparison?:ImageComparison; links?:ShowcaseLink[];
+    clips?:ShowcaseClip[]; comparison?:ImageComparison; links?:ShowcaseLink[];
     compactLinks?:boolean; footerContacts?:boolean; cards?:ShowcaseCard[]}[];
   // Centers and widths of the controls drawn in the original 1920-wide hero.
   controls: {x: number; y: number; width: number}[];
@@ -137,18 +136,22 @@ export const noFixedFormShowcase: Showcase = {
       {href:'https://www.behance.net/gallery/259763437/NO-FIXED-FORM-Yohji-Yamamoto-Rebranding',label:'Behance 보기',x:975,y:604,width:142,height:30},
       {href:'https://www.figma.com/proto/yAghzQFSKQgbgeLxTQYbE3/%EA%B2%BD%ED%97%98%EB%94%94%EC%9E%90%EC%9D%B8?node-id=670-2&viewport=321%2C130%2C0.05&t=knuE949sxRGOEEQp-1&scaling=min-zoom&content-scaling=fixed&page-id=297%3A55',label:'웹 쇼잉 전체 보기',x:1227,y:604,width:164,height:30},
     ]},
-    {asset:'tailoring',height:1364,alt:'해체와 재구성 — 소재, 해체, 재구성의 세 이미지'},
+    {asset:'tailoring',height:1364,alt:'해체와 재구성 — 소재, 해체, 재구성의 세 장면',clips:[
+      {asset:'material.mp4',x:130,y:409,width:533,height:793},
+      {asset:'deconstruct.mp4',x:693,y:409,width:533,height:793},
+      {asset:'reconstruct.mp4',x:1257,y:409,width:533,height:793},
+    ]},
     {asset:'identity',height:1264,alt:'손글씨 워드마크, 컬러, 그래픽 응용과 시그니처 아이콘'},
-    {asset:'campaign',height:1832,alt:'캠페인 포스터, 인스타그램 피드와 스토리'},
+    {asset:'campaign',height:1832,alt:'캠페인 포스터, 인스타그램 피드와 영상 스토리',clips:[
+      {asset:'story-1.mp4',x:996,y:1192,width:251,height:446},
+      {asset:'story-2.mp4',x:1257,y:1192,width:251,height:446},
+      {asset:'story-3.mp4',x:1518,y:1192,width:251,height:446},
+    ]},
     {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
-    {asset:'digital',height:1056,alt:'캠페인 데스크톱과 모바일 렌더링',embeddedMockup:{
-      x:131,y:285,width:1097,height:617,alt:'NO FIXED FORM 웹사이트가 푸터까지 내려갔다가 처음으로 돌아오는 화면',
-      mockup:{duration:18.34,playbackControls:true,
-        screen:{x:192,y:56,width:1536,height:864,clip:'inset(0 round .52% / .93%)'},
-        panels:[{src:noFixedDirectory+'homepage-1200.webp',width:1536,height:6560,
-          srcSet:noFixedDirectory+'homepage-768.webp 768w, '+noFixedDirectory+'homepage-1200.webp 1200w',
-          sizes:'46vw'}]},
-    }},
+    {asset:'digital',height:1056,alt:'캠페인 사이트를 위에서 아래로 탐색하는 데스크톱과 모바일 목업',clips:[
+      {asset:'monitor.mp4',smallAsset:'monitor-small.mp4',x:131,y:285,width:1097,height:617},
+      {asset:'phone.mp4',smallAsset:'phone-small.mp4',x:1258,y:285,width:533,height:617},
+    ]},
     {asset:'space',height:1056,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
     {asset:'closing',height:715,alt:'BEYOND FORM. BEYOND FUNCTION.'}, footer,
   ],

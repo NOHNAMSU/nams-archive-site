@@ -68,38 +68,19 @@ dialog.project-showcase {
 .showcase-mockup[data-replace-poster="true"] .showcase-mockup__poster { visibility: hidden; }
 .showcase-mockup[data-ready="true"] :is(.showcase-mockup__frame, .showcase-mockup__screen) { visibility: visible; }
 .showcase-mockup__screen { position: absolute; overflow: hidden; background: white; }
-.showcase-embedded-mockup { position: absolute; }
-.showcase-embedded-mockup .showcase-mockup { height:100%; aspect-ratio:auto; background:transparent; }
 .showcase-mockup__track > img { display: block; width: 100%; height: auto; }
-.showcase-mockup[data-ready="true"]:not([data-native-scroll]) .showcase-mockup__track {
+.showcase-mockup[data-ready="true"] .showcase-mockup__track {
   animation: mockup-scroll var(--mockup-duration) infinite both;
   animation-play-state: paused;
 }
 .showcase-mockup[data-running="true"] .showcase-mockup__track { animation-play-state: running; }
-.showcase-mockup__control {
+.showcase-clip {
   position: absolute;
-  z-index: 1;
-  right: 6px;
-  bottom: 6px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid #fff5;
-  border-radius: 50%;
-  background: #151515;
-  color: #fff;
-  cursor: pointer;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
 }
-.showcase-mockup__control:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
-@media (max-width: 600px) {
-  .showcase-embedded-mockup .showcase-mockup__control {
-    top: calc(100% + 4px);
-    bottom: auto;
-    right: 0;
-  }
-}
+.showcase-clip[data-ready="true"] { opacity: 1; }
 .showcase-external-links a {
   position: absolute;
   right: var(--link-right);
