@@ -21,7 +21,7 @@ export function AboutPage(){
       </div>
       <nav className="nams-about-explore" aria-label="Explore">
         <h2>EXPLORE</h2>
-        <a href="/assets/namsu-noh-resume.pdf?v=69b6cb601dba" download="이력서.pdf" title={pdfDownload}>
+        <a href="/assets/namsu-noh-resume.pdf?v=7c8c8c4aabbf" download="이력서.pdf" title={pdfDownload}>
           {t.resume}<span className="sr-only"> — {pdfDownload}</span>
         </a>
         <a href="/assets/namsu-noh-cover-letter.pdf" download="자기소개서.pdf" title={pdfDownload}>
