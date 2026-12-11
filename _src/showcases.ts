@@ -1,5 +1,5 @@
 export type Mockup = {
-  poster: string;
+  poster?: string;
   frame?: string;
   playbackControls?: boolean;
   duration: number;
@@ -125,8 +125,7 @@ export const popShowcase: Showcase = {
 
 const controls = popShowcase.controls;
 const footer = {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'};
-const noFixedDirectory = '/assets/projects/no-fixed-form-showcase/';
-const noFixedDesktop = noFixedDirectory + 'desktop-poster-1280.webp';
+const noFixedDirectory = '/assets/projects/no-fixed-form-showcase-20261211/';
 
 export const noFixedFormShowcase: Showcase = {
   slug:'no-fixed-form', title:'NO FIXED FORM', directory:noFixedDirectory, controls,
@@ -144,7 +143,7 @@ export const noFixedFormShowcase: Showcase = {
     {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
     {asset:'digital',height:1056,alt:'캠페인 데스크톱과 모바일 렌더링',embeddedMockup:{
       x:131,y:285,width:1097,height:617,alt:'NO FIXED FORM 웹사이트가 푸터까지 내려갔다가 처음으로 돌아오는 화면',
-      mockup:{poster:noFixedDesktop,duration:18.34,playbackControls:true,
+      mockup:{duration:18.34,playbackControls:true,
         screen:{x:192,y:56,width:1536,height:864,clip:'inset(0 round .52% / .93%)'},
         panels:[{src:noFixedDirectory+'homepage-1200.webp',width:1536,height:6560,
           srcSet:noFixedDirectory+'homepage-768.webp 768w, '+noFixedDirectory+'homepage-1200.webp 1200w',

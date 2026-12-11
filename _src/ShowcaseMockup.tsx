@@ -104,8 +104,8 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce, english}: {
   return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running}
     data-native-scroll={mockup.playbackControls || undefined}
     data-replace-poster={ready && Boolean(frame)} role="group" aria-label={alt}>
-    <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={1080}
-      alt="" loading="lazy" decoding="async"/>
+    {mockup.poster && <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={1080}
+      alt="" loading="lazy" decoding="async"/>}
     {shouldLoad && !failed && <>
       {frame && <img className="showcase-mockup__frame" src={frame} width={1920} height={1080} alt="" decoding="async"
         onLoad={()=>onReady(frame)} onError={()=>setFailed(true)}/>}

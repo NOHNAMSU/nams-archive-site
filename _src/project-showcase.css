@@ -93,6 +93,13 @@ dialog.project-showcase {
   cursor: pointer;
 }
 .showcase-mockup__control:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (max-width: 600px) {
+  .showcase-embedded-mockup .showcase-mockup__control {
+    top: calc(100% + 4px);
+    bottom: auto;
+    right: 0;
+  }
+}
 .showcase-external-links a {
   position: absolute;
   right: var(--link-right);
