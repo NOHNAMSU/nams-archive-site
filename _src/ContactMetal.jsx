@@ -8,7 +8,7 @@ export function ContactMetal() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const media = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
     let sequence = 0;
     function stop() {
       ++sequence;
@@ -18,7 +18,7 @@ export function ContactMetal() {
     }
     async function start() {
       stop();
-      if (!media.matches || navigator.maxTouchPoints > 0) return;
+      if (!media.matches) return;
       const ticket = sequence;
       try {
         const {createMetal} = await import(__CONTACT_METAL_URL__);
