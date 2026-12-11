@@ -169,7 +169,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       return <div key={section.asset} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
-        enabled={settled && !closing} reduce={reduce}/> :
+        enabled={settled && !closing} reduce={reduce} english={en}/> :
       <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
@@ -182,7 +182,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         height:section.embeddedMockup.height/section.height*100+'%',
       }}>
         <ShowcaseMockup mockup={section.embeddedMockup.mockup} alt={section.embeddedMockup.alt}
-          enabled={settled && !closing} reduce={reduce}/>
+          enabled={settled && !closing} reduce={reduce} english={en}/>
       </div>}
       {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
