@@ -6,6 +6,7 @@ import {SkyGardenCompare} from './SkyGardenCompare';
 import {links as contactLinks} from './settings';
 
 const prefix = '#project=';
+const retryUrl = (url: string, retry?: number) => retry ? url + '?retry=' + retry : url;
 type Visit = {project: Showcase; scroll: number; closing: boolean};
 
 export function useShowcaseNavigation(projects: Showcase[]) {
@@ -69,6 +70,8 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
   const [retries, setRetries] = useState<Record<string, number>>({});
   const heroRetry = retries[project.sections[0].asset];
   const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const canOpen = prepared || Boolean(project.opening);
+  const sections = project.opening && !prepared ? project.sections.slice(0, 1) : project.sections;
   const en = locale === 'en';
 
   useEffect(() => {
@@ -120,8 +123,8 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
   useLayoutEffect(() => {
     const panel = dialog.current!;
     const archive = document.getElementById('archive')!;
-    if (closing && !prepared) {onExit(); return;}
-    if (!prepared) return;
+    if (closing && !canOpen) {onExit(); return;}
+    if (!canOpen) return;
     archive.dataset.showcase = closing ? 'return' : 'open';
     setSettled(false);
     const from = getComputedStyle(panel).transform;
@@ -130,7 +133,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     const finish = () => {if (closing) onExit(); else setSettled(true);};
     if (reduce || !panel.animate) {finish(); return;}
     const motion = panel.animate([{transform:from}, {transform:to}], {
-      duration:closing ? 700 : 900,
+      duration:closing ? 700 : project.opening?.duration ?? 900,
       easing:closing ? 'cubic-bezier(.76,0,.24,1)' : 'cubic-bezier(.22,1,.36,1)',
     });
     motion.onfinish = finish;
@@ -139,10 +142,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       motion.onfinish = null;
       motion.cancel();
     };
-  }, [prepared, closing, reduce, onExit]);
+  }, [canOpen, closing, reduce, onExit, project.opening]);
 
   return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase"
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
+    style={{backgroundColor:!prepared ? project.opening?.background : undefined}}
     onKeyDown={event => {
       if (event.key !== 'Tab') return;
       if (!settled || closing) {event.preventDefault(); return;}
@@ -158,14 +162,18 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       }
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
-    {project.sections.map((section, index) => {
+    {sections.map((section, index) => {
       const isFooter = section.asset === 'footer' || section.footerContacts;
+      const retry = retries[section.asset];
+      const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
       return <div key={section.asset} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
         enabled={settled && !closing} reduce={reduce}/> :
-      <img ref={index === 0 ? hero : undefined} src={project.directory + section.asset + '.svg' + (retries[section.asset] ? '?retry=' + retries[section.asset] : '')}
-        width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"
+      <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
+        sizes={section.image?.srcSet ? '100vw' : undefined}
+        width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
+        fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
         alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {section.embeddedMockup && <div className="showcase-embedded-mockup" style={{
         left:section.embeddedMockup.x/1920*100+'%',

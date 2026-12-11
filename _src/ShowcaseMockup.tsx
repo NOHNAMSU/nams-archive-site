@@ -10,7 +10,9 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
   const [visible, setVisible] = useState(true);
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
-  const ready = near && !reduce && !failed && loaded.length === mockup.panels.length + 1;
+  const frame = mockup.frame === mockup.poster ? undefined : mockup.frame;
+  const requiredImages = mockup.panels.length + (frame ? 1 : 0);
+  const ready = near && !reduce && !failed && loaded.length === requiredImages;
   const running = enabled && ready && playingArea && visible;
   const {x,y,width,height,clip,insetTop=0} = mockup.screen;
   const trackLength = mockup.panels.reduce((total, panel) => total + panel.height / panel.width * width, insetTop);
@@ -61,15 +63,17 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
     '--mockup-duration': mockup.duration+'s',
   } as CSSProperties;
 
-  return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running} role="group" aria-label={alt}>
+  return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running}
+    data-replace-poster={ready && Boolean(frame)} role="group" aria-label={alt}>
     <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={1080}
       alt="" loading="lazy" decoding="async"/>
     {near && !reduce && !failed && <>
-      <img className="showcase-mockup__frame" src={mockup.frame} width={1920} height={1080} alt="" decoding="async"
-        onLoad={event=>onReady(mockup.frame,event.currentTarget)} onError={()=>setFailed(true)}/>
+      {frame && <img className="showcase-mockup__frame" src={frame} width={1920} height={1080} alt="" decoding="async"
+        onLoad={event=>onReady(frame,event.currentTarget)} onError={()=>setFailed(true)}/>}
       <div className="showcase-mockup__screen" style={screenStyle} aria-hidden="true">
         <div className="showcase-mockup__track" style={{paddingTop:insetTop/width*100+'%'}}>
-          {mockup.panels.map(({src,width,height})=><img key={src} src={src} width={width} height={height} alt=""
+          {mockup.panels.map(({src,width,height,srcSet,sizes})=><img key={src} src={src} srcSet={srcSet} sizes={sizes}
+            width={width} height={height} alt=""
             decoding="async" onLoad={event=>onReady(src,event.currentTarget)} onError={()=>setFailed(true)}/>)}
         </div>
       </div>

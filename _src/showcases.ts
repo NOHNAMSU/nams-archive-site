@@ -1,9 +1,9 @@
 export type Mockup = {
   poster: string;
-  frame: string;
+  frame?: string;
   duration: number;
   screen: {x:number; y:number; width:number; height:number; clip?:string; insetTop?:number};
-  panels: {src:string; width:number; height:number}[];
+  panels: {src:string; width:number; height:number; srcSet?:string; sizes?:string}[];
 };
 
 export type ShowcaseLink = {href:string; label:string; x:number; y:number; width:number; height:number};
@@ -16,7 +16,9 @@ export type Showcase = {
   slug: string;
   title: string;
   directory: string;
+  opening?: {duration:number; background:string};
   sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup;
+    image?:{src:string; srcSet?:string};
     embeddedMockup?:EmbeddedMockup; comparison?:ImageComparison; links?:ShowcaseLink[];
     compactLinks?:boolean; footerContacts?:boolean; cards?:ShowcaseCard[]}[];
   // Centers and widths of the controls drawn in the original 1920-wide hero.
@@ -76,7 +78,7 @@ const chessGallery = [
   {x:131,y:904,alt:'흰 체스 말과 조명으로 둘러싸인 전시 벽'},
   {x:694,y:904,alt:'원형 홀 중앙의 크리스마스 캐릭터'},
   {x:1262,y:904,alt:'체스판 전시장 전체를 내려다본 모습'},
-].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.svg',width:533,height:450}));
+].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.webp',width:533,height:450}));
 
 export const popShowcase: Showcase = {
   slug:'pop-ing',
@@ -90,13 +92,13 @@ export const popShowcase: Showcase = {
       '브랜드의 목적과 관람객의 경험을 하나의 서비스로 연결하고, 공간 디자인과 웹 인터페이스, 인터랙션을 결합하여 새로운 형태의 브랜드 경험을 제안합니다.',
     ]},
     {asset:'corporate', height:1080, alt:'모니터 안에서 POP-ING 기업용 사이트의 메인 화면부터 서비스, 프로젝트, 문의, FAQ와 푸터까지 스크롤되는 모습', mockup:{
-      poster:popDirectory+'corporate.svg', frame:popDirectory+'corporate.svg', duration:40,
+      poster:popDirectory+'corporate.webp', frame:popDirectory+'corporate-frame.webp', duration:40,
       screen:{x:344,y:96,width:1238,height:650,
         clip:'polygon(.35% 0,99.7% 0,100% .6%,100% 99.4%,99.7% 100%,.65% 100%,.32% 99.4%,0 .6%)'},
       panels:[
-        {src:popDirectory+'corporate-screen-1.svg',width:1920,height:2576},
-        {src:popDirectory+'corporate-screen-2.svg',width:1920,height:3134},
-        {src:popDirectory+'corporate-screen-3.svg',width:1920,height:3960},
+        {src:popDirectory+'corporate-screen-1.webp',width:1920,height:2576},
+        {src:popDirectory+'corporate-screen-2.webp',width:1920,height:3134},
+        {src:popDirectory+'corporate-screen-3.webp',width:1920,height:3960},
       ],
     }},
     {asset:'corporate-notes', height:1946, alt:'브랜드와 경험을 연결하는 인터페이스. 기업용 서비스 및 솔루션, 제작 과정과 프로젝트 아카이브.', paragraphs:[
@@ -123,12 +125,14 @@ export const popShowcase: Showcase = {
 const controls = popShowcase.controls;
 const footer = {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'};
 const noFixedDirectory = '/assets/projects/no-fixed-form-showcase/';
-const noFixedDesktop = noFixedDirectory + 'desktop-poster.webp';
+const noFixedDesktop = noFixedDirectory + 'desktop-poster-1280.webp';
 
 export const noFixedFormShowcase: Showcase = {
   slug:'no-fixed-form', title:'NO FIXED FORM', directory:noFixedDirectory, controls,
+  opening:{duration:480,background:'#151515'},
   sections:[
-    {asset:'hero',height:1180,alt:'NO FIXED FORM — 검은 패브릭과 손글씨 캠페인 로고'},
+    {asset:'hero',height:1180,alt:'NO FIXED FORM — 검은 패브릭과 손글씨 캠페인 로고',
+      image:{src:noFixedDirectory+'hero-1920.webp',srcSet:noFixedDirectory+'hero-960.webp 960w, '+noFixedDirectory+'hero-1920.webp 1920w'}},
     {asset:'overview',height:760,alt:'Yohji Yamamoto 콘셉트 리브랜딩과 디지털 경험',links:[
       {href:'https://www.behance.net/gallery/259763437/NO-FIXED-FORM-Yohji-Yamamoto-Rebranding',label:'Behance 보기',x:975,y:604,width:142,height:30},
       {href:'https://www.figma.com/proto/yAghzQFSKQgbgeLxTQYbE3/%EA%B2%BD%ED%97%98%EB%94%94%EC%9E%90%EC%9D%B8?node-id=670-2&viewport=321%2C130%2C0.05&t=knuE949sxRGOEEQp-1&scaling=min-zoom&content-scaling=fixed&page-id=297%3A55',label:'웹 쇼잉 전체 보기',x:1227,y:604,width:164,height:30},
@@ -139,9 +143,11 @@ export const noFixedFormShowcase: Showcase = {
     {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
     {asset:'digital',height:1056,alt:'캠페인 데스크톱과 모바일 렌더링',embeddedMockup:{
       x:131,y:285,width:1097,height:617,alt:'NO FIXED FORM 웹사이트가 푸터까지 내려갔다가 처음으로 돌아오는 화면',
-      mockup:{poster:noFixedDesktop,frame:noFixedDesktop,duration:18.34,
+      mockup:{poster:noFixedDesktop,duration:18.34,
         screen:{x:192,y:56,width:1536,height:864,clip:'inset(0 round .52% / .93%)'},
-        panels:[{src:noFixedDirectory+'homepage.webp',width:1536,height:6560}]},
+        panels:[{src:noFixedDirectory+'homepage-1200.webp',width:1536,height:6560,
+          srcSet:noFixedDirectory+'homepage-768.webp 768w, '+noFixedDirectory+'homepage-1200.webp 1200w',
+          sizes:'46vw'}]},
     }},
     {asset:'space',height:1056,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
     {asset:'closing',height:715,alt:'BEYOND FORM. BEYOND FUNCTION.'}, footer,
