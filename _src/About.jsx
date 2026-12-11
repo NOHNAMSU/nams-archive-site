@@ -6,7 +6,7 @@ const copy={
 };
 export function AboutPage(){
   const {locale}=useLocale(); const t=copy[locale];
-  const resumeDownload=locale==='en'?'Download PDF':'PDF 다운로드';
+  const pdfDownload=locale==='en'?'Download PDF':'PDF 다운로드';
   return <main id="main-content" tabIndex={-1} className="nams-about-page" data-locale={locale}>
     <div className="nams-about-content">
       <section className="nams-about-hero" aria-labelledby="nams-about-title">
@@ -21,10 +21,12 @@ export function AboutPage(){
       </div>
       <nav className="nams-about-explore" aria-label="Explore">
         <h2>EXPLORE</h2>
-        <a href="/assets/namsu-noh-resume.pdf" download="이력서.pdf" title={resumeDownload}>
-          {t.resume}<span className="sr-only"> — {resumeDownload}</span>
+        <a href="/assets/namsu-noh-resume.pdf" download="이력서.pdf" title={pdfDownload}>
+          {t.resume}<span className="sr-only"> — {pdfDownload}</span>
         </a>
-        <span role="link" aria-disabled="true" title={t.pending}>{t.letter}<span className="sr-only"> — {t.pending}</span></span>
+        <a href="/assets/namsu-noh-cover-letter.pdf" download="자기소개서.pdf" title={pdfDownload}>
+          {t.letter}<span className="sr-only"> — {pdfDownload}</span>
+        </a>
         <a href="/work/">{t.projects}</a>
       </nav>
     </div>
