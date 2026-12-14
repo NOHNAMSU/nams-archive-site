@@ -21,10 +21,7 @@ function emit(name,file,prefix='site'){
   fs.writeFileSync(path.join(assets,filename),file.contents);
   return filename;
 }
-const metal=buildSync({...options,entryPoints:['contact-metal.js'],format:'esm',minify:true,platform:'browser'});
-const metalFile=emit('js',metal.outputFiles[0],'contact-metal');
-const client=buildSync({...options,entryPoints:['client.jsx'],minify:true,platform:'browser',
-  define:{...options.define,__CONTACT_METAL_URL__:JSON.stringify('/assets/edition/'+metalFile)}});
+const client=buildSync({...options,entryPoints:['client.jsx'],minify:true,platform:'browser'});
 const script=emit('js',client.outputFiles[0]), style=emit('css',css.outputFiles[0]);
 const preferences=['theme','locale'].map(name=>fs.readFileSync(path.join(__dirname,name+'.js'),'utf8')).join('\n');
 for(const page of ['main','work','about','contact','404']){
@@ -38,7 +35,7 @@ for(const page of ['main','work','about','contact','404']){
   for(const file of files)fs.writeFileSync(path.join(root,file),html);
 }
 for(const file of fs.readdirSync(assets)){
-  if(/^(?:site-[a-f0-9]{12}\.(?:js|css)|contact-metal-[a-f0-9]{12}\.js)$/.test(file)
-    && file!==script && file!==style && file!==metalFile)fs.unlinkSync(path.join(assets,file));
+  if(/^(?:site-[a-f0-9]{12}\.(?:js|css))$/.test(file)
+    && file!==script && file!==style)fs.unlinkSync(path.join(assets,file));
 }
 console.log('Rendered four pages, legacy URLs and 404.',script,style);

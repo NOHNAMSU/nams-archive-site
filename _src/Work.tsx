@@ -25,7 +25,7 @@ const showcases = entries.map(entry => entry.showcase);
 function ProjectCover({asset, title, failedLabel}: {asset:string; title:string; failedLabel:string}) {
   const [failed, setFailed] = useState(false);
   return failed ? <span className="nams-work-card__failure" role="status">{failedLabel}</span> :
-    <img src={'/assets/projects/work-20261211/'+asset+'.svg'} width={852} height={524} alt={title} loading="lazy" decoding="async" ref={image=>{
+    <img src={'/assets/projects/work-20261214/'+asset+'.webp'} width={852} height={524} alt={title} loading="lazy" decoding="async" ref={image=>{
       // An SSR image can fail before hydration attaches the error event handler.
       if(image?.complete && image.naturalWidth===0) setFailed(true);
     }} onError={()=>setFailed(true)}/>;
