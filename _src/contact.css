@@ -55,7 +55,7 @@
 .contact-form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .inquiry-field, .contact-form legend { font-size: var(--body-size); font-weight: 600; line-height: 1.4; }
 .contact-form legend { padding: 0; }
-.contact-form legend span, .inquiry-actions p, .inquiry-fallback { font-size: var(--hint-size); font-weight: 400; color: var(--sub); }
+.contact-form legend span, .inquiry-actions p { font-size: var(--hint-size); font-weight: 400; color: var(--sub); }
 .contact-form legend span { margin-left: 8px; }
 .inquiry-field { display: grid; gap: 8px; }
 .inquiry-field input, .contact-form textarea {
@@ -96,8 +96,8 @@
 .inquiry-options label:hover span { border-color: var(--ink); }
 .inquiry-options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 4px; }
 .inquiry-options input:checked + span { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.inquiry-actions, .inquiry-fallback { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.inquiry-actions p, .inquiry-fallback { line-height: 1.5; }
+.inquiry-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.inquiry-actions p { line-height: 1.5; }
 .inquiry-actions button {
   display: flex;
   align-items: center;
@@ -118,9 +118,10 @@
 .inquiry-actions button span { font-size: 24px; font-weight: 400; transition: transform 200ms var(--ease); }
 .inquiry-actions button:is(:hover,:focus-visible) span { transform: translate(2px,-2px); }
 .inquiry-actions button:active { opacity: .75; }
-.inquiry-fallback { flex-wrap: wrap; margin-top: -16px; }
-.inquiry-fallback :is(a,button) { padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.inquiry-fallback label { width: 100%; }
+.inquiry-actions button:disabled { opacity: .65; cursor: wait; }
+.inquiry-actions p { overflow-wrap: anywhere; word-break: keep-all; }
+.inquiry-actions p:is([data-state=sent],[data-state=failed]) { color: var(--ink); font-weight: 600; }
+#inquiry-name { scroll-margin-block-start: 160px; }
 
 @media (max-width: 1200px) {
   .inquiry-actions { flex-direction: column; align-items: stretch; }
@@ -143,6 +144,5 @@
   .contact-form { padding: 0; }
   .contact dd { gap: 16px; }
   .contact dl > div { padding-right: 0; }
-  .inquiry-options span { padding-inline: 16px; }
-  .inquiry-options span { min-height: 44px; }
+  .inquiry-options span { padding-inline: 16px; min-height: 44px; }
 }

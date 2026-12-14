@@ -1,8 +1,8 @@
 import {useLocale} from './settings';
 
 const copy={
-  ko:{hello:'안녕하세요. 코드로 구현까지 하는 디자이너 겸 개발자인 노남수입니다.',intro:'디자인으로 기초를 잡고, 코드로 구현합니다.',about:['디자인에서 구현까지,','과정을 연결하고 기록합니다.'],aboutDetail:'UI/UX · 시각 디자인 · 인터랙션',school:['계원예술대학교','디지털미디어디자인과'],expert:['UI/UX · 인터랙션 디자인','비주얼 · 브랜딩'],expertDetail:'웹 구현 · 3D 공간 구현',resume:'이력서',letter:'자기소개서',projects:'프로젝트 보기',pending:'준비 중'},
-  en:{hello:'Hi, I’m Namsu Noh, a designer and developer who builds with code.',intro:'I lay the foundation in design and bring it to life in code.',about:['From design to implementation,','I connect and document the process.'],aboutDetail:'UI/UX · Visual design · Interaction',school:['Kaywon University of Art & Design','Digital Media Design'],expert:['UI/UX · Interaction design','Visual · Branding'],expertDetail:'Web implementation · 3D spaces',resume:'Résumé',letter:'Cover letter',projects:'View projects',pending:'Coming soon'},
+  ko:{hello:'안녕하세요. 코드로 구현까지 하는 디자이너 겸 개발자인 노남수입니다.',intro:'디자인으로 기초를 잡고, 코드로 구현합니다.',about:['디자인에서 구현까지,','과정을 연결하고 기록합니다.'],aboutDetail:'UI/UX · 시각 디자인 · 인터랙션',school:['계원예술대학교','디지털미디어디자인과'],expert:['UI/UX · 인터랙션 디자인','비주얼 · 브랜딩'],expertDetail:'웹 구현 · 3D 공간 구현',resume:'이력서',letter:'자기소개서',projects:'프로젝트 보기'},
+  en:{hello:'Hi, I’m Namsu Noh, a designer and developer who builds with code.',intro:'I lay the foundation in design and bring it to life in code.',about:['From design to implementation,','I connect and document the process.'],aboutDetail:'UI/UX · Visual design · Interaction',school:['Kaywon University of Art & Design','Digital Media Design'],expert:['UI/UX · Interaction design','Visual · Branding'],expertDetail:'Web implementation · 3D spaces',resume:'Résumé',letter:'Cover letter',projects:'View projects'},
 };
 export function AboutPage(){
   const {locale}=useLocale(); const t=copy[locale];
