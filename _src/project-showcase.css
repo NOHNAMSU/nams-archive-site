@@ -1,5 +1,5 @@
-.nams-work-card:has(.showcase-link) { position: relative; }
-.showcase-link { position: absolute; inset: 0; }
+.showcase-link { position: absolute; inset: 0; border-radius: inherit; }
+.showcase-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .nams-work-card:has(.showcase-link) .nams-work-card__media img {
   transition-duration: 450ms;
 }
@@ -30,9 +30,36 @@ dialog.project-showcase {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
+:root[data-theme=dark] .project-showcase[data-project="pocket-gentle-monster"] { background: #000; color: white; }
+:root[data-theme=dark] .project-showcase[data-project="pocket-gentle-monster"] [data-copy] > img { filter: invert(1); }
 .project-showcase::backdrop { background: transparent; }
 .project-showcase[data-settled="true"] { overflow-y: auto; }
 .showcase-section { position: relative; }
+.project-showcase[data-project="pocket-gentle-monster"] .showcase-section:first-child::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: max(20%,80px); pointer-events: none;
+  background: linear-gradient(#0007, transparent);
+}
+.project-showcase[data-project="pocket-gentle-monster"] .showcase-control {
+  height: 48px; min-width: 48px; top: max(24px,var(--control-y));
+  left: min(var(--control-x), calc(100% - 24px));
+  background: center / clamp(16px,1vw,24px) auto no-repeat url(/assets/projects/pocket-showcase/close.svg);
+}
+.project-showcase[data-project="pocket-gentle-monster"] .showcase-control:first-of-type {
+  min-width: 96px; left: max(48px,var(--control-x)); background-image: url(/assets/projects/pocket-showcase/back.svg); background-size: clamp(72px,4.84vw,112px) auto;
+}
+@media (max-width: 1100px) {
+  .showcase-section[data-copy] > img { display: none; }
+  .showcase-section[data-copy] .sr-only {
+    position: static; width: auto; height: auto; clip-path: none; white-space: normal;
+    display: grid; gap: 16px; padding: 48px 5%; font-size: 16px; line-height: 1.6; word-break: keep-all;
+  }
+  .showcase-section[data-copy] h2 { font-size: inherit; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .showcase-section[data-copy] .sr-only { grid-template-columns: 1fr 2fr; padding-block: 64px; }
+  .showcase-section[data-copy] p { grid-column: 2; }
+}
+
 .showcase-section > img { display: block; width: 100%; height: auto; }
 .showcase-gallery-card { position: absolute; }
 .showcase-gallery-card img {

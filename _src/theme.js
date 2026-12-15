@@ -6,7 +6,9 @@
   const valid = value => value === 'dark' || value === 'light';
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
-  let mode = valid(saved) ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const work = /^\/work(?:\/|\/index\.html|\.html)?$/.test(location.pathname);
+  const dark = work || matchMedia('(prefers-color-scheme: dark)').matches;
+  let mode = valid(saved) ? saved : dark ? 'dark' : 'light';
   let wantedMode = mode;
   let activeTransition = null;
   let settleTimer;

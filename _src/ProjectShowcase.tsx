@@ -145,7 +145,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     };
   }, [canOpen, closing, reduce, onExit, project.opening]);
 
-  return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase"
+  return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase" data-project={project.slug}
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
     style={{backgroundColor:!prepared ? project.opening?.background : undefined}}
     onKeyDown={event => {
@@ -164,10 +164,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
     {sections.map((section, index) => {
+      const pocketCopy = project.slug === 'pocket-gentle-monster' && section.paragraphs;
       const isFooter = section.asset === 'footer' || section.footerContacts;
       const retry = retries[section.asset];
       const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
-      return <div key={section.asset} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
+      return <div key={section.asset} data-copy={pocketCopy ? true : undefined} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} alt={section.alt}
         enabled={settled && !closing} reduce={reduce}/> :
@@ -175,12 +176,12 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
         fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
-        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
+        alt={pocketCopy ? '' : section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {section.clips?.map(({asset,smallAsset,x,y,width,height})=><ShowcaseClip key={asset}
         src={project.directory+asset} smallSrc={smallAsset ? project.directory+smallAsset : undefined}
         enabled={settled && !closing} reduce={reduce}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}/>)}
-      {section.paragraphs && <div className="sr-only" lang="ko">{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
+      {section.paragraphs && <div className="sr-only" lang="ko">{pocketCopy && <h2>{section.alt}</h2>}{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}>
         <img src={project.directory+asset} alt={alt} lang="ko" loading="lazy" decoding="async"/>

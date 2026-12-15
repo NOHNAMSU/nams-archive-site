@@ -11,9 +11,11 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const frame = mockup.frame === mockup.poster ? undefined : mockup.frame;
-  const requiredImages = mockup.panels.length + (frame ? 1 : 0);
-  const shouldLoad = loaded.length > 0 || (near && !reduce);
-  const ready = shouldLoad && !reduce && !failed && loaded.length === requiredImages;
+  // When the poster doubles as the frame, keep it in place for the entire scroll.
+  const posterFrame = frame ? undefined : mockup.poster;
+  const requiredImages = mockup.panels.length + (frame || posterFrame ? 1 : 0);
+  const shouldLoad = near && !reduce;
+  const ready = shouldLoad && !failed && loaded.length === requiredImages;
   const running = enabled && ready && playingArea && visible;
   const {x,y,width,height,clip,insetTop=0} = mockup.screen;
   const trackLength = mockup.panels.reduce((total, panel) => total + panel.height / panel.width * width, insetTop);
@@ -65,7 +67,8 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
   return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running}
     data-replace-poster={ready && Boolean(frame)} role="group" aria-label={alt}>
     {mockup.poster && <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={1080}
-      alt="" loading="lazy" decoding="async"/>}
+      alt="" loading="lazy" decoding="async"
+      onLoad={posterFrame ? ()=>onReady(posterFrame) : undefined}/>}
     {shouldLoad && !failed && <>
       {frame && <img className="showcase-mockup__frame" src={frame} width={1920} height={1080} alt="" decoding="async"
         onLoad={()=>onReady(frame)} onError={()=>setFailed(true)}/>}

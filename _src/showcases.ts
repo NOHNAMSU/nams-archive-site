@@ -25,10 +25,9 @@ export type Showcase = {
   controls: {x: number; y: number; width: number}[];
 };
 
-const pocketDirectory = '/assets/projects/pocket-showcase-20261210/';
+const pocketDirectory = '/assets/projects/pocket-showcase/';
 const pocketScreen = '/assets/projects/pocket-screen/';
 const laptop = {
-  frame:pocketScreen+'silver-laptop.webp',
   screen:{
     x:212,y:72,width:1496,height:863,insetTop:28,
     // The notch and two curved corners belong to the unchanging photographed frame.
@@ -43,13 +42,13 @@ export const pocketShowcase: Showcase = {
   controls: [{x: 136, y: 56, width: 112}, {x: 1819, y: 56, width: 48}],
   sections: [
     {asset:'hero', height:1080, alt:'POCKET × GENTLE MONSTER 캠페인 대표 비주얼'},
-    {asset:'overview', height:695, alt:'2026 / WEB DESIGN — POCKET × GENTLE MONSTER', paragraphs:[
+    {asset:'overview', height:695, alt:'POCKET × GENTLE MONSTER', paragraphs:[
       'POCKET × GENTLE MONSTER는 젠틀몬스터의 실험적인 브랜드 정체성과 POCKET의 조형적 아이덴티티를 결합한 가상의 브랜드 협업 프로젝트입니다. 별을 모티프로 한 아이웨어와 절제된 실버 컬러, 미니멀한 공간을 통해 감각적이면서도 미래적인 브랜드 세계관을 구축했습니다.',
       '브랜드의 독창적인 미학을 디지털 환경에서도 경험할 수 있도록 캠페인 비주얼부터 컬렉션, 제품 상세 페이지까지 일관된 시각적 언어로 설계했습니다. 불필요한 장식을 덜어내고 제품과 이미지에 집중하는 인터페이스를 통해 브랜드의 실험성과 세련된 감각을 전달하고자 했습니다.',
     ]},
     {asset:'main', height:1080, alt:'캠페인 메인 웹사이트 디자인', mockup:{
-      ...laptop, poster:pocketDirectory+'main.svg', duration:24,
-      panels:[{src:pocketScreen+'homepage.svg',width:1920,height:3800}],
+      ...laptop, screen:{...laptop.screen,insetTop:26}, poster:pocketDirectory+'main.svg', duration:26,
+      panels:[{src:pocketDirectory+'campaign-home.svg',width:1920,height:3800}],
     }},
     {asset:'collection-notes', height:460, alt:'조형적 미학을 담은 컬렉션', paragraphs:[
       '별을 모티프로 한 아이웨어의 독창적인 조형미에서 시각적 경험이 시작됩니다. 절제된 실버 공간과 인물 중심의 캠페인 비주얼을 통해 컬렉션의 미래적 정체성을 전달하고, 넓은 여백과 정제된 제품 그리드를 활용하여 아이웨어의 형태와 컬러, 소재에 집중할 수 있도록 설계했습니다. 브랜드의 미학을 감상하는 경험이 자연스럽게 제품 탐색으로 이어지도록 구성했습니다.',

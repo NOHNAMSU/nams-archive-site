@@ -65,9 +65,12 @@ export function WorkPage() {
         const title=locale==='en' && entry.id==='sky-garden' ? 'Sky Garden'
           : locale==='en' && entry.id==='uniqlo-uiux-redesign' ? 'UNIQLO UI/UX Redesign' : entry.title;
         const number=String(entries.findIndex(item=>item.id===entry.id)+1).padStart(2,'0');
-        const header=<><span className="nams-work-card__number">{number}</span><h2>{title}</h2><span className="nams-work-card__category">{entry.label[languageIndex]}</span><span className="nams-work-card__dots" aria-hidden="true"><span/><span/><span/></span></>;
         return <article className="nams-work-card" key={entry.id} data-project-id={entry.id}>
-          <div className="nams-work-card__bar">{header}</div>
+          <div className="nams-work-card__bar">
+            <h2>{title}</h2>
+            <span className="nams-work-card__category">{entry.label[languageIndex]}</span>
+            <span className="nams-work-card__number">{number}</span>
+          </div>
           <div className="nams-work-card__media">
             <ProjectCover asset={entry.cover} title={title} failedLabel={t.failed}/>
           </div>
