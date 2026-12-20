@@ -1,0 +1,57 @@
+.fm-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fm-display { opacity: .89; }
+.fm-closing .fm-display { opacity: .82; }
+.fm-pair, .fm-glint, .fm-handle, .fm-illuminate, .fm-shelves, .fm-wake,
+.fm-closet, .fm-choice, .fm-power, .fm-grip, .fm-finale { opacity: 0; }
+.fm-meter, .fm-greeting { visibility: hidden; }
+.fm-pair { transition: opacity 240ms var(--ease); }
+.fm-glass { opacity: .1; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .fm-motion[data-entered=true] .fm-pair { pointer-events: all; }
+  .fm-motion:has(.fm-pair:hover) .fm-pair { opacity: .16; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .fm-motion[data-entered=false] .fm-display { opacity: 0; }
+  .fm-motion[data-entered=false] .fm-power { opacity: .96; }
+  .fm-meter { transform-origin: right; }
+  .fm-meter, .fm-grip, .fm-handle { transform-box: fill-box; }
+  .fm-motion[data-entered=false] .fm-meter { visibility: visible; }
+  .fm-care[data-entered=false] .fm-greeting { visibility: visible; }
+  .fm-care[data-entered=false] .fm-message { opacity: 0; }
+
+  .fm-motion[data-entered=true] {
+    .fm-glint { animation: fm-sweep 960ms ease-in-out both; }
+    .fm-handle { animation: fm-slide 720ms 120ms ease-in-out both; }
+    .fm-illuminate { animation: fm-flash 720ms 240ms both; }
+    .fm-shelves { animation: fm-flash 640ms 240ms both; }
+    .fm-wake { animation: fm-flash 480ms both; }
+    .fm-display { animation: fm-on 480ms var(--ease) both; }
+    .fm-greeting { visibility: visible; animation: fm-clean 320ms 480ms forwards; }
+    .fm-message { animation: fm-speak 320ms 480ms var(--ease) both; }
+    .fm-closet { animation: fm-flash 640ms both; }
+    .fm-choice { animation: fm-choice 320ms both; }
+    .fm-meter { visibility: visible; animation: fm-fill 480ms var(--ease) both; }
+    .fm-power { animation: fm-off 320ms 160ms var(--ease) both; }
+    .fm-grip { animation: fm-slide 640ms 480ms ease-in-out both; }
+    .fm-finale { animation: fm-flash 880ms both; }
+  }
+  .fm-motion.fm-care .fm-message, .fm-motion.fm-care .fm-greeting { animation-delay: 0ms; }
+  .fm-motion.fm-care .fm-power { animation-delay: 240ms; animation-duration: 400ms; }
+  .fm-motion[data-running=false] * { animation-play-state: paused !important; }
+}
+@keyframes fm-on { from { opacity: 0; } }
+@keyframes fm-off { from { opacity: .96; } to { opacity: 0; } }
+@keyframes fm-speak { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fm-clean { to { visibility: hidden; } }
+@keyframes fm-flash { 0%,100% { opacity: 0; } 40% { opacity: .46; } }
+@keyframes fm-choice { 0%,100% { opacity: 0; } 42% { opacity: .24; } }
+@keyframes fm-fill { from { transform: scaleX(1); } to { transform: scaleX(0); visibility: hidden; } }
+@keyframes fm-sweep { from { transform: translateX(0); opacity: 0; } 30%,70% { opacity: .88; } to { transform: translateX(1728px); opacity: 0; } }
+@keyframes fm-slide { from { transform: translateY(0); opacity: 0; } 30%,70% { opacity: .88; } to { transform: translateY(288%); opacity: 0; } }

@@ -1,3 +1,4 @@
+import {ForMeMotion, isForMeScene} from './ForMeMotion';
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
@@ -187,6 +188,8 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
         fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
         alt={responsiveCopy ? '' : section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
+      {project.slug==='for-me' && isForMeScene(section.asset) && !failed.includes(section.asset) && <ForMeMotion key={retry} scene={section.asset}
+        height={section.height} directory={project.directory} enabled={settled && !closing} reduce={reduce}/>}
       {section.clips?.map(({asset,smallAsset,x,y,width,height})=><ShowcaseClip key={asset}
         src={project.directory+asset} smallSrc={smallAsset ? project.directory+smallAsset : undefined}
         enabled={settled && !closing} reduce={reduce}
