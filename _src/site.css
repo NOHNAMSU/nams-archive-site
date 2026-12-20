@@ -1,4 +1,4 @@
-@import './main-note-reveal.css';
+@import './main.css';
 @import './project-showcase.css';
 @import './for-me.css';
 @import './contact.css';
@@ -34,15 +34,6 @@ main:focus{outline:0}
 .mast nav a,.foot-links a,.contact dd a,.nams-about-explore a{position:relative}
 :is(.mast nav,.foot-links,.contact dd,.nams-about-explore) a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform 200ms var(--ease)}
 :is(.mast nav,.foot-links,.contact dd,.nams-about-explore) a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
-.redesigned-main{height:49.17vw;position:relative;flex:none;color:var(--ink)}
-.redesigned-main__design,.redesigned-main__builder,.slogan,.redesigned-main__note{position:absolute}
-.redesigned-main__design{left:19.896%;top:10.36vw;width:42.917%}
-.redesigned-main__design svg,.redesigned-main__builder svg{display:block;width:100%;height:auto;overflow:visible}
-.type-mask-outline path{fill:none}
-.redesigned-main__builder{left:35.365%;top:26vw;display:grid;grid-template-columns:108fr 695fr;gap:2.97vw;width:44.8%}
-.slogan{left:35.25%;top:19.96vw;right:5%;font-size:clamp(22px,2.44vw,56px);font-weight:730;line-height:1.18;letter-spacing:-.031em;word-break:keep-all}
-.slogan .line{display:block;text-wrap:balance}
-.redesigned-main__note{left:4.6875%;top:34.24vw;font-size:clamp(14px,.9375vw,22px);line-height:1.45;letter-spacing:0}
 .nams-work-page{width:90%;margin:0 auto;padding:6.15vw 0 8.65vw}
 .nams-work-heading{display:grid;grid-template-columns:minmax(max-content,16.55%) minmax(0,1fr) auto;align-items:end;margin-bottom:2.91vw}
 .work-count,.nams-work-heading h1{font-size:6.25vw;font-weight:400;line-height:.9;letter-spacing:-.045em}
@@ -82,7 +73,6 @@ main:focus{outline:0}
 .nams-about-explore a{justify-self:start}
 .missing{padding:10vw}
 @media(prefers-reduced-motion:no-preference){
-  .enter-line{animation:line-in 340ms var(--ease)}
   :is(:root:not([data-work-pending]) .nams-work-page,.nams-work-page[data-work-ready]) .nams-work-heading:not([data-work-interacted]) :is(.work-count__current,.work-title__letters .work-title__glyph){
     animation:work-heading-enter 240ms var(--ease) var(--work-entry-delay,0ms) backwards
   }
@@ -105,17 +95,12 @@ main:focus{outline:0}
   .nams-work-card__category{margin:0;text-align:left}
   .nams-work-heading{grid-template-columns:minmax(max-content,16.5%) minmax(0,1fr);row-gap:24px}.nams-work-toolbar{grid-column:1/-1;justify-self:end}
   .nams-about-hero{margin-left:6vw;grid-template-columns:29vw 1fr}.nams-about-facts,.nams-about-explore{margin-inline:6vw;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .nams-about-page{min-height:65vw}.slogan{top:20vw;font-size:clamp(18px,2.4vw,25px)}
+  .nams-about-page{min-height:65vw}
 }
 @media(max-width:700px){
   .mast{height:auto;display:grid;grid-template-columns:1fr auto;row-gap:8px;padding:16px 6vw}
   .mast nav{position:static;width:auto;grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:32px}.settings{grid-area:1/2}
   .foot{padding:24px 6vw;gap:16px;flex-wrap:wrap}.foot-links{margin-left:auto}
-  .redesigned-main{height:auto;min-height:64svh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px 6vw}
-  .redesigned-main__design,.redesigned-main__builder,.slogan,.redesigned-main__note{position:static}
-  .redesigned-main__design{width:85%}.redesigned-main__builder{align-self:flex-end;width:88%;gap:5vw}
-  .slogan{width:83%;align-self:flex-end;min-height:3.5em;font-size:clamp(19px,4.5vw,28px);display:grid;align-content:center}
-  .redesigned-main__note{margin-top:16px}
   .nams-work-page{width:88%;padding:32px 0 64px}.nams-work-heading{margin-bottom:24px;grid-template-columns:minmax(max-content,20%) minmax(0,1fr);column-gap:8px}.nams-work-heading h1,.work-count{font-size:64px}
   .nams-work-toolbar{justify-self:start;flex-wrap:wrap;gap:8px}.nams-work-filters{flex-wrap:wrap;gap:8px}.nams-work-sort{border:0;padding:0}
   .nams-work-grid{grid-template-columns:1fr;gap:32px}
@@ -127,7 +112,6 @@ main:focus{outline:0}
 @media(max-width:450px){.nams-about-facts{grid-template-columns:1fr}.nams-about-explore{grid-template-columns:1fr 1fr}.nams-about-intro h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.slogan .line{min-width:0}
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   .mast{view-transition-name:site-navigation}#archive>.foot{view-transition-name:site-footer}

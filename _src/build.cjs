@@ -30,7 +30,7 @@ const gate=process.env.NAMS_OPEN!=='1' && Date.now()<Date.parse(release)
   ? fs.readFileSync(path.join(__dirname,'entry.html'),'utf8') : '';
 for(const page of ['main','work','about','contact','404']){
   const title=page==='main'?'NAMS ARCHIVE':page[0].toUpperCase()+page.slice(1)+' | NAMS ARCHIVE';
-  const firstVisit=page==='main'?"<script>try{if(sessionStorage.getItem('nams-intro-dec04'))document.documentElement.dataset.namsMainNoteEntered='true';sessionStorage.setItem('nams-intro-dec04','1')}catch{}</script>":'';
+  const firstVisit=page==='main'?"<script>try{if(sessionStorage.getItem('nams-featured'))document.documentElement.dataset.mainEntered='true'}catch{}</script>":'';
   // The static page has the default results. Keep a deep link from flashing them before hydration.
   const workPending=page==='work'?"<script>if(new URLSearchParams(location.search).get('category'))document.documentElement.dataset.workPending='';</script>":'';
   const scriptFallback=page==='work'?' onerror="delete document.documentElement.dataset.workPending"':'';
