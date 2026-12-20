@@ -24,7 +24,7 @@ const showcases = entries.map(entry => entry.showcase);
 
 function ProjectCover({asset, title, failedLabel}: {asset:string; title:string; failedLabel:string}) {
   const [failed, setFailed] = useState(false);
-  return failed ? <span className="nams-work-card__failure" role="status">{failedLabel}</span> :
+  return failed ? <span role="status">{failedLabel}</span> :
     <img src={'/assets/projects/work-covers/'+asset+'.webp'} width={852} height={524} alt={title} loading="lazy" decoding="async" ref={image=>{
       // An SSR image can fail before hydration attaches the error event handler.
       if(image?.complete && image.naturalWidth===0) setFailed(true);
@@ -51,7 +51,7 @@ export function WorkPage() {
     ? `${categoryLabel} 작업 ${count}개`
     : `${count} ${count===1?'project':'projects'} in ${categoryLabel}`;
   const languageIndex=locale==='en'?1:0;
-  return <main id="main-content" tabIndex={-1} className="nams-work-page" data-locale={locale} data-work-ready={selection.ready || undefined}>
+  return <main id="main-content" tabIndex={-1} className="nams-work-page" data-work-ready={selection.ready || undefined}>
     <WorkHeading category={category} count={count} ready={selection.ready} announcement={announcement}>
       <div className="nams-work-toolbar">
         <div className="nams-work-filters" role="group" aria-label={locale==='ko'?'작업 분류':'Work categories'}>
@@ -68,7 +68,6 @@ export function WorkPage() {
           <div className="nams-work-card__bar">
             <h2>{title}</h2>
             <span className="nams-work-card__category">{entry.label[languageIndex]}</span>
-            <span className="nams-work-card__dots" aria-hidden="true"/>
           </div>
           <div className="nams-work-card__media">
             <ProjectCover asset={entry.cover} title={title} failedLabel={t.failed}/>

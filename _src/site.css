@@ -63,7 +63,6 @@ main:focus{outline:0}
 .nams-work-card__bar{display:flex;align-items:center;gap:clamp(8px,1.46vw,32px);padding:8px 1.14583vw;min-height:max(48px,2.8125vw);margin-bottom:max(8px,.52083vw);border:1px solid color-mix(in srgb,var(--ink) 6%,var(--paper));border-radius:clamp(8px,.73vw,16px);background:color-mix(in srgb,var(--ink) 2%,var(--paper))}
 .nams-work-card__category{font-size:clamp(13px,.73vw,18px);color:var(--sub);margin-left:auto;text-align:right;word-break:keep-all}
 .nams-work-card h2{font-size:clamp(16px,1.04167vw,28px);font-weight:800;line-height:1.2;word-break:keep-all;text-wrap:balance}
-.nams-work-card__dots{flex:none;width:24px;height:4px;background:radial-gradient(circle,currentColor 2px,transparent 2px) center/9px 4px;opacity:.24}
 .nams-work-card__media{position:relative;border-radius:inherit;aspect-ratio:852/524;background:var(--slot);overflow:hidden;display:grid;place-items:center;color:var(--sub)}
 .nams-work-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease)}
 .nams-work-empty{text-align:center;padding:80px 16px}.nams-work-empty button{margin-top:16px}
@@ -102,9 +101,8 @@ main:focus{outline:0}
   @keyframes theme-in{from{clip-path:circle(0 at var(--theme-x) var(--theme-y))}to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}}
 }
 @media(max-width:1000px){
-  .nams-work-card__bar{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px 16px}
-  .nams-work-card__category{margin:0;text-align:left;grid-column:1}
-  .nams-work-card__dots{grid-area:1/2/3/3}
+  .nams-work-card__bar{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 16px}
+  .nams-work-card__category{margin:0;text-align:left}
   .nams-work-heading{grid-template-columns:minmax(max-content,16.5%) minmax(0,1fr);row-gap:24px}.nams-work-toolbar{grid-column:1/-1;justify-self:end}
   .nams-about-hero{margin-left:6vw;grid-template-columns:29vw 1fr}.nams-about-facts,.nams-about-explore{margin-inline:6vw;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .nams-about-page{min-height:65vw}.slogan{top:20vw;font-size:clamp(18px,2.4vw,25px)}
