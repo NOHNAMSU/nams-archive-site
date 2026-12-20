@@ -1,6 +1,6 @@
 export type Mockup = {
-  poster?: string;
-  frame?: string;
+  poster: string;
+  phone?: boolean;
   duration: number;
   screen: {x:number; y:number; width:number; height:number; clip?:string; insetTop?:number};
   panels: {src:string; width:number; height:number}[];
@@ -16,6 +16,7 @@ export type Showcase = {
   slug: string;
   title: string;
   directory: string;
+  siteFooter?: boolean;
   opening?: {duration:number; background:string};
   sections: {asset: string; height: number; alt: string; paragraphs?: string[]; mockup?:Mockup;
     image?:{src:string; srcSet?:string};
@@ -38,7 +39,7 @@ const laptop = {
 export const pocketShowcase: Showcase = {
   slug: 'pocket-gentle-monster',
   title: 'POCKET × GENTLE MONSTER',
-  directory: pocketDirectory,
+  directory: pocketDirectory, siteFooter:true,
   controls: [{x: 136, y: 56, width: 112}, {x: 1819, y: 56, width: 48}],
   sections: [
     {asset:'hero', height:1080, alt:'POCKET × GENTLE MONSTER 캠페인 대표 비주얼'},
@@ -64,56 +65,54 @@ export const pocketShowcase: Showcase = {
   ],
 };
 
-const popDirectory = '/assets/projects/pop-ing-showcase/';
-// Positions within the 1920 × 1463 gallery section of the supplied artwork.
+const popDirectory = '/assets/projects/pop-ing/';
+// Positions within the 1920 × 1078 gallery section of the supplied artwork.
 const chessGallery = [
-  {x:131,y:434,alt:'입구에 세운 크리스마스 캐릭터 일러스트'},
-  {x:694,y:434,alt:'선물 상자로 장식한 중앙 원형 무대'},
-  {x:1257,y:434,alt:'검은 체스 말과 캐릭터가 놓인 전시 공간'},
-  {x:131,y:904,alt:'흰 체스 말과 조명으로 둘러싸인 전시 벽'},
-  {x:694,y:904,alt:'원형 홀 중앙의 크리스마스 캐릭터'},
-  {x:1262,y:904,alt:'체스판 전시장 전체를 내려다본 모습'},
+  {x:130,y:0,alt:'입구에 세운 크리스마스 캐릭터 일러스트'},
+  {x:694,y:0,alt:'선물 상자로 장식한 중앙 원형 무대'},
+  {x:1257,y:0,alt:'검은 체스 말과 캐릭터가 놓인 전시 공간'},
+  {x:130,y:470,alt:'흰 체스 말과 조명으로 둘러싸인 전시 벽'},
+  {x:694,y:470,alt:'원형 홀 중앙의 크리스마스 캐릭터'},
+  {x:1257,y:470,alt:'체스판 전시장 전체를 내려다본 모습'},
 ].map((card,index)=>({...card,asset:'chess-gallery-'+(index+1)+'.webp',width:533,height:450}));
 
 export const popShowcase: Showcase = {
   slug:'pop-ing',
   title:'POP-ING',
-  directory:popDirectory,
+  directory:popDirectory, siteFooter:true,
   controls:[{x:136,y:56,width:112},{x:1819,y:56,width:48}],
   sections:[
     {asset:'hero', height:1080, alt:'POP-ING과 CHESS GAMBIT의 체스판 테마 크리스마스 팝업 전시'},
-    {asset:'overview', height:534, alt:'2026 / WEB DESIGN & INTERACTION — POP-ING, 디자인 및 개발 팀 프로젝트', paragraphs:[
+    {asset:'overview', height:706, alt:'PROJECT OVERVIEW', paragraphs:[
       'POP-ING은 물리적 공간의 한계를 넘어 브랜드의 세계관을 디지털 공간으로 확장하는 기업 맞춤형 온라인 팝업 전시 서비스입니다. 기업의 서비스 이용을 위한 공식 홈페이지와 관람객이 직접 탐색하고 체험할 수 있는 온라인 전시 웹사이트를 구축했습니다.',
       '브랜드의 목적과 관람객의 경험을 하나의 서비스로 연결하고, 공간 디자인과 웹 인터페이스, 인터랙션을 결합하여 새로운 형태의 브랜드 경험을 제안합니다.',
+    ], links:[
+      {href:'https://pop-ing-corporate.pages.dev/',label:'기업용 웹사이트',x:975,y:438,width:113,height:18},
+      {href:'https://chess-gambit.pages.dev/#exhibition',label:'소비자용 웹사이트',x:1119,y:438,width:129,height:18},
+      {href:'https://kwdmd.github.io/CapStone/',label:'3D CHESS GAMBIT 맵',x:1278,y:438,width:176,height:18},
     ]},
-    {asset:'corporate', height:1080, alt:'모니터 안에서 POP-ING 기업용 사이트의 메인 화면부터 서비스, 프로젝트, 문의, FAQ와 푸터까지 스크롤되는 모습', mockup:{
-      poster:popDirectory+'corporate.webp', frame:popDirectory+'corporate-frame.webp', duration:40,
-      screen:{x:344,y:96,width:1238,height:650,
-        clip:'polygon(.35% 0,99.7% 0,100% .6%,100% 99.4%,99.7% 100%,.65% 100%,.32% 99.4%,0 .6%)'},
+    {asset:'corporate', height:982, alt:'POP-ING 기업용 웹사이트의 첫 화면부터 문의, FAQ와 푸터까지', mockup:{
+      poster:popDirectory+'corporate.webp', duration:40,
+      screen:{x:314,y:119,width:1291,height:733,clip:'inset(0 round .7% / 1.23%)'},
       panels:[
-        {src:popDirectory+'corporate-screen-1.webp',width:1920,height:2576},
-        {src:popDirectory+'corporate-screen-2.webp',width:1920,height:3134},
-        {src:popDirectory+'corporate-screen-3.webp',width:1920,height:3960},
+        {src:popDirectory+'corporate-1.webp',width:1920,height:2450},
+        {src:popDirectory+'corporate-2.webp',width:1920,height:3240},
+        {src:popDirectory+'corporate-3.webp',width:1920,height:3927},
       ],
     }},
-    {asset:'corporate-notes', height:1946, alt:'브랜드와 경험을 연결하는 인터페이스. 기업용 서비스 및 솔루션, 제작 과정과 프로젝트 아카이브.', paragraphs:[
-      '온라인 팝업 전시의 가치와 제작 서비스를 체계적으로 소개하고, 기업이 목적에 맞는 전시 형태를 선택하도록 정보 구조를 설계했습니다. 제작 과정과 프로젝트 아카이브를 연결해 서비스의 이해를 돕습니다.',
+    {asset:'chess', height:850, alt:'체스판 무대 디테일과 CHESS GAMBIT 모바일 전시 사이트', mockup:{
+      poster:popDirectory+'chess.webp', phone:true, duration:32,
+      screen:{x:1202,y:75,width:306,height:672,insetTop:32,clip:'inset(0 round 12% / 5.5%)'},
+      panels:[
+        {src:popDirectory+'chess-1.webp',width:780,height:3100},
+        {src:popDirectory+'chess-2.webp',width:780,height:3100},
+        {src:popDirectory+'chess-3.webp',width:780,height:3506},
+      ],
+    }},
+    {asset:'spatial', height:584, alt:'SPATIAL EXPERIENCE', paragraphs:[
+      '체스판을 모티프로 한 3D 공간에 캐릭터와 일러스트, 전시 오브제들을 배치하여 하나의 브랜드 세계관을 구현했습니다. 공간마다 오브제의 크기와 배치, 시점에 변화를 주어 사용자가 자유롭게 이동하며 다채로운 전시 장면을 경험할 수 있도록 설계했습니다.',
     ]},
-    {asset:'chess-notes', height:367, alt:'서비스의 소개에서 실제 경험으로', paragraphs:[
-      '기업 홈페이지에서 제안한 온라인 팝업의 가치를 소비자용 웹사이트인 CHESS GAMBIT으로 구체화했습니다. 체스판을 모티프로 한 크리스마스 전시의 세계관을 웹에서 만나고, 전시와 컬렉션을 탐색할 수 있도록 구성했습니다.',
-    ]},
-    {asset:'chess-spread', height:1780, alt:'CHESS GAMBIT의 메인 화면, 굿즈 및 앞으로 나올 3D 맵, 전시 안내'},
-    {asset:'gallery-intro', height:1463, alt:'공간을 탐색하며 완성하는 전시 경험', cards:chessGallery, paragraphs:[
-      '체스판을 모티프로 구성한 3D 전시 공간에 캐릭터, 일러스트, 전시 오브젝트를 배치하여 하나의 브랜드 세계관을 구현했습니다. 관람객은 정해진 관람 순서에서 벗어나 공간을 자유롭게 이동하며 다양한 콘텐츠를 직접 탐색하고 경험할 수 있습니다.',
-    ]},
-    {asset:'closing', height:425, alt:'마무리', paragraphs:[
-      'POP-ING은 브랜드를 소개하는 웹에서 나아가, 관람객이 직접 경험하는 온라인 팝업 전시로 브랜드의 세계관을 확장합니다. 웹 디자인과 공간, 콘텐츠를 연결하며 디지털 환경에서 새로운 관람 방식을 제안합니다.',
-    ], links:[
-      {href:'https://pop-ing-corporate.pages.dev/',label:'POP-ING 기업용 웹사이트',x:1566,y:181,width:224,height:24},
-      {href:'https://chess-gambit.pages.dev/#exhibition',label:'CHESS GAMBIT 소비자용 웹사이트',x:1482,y:236,width:308,height:24},
-      {href:'https://kwdmd.github.io/CapStone/',label:'CHESS GAMBIT 월드 맵 구현',x:1532,y:291,width:258,height:24},
-    ]},
-    {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'},
+    {asset:'gallery', height:1078, alt:'CHESS GAMBIT 전시장', cards:chessGallery},
   ],
 };
 
@@ -144,7 +143,7 @@ export const noFixedFormShowcase: Showcase = {
     ]},
     {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
     {asset:'digital',height:1056,alt:'캠페인 사이트를 위에서 아래로 탐색하는 데스크톱과 모바일 목업',clips:[
-      {asset:'monitor.mp4',smallAsset:'monitor-small.mp4',x:131,y:285,width:1097,height:617},
+      {asset:'monitor.mp4',smallAsset:'monitor-small.mp4',x:130,y:285,width:1097,height:617},
       {asset:'phone.mp4',smallAsset:'phone-small.mp4',x:1258,y:285,width:533,height:617},
     ]},
     {asset:'space',height:1056,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
@@ -153,17 +152,29 @@ export const noFixedFormShowcase: Showcase = {
 };
 
 export const forMeShowcase: Showcase = {
-  slug:'for-me', title:'FOR ME', directory:'/assets/projects/for-me-showcase/', controls,
+  slug:'for-me', title:'FOR ME', directory:'/assets/projects/for-me/', controls, siteFooter:true,
   sections:[
     {asset:'hero',height:1080,alt:'FOR ME 개인 AI 스타일리스트 캐릭터'},
-    {asset:'overview',height:504,alt:'FOR ME Personal AI Stylist 프로젝트 소개',links:[
-      {href:'https://for-me-c67.pages.dev/',label:'FOR ME 보기',x:976,y:379,width:133,height:30},
+    {asset:'overview',height:609,alt:'PROJECT OVERVIEW',paragraphs:[
+      'FOR ME는 사용자의 취향과 일상, 옷장을 이해하고 나다운 스타일을 함께 완성하는 개인 AI 스타일리스트 프로젝트입니다. 스마트 미러, 스마트 옷장, 스마트 케어를 하나의 서비스로 연결하여 스타일 제안부터 착장 준비, 착용 이후의 의류 관리까지 개인화된 스타일 경험을 제안합니다.',
+      'SERVICE DESIGN / GUI / WEB EXPERIENCE',
+    ],links:[
+      {href:'https://for-me-c67.pages.dev/',label:'FOR ME 보기',x:976,y:384,width:133,height:26},
     ]},
-    {asset:'hardware',height:1456,alt:'스마트 미러와 옷장 하드웨어의 프레임과 소재'},
-    {asset:'mirror',height:1664,alt:'Personal Mirror — 스마트 미러와 스타일리스트의 하루 인사'},
-    {asset:'wardrobe',height:1440,alt:'Personal Wardrobe — 옷장과 오늘의 착장 추천'},
-    {asset:'care',height:1614,alt:'Personal Care — 의류 관리 안내와 관리 기기'},
-    {asset:'closing',height:1117,alt:'FOR ME 미러, 옷장과 의류 관리 기기'}, footer,
+    {asset:'hardware',height:1252,alt:'스마트 미러와 옷장 하드웨어의 프레임과 소재'},
+    {asset:'mirror-notes',height:484,alt:'PERSONAL MIRROR',paragraphs:[
+      '사용자의 일정과 날씨, 취향을 기반으로 개인화된 스타일을 제안합니다. AI 스타일리스트 멜리엔과의 직관적인 인터랙션을 통해 사용자가 자신의 상황에 적합한 착장을 선택할 수 있도록 설계했습니다.',
+    ]},
+    {asset:'mirror',height:1159,alt:'스마트 미러와 스타일리스트의 하루 인사'},
+    {asset:'wardrobe-notes',height:561,alt:'PERSONAL WARDROBE',paragraphs:[
+      '스마트 미러에서 선택한 스타일을 기반으로 사용자가 보유한 의류를 탐색하고, 착장 구성과 보관 위치를 안내합니다. AI 스타일리스트 멜리엔과의 상호작용을 통해 스타일 제안부터 실제 착용 준비까지 자연스럽게 이어지는 사용자 경험을 설계했습니다.',
+    ]},
+    {asset:'wardrobe',height:901,alt:'스마트 옷장과 오늘의 착장 추천'},
+    {asset:'care-notes',height:513,alt:'PERSONAL CARE',paragraphs:[
+      '사용자가 착용한 의류의 소재와 특성을 기반으로 적합한 관리 방법을 제안합니다. AI 스타일리스트 멜리엔과의 상호작용을 통해 관리 모드 선택부터 진행 상태 확인까지 직관적으로 이용할 수 있도록 설계하여, 착장 이후에도 지속되는 개인화된 스타일 경험을 완성했습니다.',
+    ]},
+    {asset:'care',height:1241,alt:'의류 관리 안내와 관리 기기'},
+    {asset:'closing',height:1080,alt:'FOR ME 미러, 옷장과 의류 관리 기기'},
   ],
 };
 

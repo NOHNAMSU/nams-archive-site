@@ -65,35 +65,6 @@ main:focus{outline:0}
 .nams-work-card h2{font-size:clamp(16px,1.04167vw,28px);font-weight:800;line-height:1.2;word-break:keep-all;text-wrap:balance}
 .nams-work-card__media{position:relative;border-radius:inherit;aspect-ratio:852/524;background:var(--slot);overflow:hidden;display:grid;place-items:center;color:var(--sub)}
 .nams-work-card__media img{display:block;width:100%;height:100%;object-fit:cover}
-.nams-work-card__bar{transition:background-color 240ms var(--ease),color 240ms var(--ease),border-color 240ms var(--ease)}
-.nams-work-card__category{transition:color 240ms var(--ease)}
-.nams-work-card:is([data-preview],:has(.showcase-link:focus-visible)) .nams-work-card__bar{
-  background:var(--ink);color:var(--paper);border-color:var(--ink)
-}
-.nams-work-card:is([data-preview],:has(.showcase-link:focus-visible)) .nams-work-card__category{
-  color:color-mix(in srgb,var(--paper) 82%,var(--ink))
-}
-.work-preview{display:none}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .nams-work-card__media>img{transition:transform 320ms var(--ease)}
-  .work-preview{
-    display:block;position:absolute;inset:0;pointer-events:none;
-    clip-path:inset(0 0 0 100%);transition:clip-path 320ms var(--ease)
-  }
-  .work-preview img{
-    transform:scale(1.08);translate:0 0;
-    transition:transform 320ms var(--ease),translate 320ms var(--ease)
-  }
-  .nams-work-card[data-preview][data-preview-ready] .nams-work-card__media>img{
-    transform:scale(1.045);transition-duration:420ms
-  }
-  .nams-work-card[data-preview][data-preview-ready] .work-preview{
-    clip-path:inset(0);transition-duration:520ms
-  }
-  .nams-work-card[data-preview][data-preview-ready] .work-preview img{
-    transform:scale(1.02);translate:var(--preview-shift,0 0);transition-duration:520ms,160ms
-  }
-}
 .nams-work-empty{text-align:center;padding:80px 16px}.nams-work-empty button{margin-top:16px}
 .nams-about-page{position:relative;min-height:43.96vw;flex:1}
 .nams-about-hero{display:grid;grid-template-columns:23.02vw 1fr;margin:6.615vw 4.7vw 0 12.35vw}

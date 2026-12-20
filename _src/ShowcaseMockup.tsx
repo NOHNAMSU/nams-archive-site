@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import type {Mockup} from './showcases';
 
-export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
-  mockup: Mockup; alt: string; enabled: boolean; reduce: boolean;
+export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
+  mockup: Mockup; stageHeight: number; alt: string; enabled: boolean; reduce: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -10,10 +10,7 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
   const [visible, setVisible] = useState(true);
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
-  const frame = mockup.frame === mockup.poster ? undefined : mockup.frame;
-  // When the poster doubles as the frame, keep it in place for the entire scroll.
-  const posterFrame = frame ? undefined : mockup.poster;
-  const requiredImages = mockup.panels.length + (frame || posterFrame ? 1 : 0);
+  const requiredImages = mockup.panels.length + 1;
   const shouldLoad = near && !reduce;
   const ready = shouldLoad && !failed && loaded.length === requiredImages;
   const running = enabled && ready && playingArea && visible;
@@ -58,27 +55,23 @@ export function ShowcaseMockup({mockup, alt, enabled, reduce}: {
 
   // Position and travel use the authored pixel measurements, scaled only by the stage width.
   const screenStyle = {
-    left:x/1920*100+'%', top:y/1080*100+'%', width:width/1920*100+'%', height:height/1080*100+'%',
+    left:x/1920*100+'%', top:y/stageHeight*100+'%', width:width/1920*100+'%', height:height/stageHeight*100+'%',
     clipPath:clip,
     '--mockup-travel': -travel+'%',
     '--mockup-duration': mockup.duration+'s',
   } as CSSProperties;
 
   return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running}
-    data-replace-poster={ready && Boolean(frame)} role="group" aria-label={alt}>
-    {mockup.poster && <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={1080}
-      alt="" loading="lazy" decoding="async"
-      onLoad={posterFrame ? ()=>onReady(posterFrame) : undefined}/>}
-    {shouldLoad && !failed && <>
-      {frame && <img className="showcase-mockup__frame" src={frame} width={1920} height={1080} alt="" decoding="async"
-        onLoad={()=>onReady(frame)} onError={()=>setFailed(true)}/>}
+    style={{aspectRatio:'1920 / '+stageHeight}} data-phone={mockup.phone} role="group" aria-label={alt}>
+    <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={stageHeight}
+      alt="" loading="lazy" decoding="async" onLoad={()=>onReady(mockup.poster)}/>
+    {shouldLoad && !failed &&
       <div className="showcase-mockup__screen" style={screenStyle} aria-hidden="true">
         <div className="showcase-mockup__track" style={{paddingTop:insetTop/width*100+'%'}}>
           {mockup.panels.map(({src,width,height})=><img key={src} src={src}
             width={width} height={height} alt=""
             decoding="async" onLoad={()=>onReady(src)} onError={()=>setFailed(true)}/>)}
         </div>
-      </div>
-    </>}
+      </div>}
   </div>;
 }
