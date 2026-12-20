@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react';
 import {useLocale} from './settings';
 import {WorkHeading} from './WorkHeading';
+import {useWorkPreview} from './useWorkPreview';
 import {useWorkMotion} from './useWorkMotion';
 import {useWorkSelection} from './work-selection';
 import {ProjectShowcase, useShowcaseNavigation} from './ProjectShowcase';
@@ -40,6 +41,7 @@ export function WorkPage() {
   const selection=useWorkSelection();
   const showcase=useShowcaseNavigation(showcases);
   const category=categories.includes(selection.category as Category)?selection.category:'all';
+  useWorkPreview(gridRef, category, Boolean(showcase.visit));
   const order=selection.order;
   const choose=(value:Category)=>selection.change('category',value);
   const sort=(value:string)=>selection.change('order',value);
@@ -71,6 +73,9 @@ export function WorkPage() {
           </div>
           <div className="nams-work-card__media">
             <ProjectCover asset={entry.cover} title={title} failedLabel={t.failed}/>
+            <span className="work-preview" aria-hidden="true">
+              <img data-src={'/assets/projects/work-previews/'+entry.cover+'.webp'} width={1704} height={1048} alt="" decoding="async" fetchPriority="low"/>
+            </span>
           </div>
           <a className="showcase-link" href={'#project='+entry.showcase.slug}
             aria-label={title+' — '+t.detail} aria-haspopup="dialog" onClick={event=>{

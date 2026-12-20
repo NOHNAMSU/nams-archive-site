@@ -1,8 +1,5 @@
 .showcase-link { position: absolute; inset: 0; border-radius: inherit; }
 .showcase-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.nams-work-card:has(.showcase-link) .nams-work-card__media img {
-  transition-duration: 450ms;
-}
 #archive[data-showcase] {
   transform-origin: 50% var(--showcase-origin);
   transition: transform 800ms var(--ease), opacity 800ms var(--ease);
