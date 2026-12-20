@@ -57,67 +57,12 @@ export function useShowcaseNavigation(projects: Showcase[]) {
   return {visit, open, close, finish, trigger};
 }
 
-// Keep the original photo ratio. The dialog clips the expanding photo and the detail together.
-function expandFeature(panel:HTMLDialogElement, photo:HTMLImageElement, closing:boolean, finish:()=>void) {
-  const bridge = panel.querySelector<HTMLImageElement>('.main-bridge')!;
-  const rect = photo.parentElement!.getBoundingClientRect();
-  const {width, height} = panel.getBoundingClientRect();
-  const scale = Math.max(width / rect.width, height / rect.height);
-  const dx = (width - rect.width * scale) / 2;
-  const dy = (height - rect.height * scale) * (panel.dataset.project === 'pocket-gentle-monster' ? .2 : .5);
-  const full = 'inset(0px 0px 0px 0px round 0px)';
-  const card = `inset(${rect.top}px ${width-rect.right}px ${height-rect.bottom}px ${rect.left}px round ${rect.width/70}px)`;
-  const end = `translate(${dx}px,${dy}px) scale(${scale})`;
-  const image = photo.getBoundingClientRect();
-  const start = `translate(${image.left}px,${image.top}px) scale(${image.width/rect.width})`;
-  const interrupted = Boolean(panel.style.clipPath);
-  const options = {
-    duration:matchMedia('(max-width:700px), (pointer:coarse)').matches ? 320 : closing ? 400 : 560,
-    easing:'cubic-bezier(.65,0,.23,1)', fill:'both' as const
-  };
-  Object.assign(bridge.style, {width:rect.width+'px', height:rect.height+'px', top:'0', left:'0', transformOrigin:'0 0'});
-  const opacity = interrupted ? Number(bridge.style.opacity) : closing ? 0 : 1;
-  const edge = panel.animate([
-    {clipPath:panel.style.clipPath || (closing ? full : card)}, {clipPath:closing ? card : full}
-  ], options);
-  const travel = bridge.animate([
-    {transform:bridge.style.transform || (closing ? end : start)},
-    {transform:closing ? start : end}
-  ], options);
-  const blend = bridge.animate([
-    {opacity}, {opacity, offset:closing ? .14 : 240/560},
-    {opacity:closing ? 1 : 0, offset:closing ? .65 : 480/560}, {opacity:closing ? 1 : 0}
-  ], {...options, easing:'linear'});
-  let finished = false;
-  function clear() {
-    edge.onfinish = null;
-    edge.cancel();
-    travel.cancel();
-    blend.cancel();
-  }
-  edge.onfinish = () => {
-    finished = true;
-    clear();
-    panel.style.clipPath = '';
-    bridge.removeAttribute('style');
-    finish();
-  };
-  return () => {
-    if (finished) return;
-    panel.style.clipPath = getComputedStyle(panel).clipPath;
-    bridge.style.transform = getComputedStyle(bridge).transform;
-    bridge.style.opacity = getComputedStyle(bridge).opacity;
-    clear();
-  };
-}
-
 type Props = {
-  fromMain?: boolean;
   visit: Visit; locale: string; onClose: () => void; onExit: () => void;
   trigger: {current: HTMLAnchorElement | null};
 };
 
-export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMain=false}: Props) {
+export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props) {
   const {project, closing, scroll} = visit;
   const dialog = useRef<HTMLDialogElement>(null);
   const hero = useRef<HTMLImageElement>(null);
@@ -127,7 +72,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
   const [retries, setRetries] = useState<Record<string, number>>({});
   const heroRetry = retries[project.sections[0].asset];
   const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const canOpen = prepared || (!fromMain && Boolean(project.opening));
+  const canOpen = prepared || Boolean(project.opening);
   const sections = project.opening && !prepared ? project.sections.slice(0, 1) : project.sections;
   const en = locale === 'en';
 
@@ -144,7 +89,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
     const archive = document.getElementById('archive')!;
     const overflow = doc.style.overflow, gutter = doc.style.scrollbarGutter;
     const returnTo = trigger.current?.isConnected && trigger.current.hash === prefix + project.slug ? trigger.current :
-      Array.from(archive.querySelectorAll<HTMLAnchorElement>('.showcase-link, .main-feature')).find(a => a.hash === prefix + project.slug);
+      Array.from(archive.querySelectorAll<HTMLAnchorElement>('.showcase-link')).find(a => a.hash === prefix + project.slug);
     if (window.innerWidth > doc.clientWidth) doc.style.scrollbarGutter = 'stable';
     doc.style.overflow = 'hidden';
     // Set native dialog focus before opening so it cannot scroll to a footer link.
@@ -155,7 +100,6 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
     archive.style.setProperty('--showcase-origin', (scroll + window.innerHeight / 2) + 'px');
     return () => {
       panel.close();
-      archive.removeAttribute('data-feature-open');
       archive.removeAttribute('data-showcase');
       archive.style.removeProperty('--showcase-origin');
       doc.style.overflow = overflow;
@@ -177,39 +121,12 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
     return () => {active = false;};
   }, [project, heroRetry]);
 
-  // A stalled request must not leave a transparent modal blocking navigation.
-  useEffect(() => {
-    if (!fromMain || prepared || closing) return;
-    const timeout = window.setTimeout(() => {
-      if (location.hash === prefix + project.slug) location.replace('/work/' + location.hash);
-    }, 8000);
-    return () => clearTimeout(timeout);
-  }, [fromMain, prepared, closing, project.slug]);
-
   // Preserve the on-screen transform when Back/Forward reverses a transition.
   useLayoutEffect(() => {
     const panel = dialog.current!;
     const archive = document.getElementById('archive')!;
     if (closing && !canOpen) {onExit(); return;}
     if (!canOpen) return;
-    if (fromMain) {
-      const photo = archive.querySelector<HTMLImageElement>(`.main-feature[href$="#project=${project.slug}"] img`);
-      setSettled(false);
-      archive.toggleAttribute('data-feature-open', !closing);
-      const finish = () => {if (closing) onExit(); else setSettled(true);};
-      if (reduce || !panel.animate || !photo?.naturalWidth || !photo.getBoundingClientRect().width) {
-        panel.style.clipPath = '';
-        panel.querySelector('.main-bridge')?.removeAttribute('style');
-        finish();
-        return;
-      }
-      try {return expandFeature(panel, photo, closing, finish);}
-      catch {
-        if (closing) onExit();
-        else location.replace('/work/' + prefix + project.slug);
-        return;
-      }
-    }
     archive.dataset.showcase = closing ? 'return' : 'open';
     setSettled(false);
     const from = getComputedStyle(panel).transform;
@@ -227,7 +144,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
       motion.onfinish = null;
       motion.cancel();
     };
-  }, [canOpen, closing, reduce, onExit, project.opening, fromMain, project.slug]);
+  }, [canOpen, closing, reduce, onExit, project.opening]);
 
   const topButton = <button className="showcase-top" type="button" disabled={!settled || closing}
     aria-label={en?'Back to top of project':'상세 페이지 맨 위로'} onClick={()=>{
@@ -237,7 +154,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
       panel.scrollTo({top:0, behavior:reduce?'instant':'smooth'});
     }}><span aria-hidden="true">↑</span></button>;
 
-  return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase" data-from-main={fromMain || undefined} data-project={project.slug} data-site-footer={project.siteFooter}
+  return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase" data-project={project.slug} data-site-footer={project.siteFooter}
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
     style={{backgroundColor:!prepared ? project.opening?.background : undefined}}
     onKeyDown={event => {
@@ -289,7 +206,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
         {en ? 'Retry image' : '이미지 다시 불러오기'}</button>}
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
-        disabled={!settled || closing} onClick={i === 0 && fromMain ? () => location.replace('/work/') : onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
+        disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
       {section.links && <nav className="showcase-external-links" data-compact={section.compactLinks || undefined}
         inert={!settled || closing} aria-label={en?'Project links':'프로젝트 링크'}>
         {section.links.map(({href,label,x,y,width,height})=><a href={href} key={href}
@@ -304,6 +221,5 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger, fromMa
     {project.siteFooter && <div className="showcase-end" inert={!settled || closing}>
       <SiteFooter>{topButton}</SiteFooter>
     </div>}
-    {fromMain && <img className="main-bridge" alt="" src={'/assets/projects/main/'+project.slug+'.webp'}/>}
   </dialog>, document.body);
 }

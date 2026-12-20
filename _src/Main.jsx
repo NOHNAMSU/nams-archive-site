@@ -2,43 +2,38 @@ import {useEffect} from 'react';
 import paths from './type.json';
 import {TypeWord, useTypeMaskHero} from './TypeMaskHero';
 import {useLocale} from './settings';
-import {popShowcase, pocketShowcase, noFixedFormShowcase} from './showcases';
-import {ProjectShowcase, useShowcaseNavigation} from './ProjectShowcase';
-
-const featured = [popShowcase, pocketShowcase, noFixedFormShowcase];
 
 export function Main() {
   const {locale} = useLocale();
   const root = useTypeMaskHero();
-  const {visit, open, close, finish, trigger} = useShowcaseNavigation(featured);
   useEffect(() => {
-    try {sessionStorage.setItem('nams-featured', '1');} catch { /* Storage is optional. */ }
+    // Bookmarks from the previous Main still lead to the same showcase.
+    if (location.hash.startsWith('#project=')) {
+      location.replace('/work/' + location.hash);
+      return;
+    }
+    try {sessionStorage.setItem('nams-type-intro', '1');} catch { /* Storage is optional. */ }
   }, []);
 
   return <main id="main-content" ref={root} tabIndex="-1" className="main-page">
-    <h1 className="sr-only">DESIGNER BUILDER</h1>
-    <TypeWord name="designer" box="90 167 832 124"/>
+    <h1 className="sr-only">DESIGNER BUILDER.</h1>
+    <TypeWord name="designer" box="90 302 820 123"/>
     <p className="main-statement">
-      {locale === 'en' ? 'A designer who designs and builds.' : <>
-        <span className="sr-only">직접 디자인하고, 구현까지 하는 디자이너</span>
-        <svg aria-hidden="true" viewBox="682 345 552 34"><path fill="currentColor" d={paths.statement}/></svg>
+      {locale === 'en' ? 'A designer who takes UI from design to code.' : <>
+        <span className="sr-only">UI 디자인부터, 구현까지 하는 디자이너.</span>
+        <svg aria-hidden="true" viewBox="683 514 694 42"><path fill="currentColor" d={paths.statement}/></svg>
       </>}
     </p>
-    <TypeWord name="builder" box="1124 428 700 122"/>
-    <section className="main-projects" aria-label={locale === 'en' ? 'Selected work' : '대표 작업'}>
-      {featured.map(project => <a key={project.slug} className="main-feature"
-        href={'/work/#project=' + project.slug} aria-haspopup="dialog"
-        onClick={event => {
-          if (event.button || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-          event.preventDefault();
-          open(project, event.currentTarget);
-        }}>
-        <span>{project.title}</span>
-        <div className="main-photo"><img width="1120" height="700" alt={project.title}
-          src={'/assets/projects/main/' + project.slug + '.webp'} aria-hidden="true"/></div>
-      </a>)}
-    </section>
-    {visit && <ProjectShowcase key={visit.project.slug} fromMain visit={visit} locale={locale}
-      trigger={trigger} onClose={close} onExit={finish}/>}
+    <TypeWord name="builder" box="1106 642 724 121"/>
+    <p className="main-note">
+      {locale === 'en' ? <>
+        DIGITAL PRODUCT DESIGN<br/>
+        I keep moving, learning, and growing.<br/>
+        FROM IDEA TO INTERACTION
+      </> : <>
+        <span className="sr-only">DIGITAL PRODUCT DESIGN<br/>막혀도 멈추지 않고, 계속 성장합니다.<br/>FROM IDEA TO INTERACTION</span>
+        <svg aria-hidden="true" viewBox="90 804 368 87"><path fill="currentColor" d={paths.note}/></svg>
+      </>}
+    </p>
   </main>;
 }
