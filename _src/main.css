@@ -26,17 +26,29 @@
   position:absolute;
   top:calc(50% - 74 * var(--u));
   left:calc(683 * var(--u));
-  width:calc(694 * var(--u));
+  display:grid;
+  width:fit-content;
+  max-width:55%;
+  word-break:keep-all;
   font-size:calc(32 * var(--u));
   line-height:1.25;
   font-weight:550;
   letter-spacing:-.025em;
   text-wrap:balance;
 }
+.main-statement:lang(ko) {
+  font-size:calc(44 * var(--u));
+  font-weight:500;
+  line-height:calc(42 * var(--u));
+}
+/* Stack all lines so long translations never shift the surrounding type. */
+.main-statement > span { grid-area:1/1; align-self:center; }
+.main-statement > [aria-hidden=true] { visibility:hidden; }
+.main-statement svg { width:calc(694 * var(--u)); }
 :root:not([data-theme=dark]) .main-statement { color:#080808; }
 .main-note {
   position:absolute;
-  top:calc(50% + 216 * var(--u));
+  top:calc(50% + 192 * var(--u));
   left:4.6875%;
   font-size:calc(24 * var(--u));
   line-height:1.4;
@@ -58,8 +70,21 @@
   .main-page [data-word], .main-statement, .main-note { position:static; }
   [data-word=designer] { width:68%; }
   [data-word=builder] { width:60%; align-self:flex-end; }
-  .main-statement { width:min(100%,496px); align-self:center; text-align:center; font-size:24px; }
-  .main-note { font-size:16px; }
+  .main-statement:lang(ko) { font-size:clamp(16px, 5.3vw, 28px); line-height:1.3; }
+  .main-statement svg { width:100%; }
+  .main-statement {
+    max-width:none;
+    width:min(100%,496px);
+    align-self:center;
+    text-align:center;
+    font-size:24px;
+    /* Let a wrapped translation use the gap equally above and below. */
+    aspect-ratio:694 / 42;
+    min-height:0;
+    grid-template-rows:max-content;
+    align-content:center;
+  }
+  .main-note { font-size:16px; position:relative; top:-16px; left:auto; }
   .main-note svg { width:min(100%,248px); }
 }
 @media(max-width:700px) {
@@ -69,6 +94,7 @@
   .main-statement { font-size:16px; width:min(100%,360px); }
 }
 @media(prefers-reduced-motion:no-preference) {
+  .main-statement > .cycle[aria-hidden=false] { animation:line-in 340ms var(--ease); }
   :root:not([data-main-entered]) .main-fill { animation:ink-in 320ms var(--ease) var(--delay,0ms) backwards; }
   :root:not([data-main-entered]) .main-intro-edge { animation:edge-out 320ms var(--ease) var(--delay,0ms) backwards; }
   @keyframes ink-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }

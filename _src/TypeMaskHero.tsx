@@ -1,12 +1,10 @@
 import {useEffect, useRef} from 'react';
-import paths from './type.json';
 
 export function TypeWord({name, box}: {name:'designer'|'builder'; box:string}) {
   const [x,y,width,height] = box.split(' ').map(Number);
   const bounds = {x:x-4, y:y-4, width:width+8, height:height+8};
   return <svg viewBox={box} data-word={name} aria-hidden="true">
     <defs>
-      <path id={name} d={paths[name]}/>
       <mask id={name+'-fill'} maskUnits="userSpaceOnUse" {...bounds}>
         <rect {...bounds} fill="white"/>
         <rect {...bounds} width="0" data-window="" fill="black"/>
@@ -14,10 +12,10 @@ export function TypeWord({name, box}: {name:'designer'|'builder'; box:string}) {
       <clipPath id={name+'-edge'}><rect {...bounds} width="0" data-window=""/></clipPath>
     </defs>
     <g stroke="currentColor" strokeWidth="1.5" fill="none">
-      <use href={'#'+name} className="main-intro-edge"/>
-      <use href={'#'+name} clipPath={'url(#'+name+'-edge)'}/>
+      <use href={'#main-'+name} className="main-intro-edge"/>
+      <use href={'#main-'+name} clipPath={'url(#'+name+'-edge)'}/>
     </g>
-    <g className="main-fill" mask={'url(#'+name+'-fill)'}><use href={'#'+name} fill="currentColor"/></g>
+    <g className="main-fill" mask={'url(#'+name+'-fill)'}><use href={'#main-'+name} fill="currentColor"/></g>
   </svg>;
 }
 

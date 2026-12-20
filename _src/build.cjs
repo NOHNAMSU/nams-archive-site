@@ -23,6 +23,11 @@ function emit(name,file,prefix='site'){
 }
 const client=buildSync({...options,entryPoints:['client.jsx'],minify:true,platform:'browser'});
 const script=emit('js',client.outputFiles[0]), style=emit('css',css.outputFiles[0]);
+// Main paths belong to the static page, not the JavaScript loaded on every route.
+const paths=Object.entries(require('./type.json')).map(([name,d])=>
+  createElement('path',{id:'main-'+name,key:name,d}));
+const typeDefs=renderToString(createElement('svg',{'aria-hidden':true,width:0,height:0,style:{position:'absolute'}},
+  createElement('defs',null,paths)));
 const preferences=['theme','locale'].map(name=>fs.readFileSync(path.join(__dirname,name+'.js'),'utf8')).join('\n');
 for(const page of ['main','work','about','contact','404']){
   const title=page==='main'?'NAMS ARCHIVE':page[0].toUpperCase()+page.slice(1)+' | NAMS ARCHIVE';
@@ -30,7 +35,7 @@ for(const page of ['main','work','about','contact','404']){
   // The static page has the default results. Keep a deep link from flashing them before hydration.
   const workPending=page==='work'?"<script>if(new URLSearchParams(location.search).get('category'))document.documentElement.dataset.workPending='';</script>":'';
   const scriptFallback=page==='work'?' onerror="delete document.documentElement.dataset.workPending"':'';
-  const content='<div id="archive" data-page="'+page+'">'+renderToString(createElement(App,{page}))+'</div>';
+  const content=(page==='main'?typeDefs:'')+'<div id="archive" data-page="'+page+'">'+renderToString(createElement(App,{page}))+'</div>';
   const boot='<script defer src="/assets/edition/'+script+'"'+scriptFallback+'></script>';
   const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="NAMS ARCHIVE — 노남수의 디자인과 개발 포트폴리오"><link rel="icon" href="/assets/edition/mark.svg"><script>'+preferences+'</script>'+firstVisit+workPending+'<link rel="stylesheet" href="/assets/edition/'+style+'">'+boot+'</head><body>'+content+'</body></html>';
   const files=page==='main'?['index.html']:page==='404'?['404.html']:[page+'/index.html',page+'.html'];
