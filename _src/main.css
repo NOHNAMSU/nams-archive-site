@@ -25,10 +25,11 @@
 .main-statement {
   position:absolute;
   top:calc(50% - 74 * var(--u));
-  left:calc(683 * var(--u));
+  /* Start at column 5 of the 12-column grid. */
+  left:calc(680 * var(--u));
   display:grid;
   width:fit-content;
-  max-width:55%;
+  max-width:calc(1150 * var(--u));
   word-break:keep-all;
   font-size:calc(32 * var(--u));
   line-height:1.25;
@@ -39,12 +40,16 @@
 .main-statement:lang(ko) {
   font-size:calc(44 * var(--u));
   font-weight:500;
+  /* Match the first SVG line’s 694px ink width and 38.93px Hangul advance. */
+  letter-spacing:.021em;
   line-height:calc(42 * var(--u));
 }
+/* Align the first visible strokes of U, 픽 and 디 to the same grid line. */
+.main-statement:lang(ko) > span { text-indent:-.045em; }
+.main-statement:lang(ko) > span:nth-child(3) { text-indent:-.068em; }
 /* Stack all lines so long translations never shift the surrounding type. */
-.main-statement > span { grid-area:1/1; align-self:center; }
+.main-statement > span { grid-area:1/1; align-self:start; }
 .main-statement > [aria-hidden=true] { visibility:hidden; }
-.main-statement svg { width:calc(694 * var(--u)); }
 :root:not([data-theme=dark]) .main-statement { color:#080808; }
 .main-note {
   position:absolute;
@@ -70,13 +75,12 @@
   .main-page [data-word], .main-statement, .main-note { position:static; }
   [data-word=designer] { width:68%; }
   [data-word=builder] { width:60%; align-self:flex-end; }
-  .main-statement:lang(ko) { font-size:clamp(16px, 5.3vw, 28px); line-height:1.3; }
-  .main-statement svg { width:100%; }
+  .main-statement:lang(ko) { font-size:30px; line-height:1.3; }
   .main-statement {
     max-width:none;
     width:min(100%,496px);
     align-self:center;
-    text-align:center;
+    text-align:left;
     font-size:24px;
     /* Let a wrapped translation use the gap equally above and below. */
     aspect-ratio:694 / 42;
@@ -92,6 +96,7 @@
   [data-word=designer] { width:92%; }
   [data-word=builder] { width:81.2%; }
   .main-statement { font-size:16px; width:min(100%,360px); }
+  .main-statement:lang(ko) { font-size:clamp(16px,5.5vw,22px); }
 }
 @media(prefers-reduced-motion:no-preference) {
   .main-statement > .cycle[aria-hidden=false] { animation:line-in 340ms var(--ease); }

@@ -67,10 +67,7 @@ function Statement({locale}) {
     onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
     {lines.map((text, index) => (
       <span key={index} aria-hidden={index !== step % lines.length} className={step ? 'cycle' : undefined}>
-        {locale === 'ko' && index === 0 ? <>
-          <span className="sr-only">{text}</span>
-          <svg aria-hidden="true" viewBox="683 514 694 42"><use fill="currentColor" href="#main-statement"/></svg>
-        </> : text}
+        {text}
       </span>
     ))}
   </div>;
