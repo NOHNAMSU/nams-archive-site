@@ -35,10 +35,6 @@ dialog.project-showcase {
 .project-showcase::backdrop { background: transparent; }
 .project-showcase[data-settled="true"] { overflow-y: auto; }
 .showcase-section { position: relative; }
-.project-showcase[data-project="pocket-gentle-monster"] .showcase-section:first-child::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: max(20%,80px); pointer-events: none;
-  background: linear-gradient(#0007, transparent);
-}
 .project-showcase[data-project="pocket-gentle-monster"] .showcase-control {
   height: 48px; min-width: 48px; top: max(24px,var(--control-y));
   left: min(var(--control-x), calc(100% - 24px));
@@ -121,28 +117,12 @@ dialog.project-showcase {
 @media (min-width: 701px) {
   .showcase-external-links[data-compact] a { min-width: 24px; height: 32px; }
 }
-.showcase-contact-links {
-  position: absolute;
-  top: 61.67%;
-  right: 4.6875%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transform: translateY(-50%);
-  color: #fff;
-  font-size: clamp(12px, .8333vw, 16px);
-}
-.showcase-contact-links a {
-  display: flex;
-  align-items: center;
-  min-height: 32px;
-}
-.showcase-contact-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+.pocket-end { padding-top: 9.427083vw; }
+.pocket-end .foot { position: relative; }
 .showcase-footer {
   min-height: 64px;
   background: #111;
 }
-.showcase-footer:has(.showcase-contact-links) { background: #000; }
 .showcase-top {
   position: absolute;
   top: 50%;
@@ -180,17 +160,8 @@ dialog.project-showcase {
     text-decoration: underline;
   }
   .showcase-external-links span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
-  .showcase-contact-links {
-    position: static;
-    justify-content: flex-end;
-    padding: 0 4.6875% 8px;
-    transform: none;
-    background: #000;
-    font-size: 14px;
-  }
-  .showcase-contact-links a { min-height: 44px; }
   .showcase-footer { min-height: 88px; }
-  .showcase-footer:has(.showcase-contact-links) { padding-bottom: 64px; }
+  .pocket-end .foot { padding-bottom: 72px; }
   .showcase-top {
     top: auto;
     bottom: 8px;

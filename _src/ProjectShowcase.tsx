@@ -4,7 +4,7 @@ import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
 import {ShowcaseClip} from './ShowcaseClip';
 import {SkyGardenCompare} from './SkyGardenCompare';
-import {links as contactLinks} from './settings';
+import {SiteFooter} from './SiteFooter';
 
 const prefix = '#project=';
 const retryUrl = (url: string, retry?: number) => retry ? url + '?retry=' + retry : url;
@@ -145,6 +145,14 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     };
   }, [canOpen, closing, reduce, onExit, project.opening]);
 
+  const topButton = <button className="showcase-top" type="button" disabled={!settled || closing}
+    aria-label={en?'Back to top of project':'상세 페이지 맨 위로'} onClick={()=>{
+      const panel = dialog.current;
+      if (!panel) return;
+      panel.focus({preventScroll:true});
+      panel.scrollTo({top:0, behavior:reduce?'instant':'smooth'});
+    }}><span aria-hidden="true">↑</span></button>;
+
   return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase" data-project={project.slug}
     aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
     style={{backgroundColor:!prepared ? project.opening?.background : undefined}}
@@ -165,7 +173,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     onCancel={event => {event.preventDefault(); onClose();}}>
     {sections.map((section, index) => {
       const pocketCopy = project.slug === 'pocket-gentle-monster' && section.paragraphs;
-      const isFooter = section.asset === 'footer' || section.footerContacts;
+      const isFooter = section.asset === 'footer';
       const retry = retries[section.asset];
       const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
       return <div key={section.asset} data-copy={pocketCopy ? true : undefined} className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
@@ -202,20 +210,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
           <span>{label}</span>
         </a>)}
       </nav>}
-      {section.footerContacts && <nav className="showcase-contact-links" inert={!settled || closing}
-        aria-label={en?'Contact links':'연락처 링크'}>
-        <a href={contactLinks.email}>E-mail</a>
-        <span aria-hidden="true">/</span>
-        <a href={contactLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
-      </nav>}
-      {isFooter && <button className="showcase-top" type="button" disabled={!settled || closing}
-        aria-label={en?'Back to top of project':'상세 페이지 맨 위로'} onClick={()=>{
-          const panel = dialog.current;
-          if (!panel) return;
-          panel.focus({preventScroll:true});
-          panel.scrollTo({top:0, behavior:reduce?'instant':'smooth'});
-        }}><span aria-hidden="true">↑</span></button>}
+      {isFooter && topButton}
       </div>;
     })}
+    {project.slug === 'pocket-gentle-monster' && <div className="pocket-end" inert={!settled || closing}>
+      <SiteFooter>{topButton}</SiteFooter>
+    </div>}
   </dialog>, document.body);
 }

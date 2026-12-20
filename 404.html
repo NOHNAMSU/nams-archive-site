@@ -7,7 +7,7 @@
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
   const work = /^\/work(?:\/|\/index\.html|\.html)?$/.test(location.pathname);
-  const dark = work || matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = !work && matchMedia('(prefers-color-scheme: dark)').matches;
   let mode = valid(saved) ? saved : dark ? 'dark' : 'light';
   let wantedMode = mode;
   let activeTransition = null;
@@ -98,7 +98,7 @@
     if (event.key === key && valid(event.newValue)) apply(event.newValue, false);
   });
 })();
-</script><link rel="stylesheet" href="/assets/edition/site-cbc21ac3b47a.css"></head><body><style>
+</script><link rel="stylesheet" href="/assets/edition/site-d760187f4719.css"></head><body><style>
   #entry{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#101010;color:#fff;font:16px/1.5 Wanted,Arial,sans-serif}
   #entry form{width:min(100%,360px);min-width:0}
   #entry img{display:block;margin-bottom:48px;filter:brightness(0) invert(1)}
@@ -125,7 +125,7 @@
     <noscript>JavaScript를 켜 주세요.</noscript>
   </form>
 </main>
-<script data-client="/assets/edition/site-ffb7bea71bc6.js">
+<script data-client="/assets/edition/site-446985cd7ee1.js">
 (() => {
   const release = Date.parse('2026-12-25T00:00:00+09:00');
   const key = 'nams-preview-20261225';

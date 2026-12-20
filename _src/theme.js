@@ -7,7 +7,7 @@
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch {}
   const work = /^\/work(?:\/|\/index\.html|\.html)?$/.test(location.pathname);
-  const dark = work || matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = !work && matchMedia('(prefers-color-scheme: dark)').matches;
   let mode = valid(saved) ? saved : dark ? 'dark' : 'light';
   let wantedMode = mode;
   let activeTransition = null;
