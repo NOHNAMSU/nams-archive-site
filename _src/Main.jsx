@@ -23,6 +23,8 @@ function Statement({locale}) {
   const [paused, setPaused] = useState(false);
   const remaining = useRef(statementInterval);
   const lines = statements[locale];
+  const current = step % lines.length;
+  const previous = (step - 1) % lines.length;
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +68,8 @@ function Statement({locale}) {
     onPointerLeave={() => setHover(false)} onPointerCancel={() => setHover(false)}
     onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
     {lines.map((text, index) => (
-      <span key={index} aria-hidden={index !== step % lines.length} className={step ? 'cycle' : undefined}>
+      <span key={index} aria-hidden={index !== current}
+        className={index === previous ? 'statement-out' : step && index === current ? 'statement-in' : undefined}>
         {text}
       </span>
     ))}

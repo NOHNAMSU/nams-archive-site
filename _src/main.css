@@ -99,7 +99,17 @@
   .main-statement:lang(ko) { font-size:clamp(16px,5.5vw,22px); }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .main-statement > .cycle[aria-hidden=false] { animation:line-in 340ms var(--ease); }
+  /* Only the outgoing line stays visible briefly after aria-hidden changes. */
+  .main-statement > .statement-out { animation:statement-out 200ms ease-in; }
+  .main-statement > .statement-in { animation:statement-in 360ms cubic-bezier(.33,1,.68,1) 160ms backwards; }
+  @keyframes statement-out {
+    from { visibility:visible; opacity:1; transform:translateY(0); clip-path:inset(-8px); }
+    to { visibility:visible; opacity:0; transform:translateY(-8px); clip-path:inset(8px -8px -8px); }
+  }
+  @keyframes statement-in {
+    from { opacity:0; transform:translateY(8px); clip-path:inset(-8px -8px 8px); }
+    to { opacity:1; transform:translateY(0); clip-path:inset(-8px); }
+  }
   :root:not([data-main-entered]) .main-fill { animation:ink-in 320ms var(--ease) var(--delay,0ms) backwards; }
   :root:not([data-main-entered]) .main-intro-edge { animation:edge-out 320ms var(--ease) var(--delay,0ms) backwards; }
   @keyframes ink-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
