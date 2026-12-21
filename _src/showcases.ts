@@ -117,7 +117,7 @@ export const popShowcase: Showcase = {
 };
 
 const controls = popShowcase.controls;
-const footer = {asset:'footer', height:125, alt:'NAMS ARCHIVE / WORK'};
+const footer = {asset:'footer', height:120, alt:'NAM · Design + Code + Implementation · E-mail / Instagram', image:{src:'/assets/projects/showcase-footer.svg'}};
 const noFixedDirectory = '/assets/projects/no-fixed-form-showcase-20261211/';
 
 export const noFixedFormShowcase: Showcase = {
@@ -126,28 +126,28 @@ export const noFixedFormShowcase: Showcase = {
   sections:[
     {asset:'hero',height:1180,alt:'NO FIXED FORM — 검은 패브릭과 손글씨 캠페인 로고',
       image:{src:noFixedDirectory+'hero-1920.webp',srcSet:noFixedDirectory+'hero-960.webp 960w, '+noFixedDirectory+'hero-1920.webp 1920w'}},
-    {asset:'overview',height:760,alt:'Yohji Yamamoto 콘셉트 리브랜딩과 디지털 경험',links:[
+    {asset:'overview',height:760,alt:'PROJECT OVERVIEW — Yohji Yamamoto 콘셉트 리브랜딩과 디지털 경험',links:[
       {href:'https://www.behance.net/gallery/259763437/NO-FIXED-FORM-Yohji-Yamamoto-Rebranding',label:'Behance 보기',x:975,y:604,width:142,height:30},
       {href:'https://www.figma.com/proto/yAghzQFSKQgbgeLxTQYbE3/%EA%B2%BD%ED%97%98%EB%94%94%EC%9E%90%EC%9D%B8?node-id=670-2&viewport=321%2C130%2C0.05&t=knuE949sxRGOEEQp-1&scaling=min-zoom&content-scaling=fixed&page-id=297%3A55',label:'웹 쇼잉 전체 보기',x:1227,y:604,width:164,height:30},
     ]},
-    {asset:'tailoring',height:1364,alt:'해체와 재구성 — 소재, 해체, 재구성의 세 장면',clips:[
+    {asset:'tailoring',height:1364,alt:'DESIGN CONCEPT — 소재, 해체, 재구성의 세 장면',clips:[
       {asset:'material.mp4',x:130,y:409,width:533,height:793},
       {asset:'deconstruct.mp4',x:693,y:409,width:533,height:793},
       {asset:'reconstruct.mp4',x:1257,y:409,width:533,height:793},
     ]},
-    {asset:'identity',height:1264,alt:'손글씨 워드마크, 컬러, 그래픽 응용과 시그니처 아이콘'},
-    {asset:'campaign',height:1832,alt:'캠페인 포스터, 인스타그램 피드와 영상 스토리',clips:[
+    {asset:'identity',height:1264,alt:'VISUAL LANGUAGE — 손글씨 워드마크, 컬러, 그래픽 응용과 시그니처 아이콘'},
+    {asset:'campaign',height:1832,alt:'DESIGN PHILOSOPHY — 캠페인 포스터, 인스타그램 피드와 영상 스토리',clips:[
       {asset:'story-1.mp4',x:996,y:1192,width:251,height:446},
       {asset:'story-2.mp4',x:1257,y:1192,width:251,height:446},
       {asset:'story-3.mp4',x:1518,y:1192,width:251,height:446},
     ]},
-    {asset:'objects',height:1648,alt:'모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
+    {asset:'objects',height:1648,alt:'BRAND EXTENSION — 모듈러 행어, 트레이, 패키지, 티셔츠, 토트백과 메탈 키링'},
     {asset:'digital',height:1056,alt:'캠페인 사이트를 위에서 아래로 탐색하는 데스크톱과 모바일 목업',clips:[
-      {asset:'monitor.mp4',smallAsset:'monitor-small.mp4',x:130,y:285,width:1097,height:617},
+      {asset:'monitor.mp4',smallAsset:'monitor-small.mp4',x:131,y:285,width:1097,height:617},
       {asset:'phone.mp4',smallAsset:'phone-small.mp4',x:1258,y:285,width:533,height:617},
     ]},
-    {asset:'space',height:1056,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
-    {asset:'closing',height:715,alt:'BEYOND FORM. BEYOND FUNCTION.'}, footer,
+    {asset:'space',height:1276,alt:'캠페인 전시 공간, 사인과 구조적 가구'},
+    footer,
   ],
 };
 
@@ -183,18 +183,19 @@ export const skyGardenShowcase: Showcase = {
   slug:'sky-garden', title:'하늘 정원', directory:gardenDirectory, controls,
   sections:[
     {asset:'hero',height:1200,alt:'하늘 정원의 전체 3D 조감도'},
-    {asset:'overview-sky-garden',height:848,alt:'하늘 정원 3D 환경 디자인 프로젝트. 제작 도구 ChatGPT, Codex, Blender, After Effects.',compactLinks:true,links:[
+    {asset:'overview-sky-garden',height:848,alt:'PROJECT OVERVIEW — 하늘 정원 3D 환경 디자인 프로젝트. 제작 도구 ChatGPT, Codex, Blender, After Effects.',compactLinks:true,links:[
       {href:'https://youtu.be/gr8fq4qMNEk',label:'3D 공간 영상',x:1539,y:640,width:112,height:25},
       {href:gardenDirectory+'sky-garden-vr.mp4',label:'VR 영상',x:1677,y:640,width:72,height:25},
     ]},
-    {asset:'plan',height:1392,alt:'크리스털 광장과 하늘기록관을 잇는 공간 구성 및 동선 설계'},
-    {asset:'lighting',height:490,alt:'시간대별 조명 및 환경 연출'},
+    {asset:'plan',height:1392,alt:'3D ENVIRONMENT DESIGN — 크리스털 광장과 하늘기록관을 잇는 공간 구성 및 동선 설계'},
+    {asset:'lighting',height:490,alt:'LIGHTING & ATMOSPHERE — 시간대별 조명 및 환경 연출'},
     {asset:'plaza',height:0,alt:'크리스털 광장 낮·밤 비교',comparison:{
       day:gardenDirectory+'plaza-day.webp',night:gardenDirectory+'plaza-night.webp',
     }},
-    {asset:'spaces',height:1520,alt:'하늘기록관, 구름선착장, 광장, 전망대와 열람실'},
-    {asset:'assets',height:1152,alt:'오브젝트 디자인 및 12종 에셋 시스템'},
-    {asset:'process',height:2079,alt:'하늘 정원의 환경 설계와 제작 과정'}, footer,
+    {asset:'spaces',height:1520,alt:'ENVIRONMENT DETAILS — 하늘기록관, 구름선착장, 광장, 전망대와 열람실'},
+    {asset:'assets',height:1152,alt:'3D ASSET DESIGN — 오브젝트 디자인 및 12종 에셋 시스템'},
+    {asset:'process',height:2079,alt:'ENVIRONMENT DESIGN PROCESS — 하늘 정원의 환경 설계와 제작 과정'},
+    {asset:'footer',height:125,alt:footer.alt},
   ],
 };
 
@@ -202,16 +203,14 @@ export const uniqloShowcase: Showcase = {
   slug:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', directory:'/assets/projects/uniqlo-showcase/', controls,
   sections:[
     {asset:'hero',height:1080,alt:'UNIQLO 모바일 앱 리디자인 대표 목업'},
-    {asset:'overview-uniqlo-redesign',height:863,alt:'UNIQLO Mobile App Redesign 프로젝트 소개',paragraphs:[
+    {asset:'overview-uniqlo-redesign',height:794,alt:'PROJECT OVERVIEW — UNIQLO Mobile App Redesign',paragraphs:[
       '유니클로 모바일 앱에서 상품을 찾고 구매 전후 정보를 확인하는 흐름을 재설계한 UI/UX 프로젝트입니다. 홈에서는 브랜드 콘텐츠와 상품 탐색을 연결하고, 카테고리와 상품 목록에서는 원하는 상품을 쉽게 찾고 비교할 수 있도록 정보의 우선순위를 정리했습니다. 알림과 마이페이지에는 주문 내역과 쿠폰 등 주요 정보를 이용 목적에 맞춰 배치했습니다.',
     ],links:[
-      {href:'https://www.figma.com/proto/XUWtmpCk24Q10moKG2mPF3/2026_UIUX_%EC%A7%81%EB%AC%B4%EC%88%98%ED%96%89%ED%8F%89%EA%B0%802_%EB%85%B8%EB%82%A8%EC%88%98?node-id=1223-75&viewport=663%2C122%2C0.04&t=dFUmNPkMM9CqTFCi-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1223%3A75&page-id=949%3A93',label:'앱 쇼잉 보기',x:130,y:447,width:103,height:25},
+      {href:'https://www.figma.com/proto/XUWtmpCk24Q10moKG2mPF3/2026_UIUX_%EC%A7%81%EB%AC%B4%EC%88%98%ED%96%89%ED%8F%89%EA%B0%802_%EB%85%B8%EB%82%A8%EC%88%98?node-id=1223-75&viewport=145%2C121%2C0.27&t=Y2Ru3SZ001ZizwSb-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1223%3A75&page-id=949%3A93',label:'유니클로 웹 쇼잉',x:975,y:514,width:168,height:29},
     ]},
-    {asset:'app',height:900,alt:'유니클로 앱 홈, 카테고리와 제품 목록 목업'},
-    {asset:'architecture',height:1301,alt:'앱의 정보 구조, 홈과 제품 목록의 개선 전후 비교'},
-    {asset:'browse',height:1552,alt:'상품 탐색 흐름과 정보 접근성을 개선한 화면'},
-    {asset:'services',height:1337,alt:'알림과 마이페이지의 구매 전후 서비스 경험'},
-    {asset:'closing',height:840,alt:'LifeWear. Every day. 캠페인 마무리 화면'},
-    {...footer,height:127},
+    {asset:'app',height:1080,alt:'유니클로 앱의 상품 탐색 화면'},
+    {asset:'browse',height:1598,alt:'PRODUCT DISCOVERY — 홈 콘텐츠, 상품 카테고리와 목록 탐색'},
+    {asset:'services',height:1128,alt:'CUSTOMER EXPERIENCE — 알림과 마이페이지의 구매 전후 서비스 경험'},
+    footer,
   ],
 };
