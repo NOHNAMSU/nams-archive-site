@@ -182,7 +182,9 @@ const gardenDirectory = '/assets/projects/sky-garden-showcase/';
 export const skyGardenShowcase: Showcase = {
   slug:'sky-garden', title:'하늘 정원', directory:gardenDirectory, controls,
   sections:[
-    {asset:'hero',height:1200,alt:'하늘 정원의 전체 3D 조감도'},
+    {asset:'hero',height:1200,alt:'구름 위 하늘 정원의 크리스털 광장과 비행선 선착장',
+      image:{src:gardenDirectory+'crystal-plaza-1920.svg',
+        srcSet:[960,1920,3840].map(width => gardenDirectory+'crystal-plaza-'+width+'.svg '+width+'w').join(', ')}},
     {asset:'overview-sky-garden',height:848,alt:'PROJECT OVERVIEW — 하늘 정원 3D 환경 디자인 프로젝트. 제작 도구 ChatGPT, Codex, Blender, After Effects.',compactLinks:true,links:[
       {href:'https://youtu.be/gr8fq4qMNEk',label:'3D 공간 영상',x:1539,y:640,width:112,height:25},
       {href:gardenDirectory+'sky-garden-vr.mp4',label:'VR 영상',x:1677,y:640,width:72,height:25},
