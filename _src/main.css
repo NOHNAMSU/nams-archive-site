@@ -2,9 +2,12 @@
    between the 116px header and the 94px footer. */
 .main-page {
   --u: calc(100vw / 1920);
+  /* Recover space around the headline as the usable 970-unit height
+     contracts. The percentage in top resolves against the main area. */
+  --balance: clamp(0px, (970 * var(--u) - 100%) / 10, 32 * var(--u));
   flex: 1 0 auto;
   position: relative;
-  min-height: calc(592 * var(--u));
+  min-height: calc(448 * var(--u));
   color: #000;
 }
 [data-theme=dark] .main-page { color: var(--ink); }
@@ -12,7 +15,7 @@
 .main-page [data-word] {
   position:absolute;
   pointer-events:all;
-  top:calc(42.27% - 67 * var(--u));
+  top:calc(42.27% - 67 * var(--u) + var(--balance));
   left:4.6875%;
   width:90.625%;
 }
@@ -22,7 +25,7 @@
 .main-intro-edge { opacity:0; }
 .main-statement {
   position:absolute;
-  top:17.22%;
+  top:calc(17.22% - var(--balance) / 2);
   transform:translateY(-50%);
   left:4.6875%;
   display:grid;
@@ -41,7 +44,7 @@
 :root:not([data-theme=dark]) .main-statement { color:#080808; }
 .main-note {
   position:absolute;
-  top:71.24%;
+  top:calc(71.24% + var(--balance));
   left:calc(1418 * var(--u));
   max-width:calc(412 * var(--u));
   font-size:calc(20 * var(--u));
