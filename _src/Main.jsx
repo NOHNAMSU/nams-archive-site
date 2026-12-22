@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {TypeWord, useTypeMaskHero} from './TypeMaskHero';
+import {TypeHeadline, useTypeMaskHero} from './TypeMaskHero';
 import {useLocale} from './settings';
 
 const statements = {
@@ -89,10 +89,9 @@ export function Main() {
   }, []);
 
   return <main id="main-content" ref={root} tabIndex="-1" className="main-page">
-    <h1 className="sr-only">DESIGNER BUILDER.</h1>
-    <TypeWord name="designer" box="90 302 820 123"/>
+    <h1 className="sr-only">DESIGNER &amp; CODER</h1>
     <Statement locale={locale}/>
-    <TypeWord name="builder" box="1106 642 724 121"/>
+    <TypeHeadline/>
     <p className="main-note">
       {locale === 'en' ? <>
         DIGITAL PRODUCT DESIGN<br/>
@@ -100,7 +99,7 @@ export function Main() {
         FROM IDEA TO INTERACTION
       </> : <>
         <span className="sr-only">DIGITAL PRODUCT DESIGN<br/>막혀도 멈추지 않고, 계속 성장합니다.<br/>FROM IDEA TO INTERACTION</span>
-        <svg aria-hidden="true" viewBox="90 804 368 87"><use fill="currentColor" href="#main-note"/></svg>
+        <svg aria-hidden="true" viewBox="1418 807 308 72"><use fill="currentColor" href="#main-note"/></svg>
       </>}
     </p>
   </main>;

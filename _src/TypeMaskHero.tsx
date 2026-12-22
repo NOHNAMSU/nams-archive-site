@@ -1,21 +1,23 @@
 import {useEffect, useRef} from 'react';
 
-export function TypeWord({name, box}: {name:'designer'|'builder'; box:string}) {
-  const [x,y,width,height] = box.split(' ').map(Number);
-  const bounds = {x:x-4, y:y-4, width:width+8, height:height+8};
-  return <svg viewBox={box} data-word={name} aria-hidden="true">
+export function TypeHeadline() {
+  // Both halves share one pointer window across the original SVG coordinates.
+  const bounds = {x:86, y:455, width:1748, height:142};
+  return <svg viewBox="90 459 1740 134" data-word="headline" aria-hidden="true">
     <defs>
-      <mask id={name+'-fill'} maskUnits="userSpaceOnUse" {...bounds}>
+      <mask id="headline-fill" maskUnits="userSpaceOnUse" {...bounds}>
         <rect {...bounds} fill="white"/>
         <rect {...bounds} width="0" data-window="" fill="black"/>
       </mask>
-      <clipPath id={name+'-edge'}><rect {...bounds} width="0" data-window=""/></clipPath>
+      <clipPath id="headline-edge"><rect {...bounds} width="0" data-window=""/></clipPath>
     </defs>
-    <g stroke="currentColor" strokeWidth="1.5" fill="none">
-      <use href={'#main-'+name} className="main-intro-edge"/>
-      <use href={'#main-'+name} clipPath={'url(#'+name+'-edge)'}/>
-    </g>
-    <g className="main-fill" mask={'url(#'+name+'-fill)'}><use href={'#main-'+name} fill="currentColor"/></g>
+    {['designer','coder'].map(name => <g key={name} className={'headline-'+name}>
+      <g stroke="currentColor" strokeWidth="1.5" fill="none">
+        <use href={'#main-'+name} className="main-intro-edge"/>
+        <use href={'#main-'+name} clipPath="url(#headline-edge)"/>
+      </g>
+      <g mask="url(#headline-fill)"><use className="main-fill" href={'#main-'+name} fill="currentColor"/></g>
+    </g>)}
   </svg>;
 }
 
