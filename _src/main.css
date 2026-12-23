@@ -1,6 +1,6 @@
 .main-page {
   --u: calc(100vw / 1920);
-  padding-inline:4.6875%;
+  padding-inline:var(--page-edge);
   flex: 1 0 auto;
   position: relative;
   min-height: calc(448 * var(--u));
@@ -16,28 +16,22 @@
 .headline-coder { --delay:80ms; }
 .main-fill { transform-box:fill-box; }
 .main-intro-edge { opacity:0; }
+.main-statement, .main-note {
+  max-width:100%;
+  font-size:clamp(16px,24 * var(--u),32px);
+  line-height:calc(4 / 3);
+  letter-spacing:-.015em;
+  word-break:keep-all;
+}
 .main-statement {
   display:grid;
   width:fit-content;
-  max-width:100%;
-  word-break:keep-all;
-  font-size:max(16px,20 * var(--u));
-  line-height:1.4;
-  font-weight:400;
   text-wrap:balance;
 }
-.main-statement:lang(ko) { letter-spacing:.048em; }
 /* Stack all lines so long translations never shift the surrounding type. */
 .main-statement > span { grid-area:1/1; align-self:start; }
 .main-statement > [aria-hidden=true] { visibility:hidden; }
-:root:not([data-theme=dark]) .main-statement { color:#080808; }
-.main-note {
-  align-self:flex-end;
-  max-width:calc(412 * var(--u));
-  font-size:calc(20 * var(--u));
-  line-height:1.4;
-}
-.main-note svg { width:calc(308 * var(--u)); }
+.main-note { text-align:right; }
 @media(min-width:1200px) {
   #archive[data-page=main] > .mast { height:calc(100vw * 116 / 1920); }
 }
@@ -51,13 +45,10 @@
   .main-page {
     display:grid;
     grid-template-columns:repeat(12,minmax(0,1fr));
-    column-gap:1.25vw;
-    /* Slightly more space outside the copy than around the headline. */
-    grid-template-rows:9fr auto 8fr auto 8fr auto 9fr;
+    column-gap:var(--column-gap);
+    grid-template-rows:repeat(3, 1fr auto) 1fr;
   }
-  .main-page > :is(.main-statement, [data-word], .main-note) {
-    grid-column:2 / -2;
-  }
+  .main-page > :is(.main-statement, [data-word], .main-note) { grid-column:1 / -1; }
   .main-statement { grid-row:2; justify-self:start; }
   .main-page [data-word] { grid-row:4; }
   .main-note { grid-row:6; justify-self:end; }
@@ -69,10 +60,9 @@
     justify-content:center;
     gap:clamp(48px,12svh,128px);
     min-height:0;
-    padding:48px 4.6875%;
+    padding-block:48px;
   }
-  .main-note { max-width:100%; font-size:16px; }
-  .main-note svg { width:min(100%,248px); }
+  .main-note { align-self:flex-end; }
 }
 @media(max-width:700px) {
   .main-page { padding:32px 6vw; }

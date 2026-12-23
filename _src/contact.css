@@ -3,9 +3,9 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto 1fr;
-  column-gap: 1.25vw;
+  column-gap: var(--column-gap);
   row-gap: clamp(64px, 6.67vw, 152px);
-  padding: 5.5vw 4.6875vw;
+  padding: 5.5vw var(--page-edge);
   min-height: 43.96vw;
   align-items: start;
   --label-size: clamp(16px, 1.04vw, 24px);
@@ -38,7 +38,7 @@
 .email-cta:is(:hover,:focus-visible) { color: var(--paper); background: var(--ink); outline-color: var(--ink); }
 .contact small { display: block; white-space: pre-line; line-height: 1.4; font-size: clamp(13px, .833vw, 20px); }
 .contact dl { display: grid; gap: 2.5vw; line-height: 1.25; }
-.contact dl > div { display: grid; grid-template-columns: max(96px, 7.6vw) 1fr; }
+.contact dl > div { display: grid; grid-template-columns: var(--grid-sixth) 1fr; }
 .contact dt { font-weight: 690; }
 .contact dd { display: flex; gap: 3.25vw; flex-wrap: wrap; }
 
@@ -51,7 +51,7 @@
   min-width: 0;
 }
 .contact-form h2 { font-size: clamp(24px, 1.67vw, 40px); letter-spacing: -.035em; font-weight: 600; line-height: 1.25; }
-.inquiry-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25vw; }
+.inquiry-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--column-gap); }
 .contact-form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .inquiry-field, .contact-form legend { font-size: var(--body-size); font-weight: 600; line-height: 1.4; }
 .contact-form legend { padding: 0; }

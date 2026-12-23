@@ -93,14 +93,9 @@ export function Main() {
     <Statement locale={locale}/>
     <TypeHeadline/>
     <p className="main-note">
-      {locale === 'en' ? <>
-        DIGITAL PRODUCT DESIGN<br/>
-        I keep moving, learning, and growing.<br/>
-        FROM IDEA TO INTERACTION
-      </> : <>
-        <span className="sr-only">DIGITAL PRODUCT DESIGN<br/>막혀도 멈추지 않고, 계속 성장합니다.<br/>FROM IDEA TO INTERACTION</span>
-        <svg aria-hidden="true" viewBox="1418 807 308 72"><use fill="currentColor" href="#main-note"/></svg>
-      </>}
+      DIGITAL PRODUCT DESIGN<br/>
+      {locale === 'en' ? 'I keep moving, learning, and growing.' : '막혀도 멈추지 않고, 계속 성장합니다.'}<br/>
+      FROM IDEA TO INTERACTION
     </p>
   </main>;
 }
