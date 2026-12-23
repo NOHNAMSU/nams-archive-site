@@ -1,10 +1,11 @@
-/* SVG artboard 1920 × 1180. Position the three blocks within the area
-   between the 116px header and the 94px footer. */
 .main-page {
   --u: calc(100vw / 1920);
-  /* Recover space around the headline as the usable 970-unit height
-     contracts. The percentage in top resolves against the main area. */
-  --balance: clamp(0px, (970 * var(--u) - 100%) / 10, 32 * var(--u));
+  /* Align the text blocks to the outer grid edges and distribute only
+     the space left after the header, footer and artwork are sized. */
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+  padding-inline:4.6875%;
   flex: 1 0 auto;
   position: relative;
   min-height: calc(448 * var(--u));
@@ -13,24 +14,17 @@
 [data-theme=dark] .main-page { color: var(--ink); }
 .main-page svg { display:block; overflow:visible; }
 .main-page [data-word] {
-  position:absolute;
   pointer-events:all;
-  top:calc(42.27% - 67 * var(--u) + var(--balance));
-  left:4.6875%;
-  width:90.625%;
+  width:100%;
 }
 .main-page [data-word] * { pointer-events:none; }
 .headline-coder { --delay:80ms; }
 .main-fill { transform-box:fill-box; }
 .main-intro-edge { opacity:0; }
 .main-statement {
-  position:absolute;
-  top:calc(17.22% - var(--balance) / 2);
-  transform:translateY(-50%);
-  left:4.6875%;
   display:grid;
   width:fit-content;
-  max-width:90.625%;
+  max-width:100%;
   word-break:keep-all;
   font-size:max(16px,20 * var(--u));
   line-height:1.4;
@@ -43,9 +37,7 @@
 .main-statement > [aria-hidden=true] { visibility:hidden; }
 :root:not([data-theme=dark]) .main-statement { color:#080808; }
 .main-note {
-  position:absolute;
-  top:calc(71.24% + var(--balance));
-  left:calc(1418 * var(--u));
+  align-self:flex-end;
   max-width:calc(412 * var(--u));
   font-size:calc(20 * var(--u));
   line-height:1.4;
@@ -56,17 +48,12 @@
 }
 @media(max-width:1100px) {
   .main-page {
-    display:flex;
-    flex-direction:column;
     justify-content:center;
     gap:clamp(48px,12svh,128px);
     min-height:0;
     padding:48px 4.6875%;
   }
-  .main-page [data-word], .main-statement, .main-note { position:static; max-width:100%; }
-  .main-page [data-word] { width:100%; }
-  .main-statement { transform:none; }
-  .main-note { align-self:flex-end; font-size:16px; }
+  .main-note { max-width:100%; font-size:16px; }
   .main-note svg { width:min(100%,248px); }
 }
 @media(max-width:700px) {
