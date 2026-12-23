@@ -74,7 +74,7 @@ export function useTypeMaskHero() {
         const k = box.width / rect.width;
         word.target = box.x + (e.clientX - rect.left) * k;
         if (!word.width) word.x = word.target;
-        // Keep the desktop reveal proportional to the 1592px headline.
+        // Preserve the original reveal ratio as the headline scales with its grid.
         word.width = innerWidth > 1100
           ? box.width * (216 / 1592)
           : Math.min(box.width * .4, innerWidth / 8 * k);

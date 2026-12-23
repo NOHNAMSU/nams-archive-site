@@ -55,13 +55,12 @@
     /* Slightly more space outside the copy than around the headline. */
     grid-template-rows:9fr auto 8fr auto 8fr auto 9fr;
   }
-  .main-statement { grid-area:2 / 2 / 3 / -2; justify-self:start; }
-  .main-page [data-word] {
-    grid-area:4 / 1 / 5 / -1;
-    justify-self:center;
-    width:calc(1592 * var(--u));
+  .main-page > :is(.main-statement, [data-word], .main-note) {
+    grid-column:2 / -2;
   }
-  .main-note { grid-area:6 / 2 / 7 / -2; justify-self:end; }
+  .main-statement { grid-row:2; justify-self:start; }
+  .main-page [data-word] { grid-row:4; }
+  .main-note { grid-row:6; justify-self:end; }
 }
 @media(max-width:1100px) {
   .main-page {
