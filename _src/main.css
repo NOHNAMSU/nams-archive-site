@@ -1,10 +1,5 @@
 .main-page {
   --u: calc(100vw / 1920);
-  /* Align the text blocks to the outer grid edges and distribute only
-     the space left after the header, footer and artwork are sized. */
-  display:flex;
-  flex-direction:column;
-  justify-content:space-evenly;
   padding-inline:4.6875%;
   flex: 1 0 auto;
   position: relative;
@@ -46,8 +41,26 @@
 @media(min-width:1200px) {
   #archive[data-page=main] > .mast { height:calc(100vw * 116 / 1920); }
 }
+@media (width > 1100px) {
+  .main-page {
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:1.25vw;
+    /* Slightly more space outside the copy than around the headline. */
+    grid-template-rows:9fr auto 8fr auto 8fr auto 9fr;
+  }
+  .main-statement { grid-area:2 / 2 / 3 / -2; justify-self:start; }
+  .main-page [data-word] {
+    grid-area:4 / 1 / 5 / -1;
+    justify-self:center;
+    width:calc(1592 * var(--u));
+  }
+  .main-note { grid-area:6 / 2 / 7 / -2; justify-self:end; }
+}
 @media(max-width:1100px) {
   .main-page {
+    display:flex;
+    flex-direction:column;
     justify-content:center;
     gap:clamp(48px,12svh,128px);
     min-height:0;
