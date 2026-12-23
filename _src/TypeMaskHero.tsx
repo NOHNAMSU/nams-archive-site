@@ -74,7 +74,10 @@ export function useTypeMaskHero() {
         const k = box.width / rect.width;
         word.target = box.x + (e.clientX - rect.left) * k;
         if (!word.width) word.x = word.target;
-        word.width = Math.min(box.width * .4, innerWidth / 8 * k);
+        // Keep the desktop reveal proportional to the 1592px headline.
+        word.width = innerWidth > 1100
+          ? box.width * (216 / 1592)
+          : Math.min(box.width * .4, innerWidth / 8 * k);
         word.exit = 0;
         schedule();
       };
