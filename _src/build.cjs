@@ -38,6 +38,8 @@ const paths=Object.entries(require('./type.json')).map(([name,d])=>
   createElement('path',{id:'main-'+name,key:name,d}));
 const typeDefs=renderToString(createElement('svg',{'aria-hidden':true,width:0,height:0,style:{position:'absolute'}},
   createElement('defs',null,paths)));
+// Opt in before external stylesheets load, even on a cold navigation.
+const navigation = '<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
 const preferences = ['theme','locale'].map(name => transformSync(
   fs.readFileSync(path.join(__dirname,name+'.js'),'utf8'),{minify:true,target:'es2020'}
 ).code).join('\n');
@@ -72,7 +74,7 @@ async function buildSite() {
     const scriptFallback=page==='work'?' onerror="delete document.documentElement.dataset.workPending"':'';
     const content=(page==='main'?typeDefs:'')+'<div id="archive" data-page="'+page+'">'+render(page)+'</div>';
     const boot='<script type="module" src="'+url(script)+'"'+scriptFallback+'></script>';
-    const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="NAMS ARCHIVE — 노남수의 디자인과 개발 포트폴리오"><link rel="icon" href="/assets/edition/mark.svg"><script>'+preferences+'</script>'+firstVisit+workPending+style+preload+boot+'</head><body>'+content+'</body></html>';
+    const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="description" content="NAMS ARCHIVE — 노남수의 디자인과 개발 포트폴리오"><link rel="icon" href="/assets/edition/mark.svg"><script>'+preferences+'</script>'+firstVisit+workPending+navigation+style+preload+boot+'</head><body>'+content+'</body></html>';
     const routes=page==='main'?['index.html']:page==='404'?['404.html']:[page+'/index.html',page+'.html'];
     for(const file of routes)documents.set(file,html);
   }

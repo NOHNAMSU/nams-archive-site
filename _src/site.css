@@ -138,7 +138,6 @@ main:focus{outline:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media(prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
   .mast{view-transition-name:site-navigation}#archive>.foot{view-transition-name:site-footer}
   ::view-transition-group(*){animation-duration:240ms;animation-timing-function:var(--ease)}
   :root[data-theme-motion] .mast,:root[data-theme-motion] #archive>.foot{view-transition-name:none}
