@@ -1,3 +1,4 @@
+import {useDesktopMotion} from './desktop';
 import {useRef, useState} from 'react';
 import {links, useLocale} from './settings';
 
@@ -45,6 +46,7 @@ function InquiryForm({t}) {
   const [errors, setErrors] = useState([]);
   const [status, setStatus] = useState('hint');
   const inFlight = useRef(false);
+  const desktop = useDesktopMotion();
   const sending = status === 'sending';
 
   async function submit(event) {
@@ -128,7 +130,7 @@ function InquiryForm({t}) {
     {field('message', {rows:4, maxLength:4000, placeholder:t.messageHint})}
     <div className="inquiry-actions">
       <p role="status" data-state={status}>{t[status]}</p>
-      <button type="submit" disabled={sending}>{sending ? t.sending : t.send}<span aria-hidden="true">↗</span></button>
+      <button type="submit" disabled={sending}>{sending ? t.sending : t.send}<span aria-hidden="true" className={desktop && status==='sent'?'sent':undefined}>{desktop ? <i>{status==='sent'?'✓':'↗'}</i> : '↗'}</span></button>
     </div>
   </form>;
 }

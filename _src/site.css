@@ -152,3 +152,26 @@ main:focus{outline:0}
   .nams-work-sort{min-width:5.16vw;padding-left:.95vw}
   .nams-work-sort select{width:100%}
 }
+
+@media (width > 1100px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .mast nav:has(.nav-line) a::after { display:none; }
+  .nav-line {
+    position:absolute; left:0; bottom:0; width:1px; height:1px;
+    background:var(--ink); pointer-events:none; opacity:0;
+    transform-origin:left; transform:scaleX(0);
+    transition:transform 280ms var(--ease), opacity 160ms;
+  }
+  /* One original N mask, with three internal fills meeting at its stems. */
+  .nams-about-mark.mark-reveal { position:relative; background:transparent; }
+  .mark-reveal i {
+    position:absolute; inset:0 auto 0 0; width:16%; background:var(--ink);
+    transform-origin:bottom; animation:mark-stem 420ms var(--ease) backwards;
+  }
+  .mark-reveal i:nth-child(2) {
+    left:15%; width:70%; transform-origin:left;
+    animation-name:mark-diagonal; animation-delay:64ms;
+  }
+  .mark-reveal i:last-child { left:auto; right:0; transform-origin:top; animation-delay:128ms; }
+  @keyframes mark-stem { from { transform:scaleY(0); } }
+  @keyframes mark-diagonal { from { transform:scaleX(0); } }
+}

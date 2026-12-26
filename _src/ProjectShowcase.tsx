@@ -1,3 +1,4 @@
+import {expandCover,selectedCover} from './coverTransition';
 import {ForMeMotion, isForMeScene} from './ForMeMotion';
 import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
@@ -72,7 +73,8 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
   const [retries, setRetries] = useState<Record<string, number>>({});
   const heroRetry = retries[project.sections[0].asset];
   const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const canOpen = prepared || Boolean(project.opening);
+  const [fromCard] = useState(()=>Boolean(selectedCover(trigger.current,project.slug)));
+  const canOpen = prepared || (!fromCard && Boolean(project.opening));
   const sections = project.opening && !prepared ? project.sections.slice(0, 1) : project.sections;
   const en = locale === 'en';
 
@@ -127,12 +129,19 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     const archive = document.getElementById('archive')!;
     if (closing && !canOpen) {onExit(); return;}
     if (!canOpen) return;
+    const finish = () => {if (closing) onExit(); else setSettled(true);};
+    const image = fromCard && selectedCover(trigger.current,project.slug);
+    if (image && !reduce && panel.animate && hero.current?.naturalWidth && CSS.supports('clip-path','inset(0 round 0)')) {
+      setSettled(false);
+      return expandCover(panel,image,closing,finish);
+    }
+    panel.style.clipPath = '';
+    delete panel.dataset.coverFrame;
     archive.dataset.showcase = closing ? 'return' : 'open';
     setSettled(false);
     const from = getComputedStyle(panel).transform;
     const to = closing ? 'translateX(100%)' : 'translateX(0%)';
     panel.style.transform = to;
-    const finish = () => {if (closing) onExit(); else setSettled(true);};
     if (reduce || !panel.animate) {finish(); return;}
     const motion = panel.animate([{transform:from}, {transform:to}], {
       duration:closing ? 700 : project.opening?.duration ?? 900,
@@ -144,7 +153,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       motion.onfinish = null;
       motion.cancel();
     };
-  }, [canOpen, closing, reduce, onExit, project.opening]);
+  }, [canOpen, closing, reduce, onExit, project, fromCard, trigger]);
 
   const topButton = <button className="showcase-top" type="button" disabled={!settled || closing}
     aria-label={en?'Back to top of project':'상세 페이지 맨 위로'} onClick={()=>{

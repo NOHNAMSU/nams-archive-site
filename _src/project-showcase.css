@@ -274,3 +274,9 @@ dialog.project-showcase {
   color:#fff;
 }
 .plaza-compare__error button { min-height:40px; border:1px solid currentColor; padding:0 16px; }
+
+.showcase-transition {
+  position:fixed; z-index:20; pointer-events:none; object-fit:cover;
+}
+#archive:is([data-showcase="expand"],[data-showcase="contract"]) { transition:opacity 180ms var(--ease); }
+#archive[data-showcase="expand"] { opacity:.65; }

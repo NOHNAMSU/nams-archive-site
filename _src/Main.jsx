@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {TypeHeadline, useTypeMaskHero} from './TypeMaskHero';
+import {TypeHeadline, WorkPreview, useTypeMaskHero} from './TypeMaskHero';
 import {useLocale} from './settings';
 
 const statements = {
@@ -91,6 +91,7 @@ export function Main() {
   return <main id="main-content" ref={root} tabIndex="-1" className="main-page">
     <h1 className="sr-only">DESIGNER &amp; CODER</h1>
     <Statement locale={locale}/>
+    <WorkPreview/>
     <TypeHeadline/>
     <p className="main-note">
       DIGITAL PRODUCT DESIGN<br/>

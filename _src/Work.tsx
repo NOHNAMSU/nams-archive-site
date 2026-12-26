@@ -1,3 +1,4 @@
+import {covers,coverUrl} from './covers';
 import {useRef, useState} from 'react';
 import {useLocale} from './settings';
 import {WorkHeading} from './WorkHeading';
@@ -12,20 +13,21 @@ const copy = {
   ko: {filters:['전체','UI/UX','웹','브랜딩','그래픽','3D'], sort:'정렬', latest:'최신순', original:'기존순', empty:'이 분류의 작업은 준비 중입니다.', reset:'전체 보기', failed:'이미지를 불러오지 못했습니다.', detail:'프로젝트 보기'},
   en: {filters:['All','UI/UX','Web','Branding','Graphic','3D'], sort:'Sort', latest:'Latest', original:'Original', empty:'Work in this category is being prepared.', reset:'View all', failed:'The image could not be loaded.', detail:'View project'},
 };
-const entries = [
-  {id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design'], cover:'for-me', showcase:forMeShowcase},
-  {id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction'], cover:'pop-ing', showcase:popShowcase},
-  {id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], cover:'pocket', showcase:pocketShowcase},
-  {id:'no-fixed-form', title:'NO FIXED FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction'], cover:'no-fixed-form', showcase:noFixedFormShowcase},
-  {id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space'], cover:'sky-garden', showcase:skyGardenShowcase},
-  {id:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', categories:['web','uiux'], label:['웹 · 인터랙션','Web · Interaction'], cover:'uniqlo', showcase:uniqloShowcase},
-];
+const projects = {
+  'for-me':{id:'for-me', title:'FOR ME', categories:['uiux'], label:['UI/UX 디자인','UI/UX design'], showcase:forMeShowcase},
+  'pop-ing':{id:'pop-ing', title:'POP-ING', categories:['web'], label:['웹 · 인터랙션','Web · Interaction'], showcase:popShowcase},
+  'pocket':{id:'gentlemonster-pocket', title:'POCKET × GENTLE MONSTER', categories:['web','branding'], label:['웹 · 캠페인','Web · Campaign'], showcase:pocketShowcase},
+  'no-fixed-form':{id:'no-fixed-form', title:'NO FIXED FORM', categories:['uiux'], label:['UI/UX 디자인 · 인터랙션','UI/UX design · Interaction'], showcase:noFixedFormShowcase},
+  'sky-garden':{id:'sky-garden', title:'하늘 정원', categories:['3d'], label:['3D · 공간','3D · Space'], showcase:skyGardenShowcase},
+  'uniqlo':{id:'uniqlo-uiux-redesign', title:'유니클로 UI/UX 리디자인', categories:['web','uiux'], label:['웹 · 인터랙션','Web · Interaction'], showcase:uniqloShowcase},
+};
+const entries = covers.map(cover=>({...projects[cover],cover}));
 const showcases = entries.map(entry => entry.showcase);
 
 function ProjectCover({asset, title, failedLabel}: {asset:string; title:string; failedLabel:string}) {
   const [failed, setFailed] = useState(false);
   return failed ? <span role="status">{failedLabel}</span> :
-    <img src={'/assets/projects/work-covers/'+asset+'.webp'} width={852} height={524} alt={title} loading="lazy" decoding="async" ref={image=>{
+    <img src={coverUrl(asset)} width={852} height={524} alt={title} loading="lazy" decoding="async" ref={image=>{
       // An SSR image can fail before hydration attaches the error event handler.
       if(image?.complete && image.naturalWidth===0) setFailed(true);
     }} onError={()=>setFailed(true)}/>;

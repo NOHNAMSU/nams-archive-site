@@ -1,3 +1,5 @@
+import {useLayoutEffect,useRef} from 'react';
+import {desktopMotion} from './desktop';
 import {useLocale} from './settings';
 
 const copy={
@@ -6,11 +8,23 @@ const copy={
 };
 export function AboutPage(){
   const {locale}=useLocale(); const t=copy[locale];
+  const mark=useRef(null);
+  useLayoutEffect(()=>{
+    if (!matchMedia(desktopMotion).matches) return;
+    try {
+      if (sessionStorage.getItem('nams-mark-intro')) return;
+      sessionStorage.setItem('nams-mark-intro','1');
+    } catch { return; }
+    const node=mark.current;
+    node.classList.add('mark-reveal');
+    const end=window.setTimeout(()=>node.classList.remove('mark-reveal'),548);
+    return ()=>{clearTimeout(end);node.classList.remove('mark-reveal');};
+  },[]);
   const pdfDownload=locale==='en'?'Download PDF':'PDF 다운로드';
   return <main id="main-content" tabIndex={-1} className="nams-about-page" data-locale={locale}>
     <div className="nams-about-content">
       <section className="nams-about-hero" aria-labelledby="nams-about-title">
-        <span className="nams-about-mark" aria-hidden="true"/>
+        <span ref={mark} className="nams-about-mark" aria-hidden="true"><i/><i/><i/></span>
         <div className="nams-about-intro"><h1 id="nams-about-title"><span>DESIGNER</span><span>&amp; BUILDER.</span></h1><h2>{t.hello}</h2><p>{t.intro}</p></div>
       </section>
       <div className="nams-about-facts">
