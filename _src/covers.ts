@@ -1,4 +1,4 @@
-// Authored display order is shared by Work and the Main preview.
+// Authored display order for Work.
 export const covers = [
   'for-me',
   'pop-ing',

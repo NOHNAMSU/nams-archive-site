@@ -1,49 +1,6 @@
-import {coverUrl,covers} from './covers';
-import {desktopMotion,useDesktopMotion} from './desktop';
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
-
-export function WorkPreview() {
-  const enabled = useDesktopMotion();
-  const [requested,request] = useState(false);
-  const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!enabled) return;
-    const menu = document.querySelector<HTMLAnchorElement>('.mast a[href="/work/"]')!;
-    const row = strip.current!;
-    const main = row.parentElement!;
-    const title = main.querySelector('[data-word]')!;
-    const events = new AbortController();
-    const options = {signal:events.signal};
-    function hide() {
-      delete main.dataset.preview;
-    }
-    function show() {
-      const box = row.getBoundingClientRect();
-      const text = main.querySelector('.main-statement')!.getBoundingClientRect();
-      if (box.top < main.getBoundingClientRect().top || box.bottom + 16 > title.getBoundingClientRect().top ||
-          box.left < text.right + 16 || title.matches(':hover')) return;
-      main.dataset.preview = 'true';
-      request(true);
-    }
-    menu.addEventListener('pointerenter', show, options);
-    menu.addEventListener('focus', show, options);
-    menu.addEventListener('blur', hide, options);
-    menu.addEventListener('pointerleave', hide, options);
-    title.addEventListener('pointerenter', hide, options);
-    window.addEventListener('blur', hide, options);
-    window.addEventListener('resize', hide, options);
-    document.addEventListener('visibilitychange', hide, options);
-    if (menu.matches(':hover,:focus-visible')) show();
-    return () => {events.abort();hide();};
-  }, [enabled]);
-  return enabled ? <div ref={strip} className="work-preview" aria-hidden="true">
-    {covers.slice(0,3).map((name,i)=><span key={name}>
-      {requested && <img src={coverUrl(name)} alt="" width="852" height="524"
-        style={{'--order':i} as CSSProperties}
-        onLoad={e=>{e.currentTarget.dataset.ready='';}}/>}
-    </span>)}
-  </div> : null;
-}
+import {coverUrl} from './covers';
+import {desktopMotion} from './desktop';
+import {useEffect, useRef} from 'react';
 
 export function TypeHeadline() {
   // Both halves share one pointer window across the original SVG coordinates.
