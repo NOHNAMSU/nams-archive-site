@@ -1,13 +1,8 @@
-import {Main} from './Main';
-import {AboutPage} from './About';
-import {WorkPage} from './Work';
-import {Contact} from './Contact';
 import {Settings,useLocale} from './settings';
 import {Logo,SiteFooter} from './SiteFooter';
 
-export function App({page}){
+export function App({page,Page}){
   const {locale}=useLocale();
-  const Page={main:Main,work:WorkPage,about:AboutPage,contact:Contact}[page];
   return <>
     <a className="skip" href="#main-content">{{ko:'본문으로 건너뛰기',en:'Skip to content'}[locale]}</a>
     <header className="mast"><Logo/><nav aria-label={{ko:'주요 메뉴',en:'Main navigation'}[locale]}>

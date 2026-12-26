@@ -1,7 +1,6 @@
 import {useEffect, type RefObject} from 'react';
 
 type Position = {x: number; y: number; width: number; height: number};
-type Motion = 'enter' | 'layout';
 
 const CARD_SELECTOR = '.nams-work-card[data-project-id]';
 const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -16,10 +15,7 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
     const supported = typeof IntersectionObserver !== 'undefined'
       && typeof MutationObserver !== 'undefined'
       && typeof grid.animate === 'function';
-    if (!supported) {
-      grid.dataset.workMotion = 'static';
-      return () => { delete grid.dataset.workMotion; };
-    }
+    if (!supported) return;
 
     let disposed = false;
     let usable = true;
@@ -45,20 +41,17 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
       animation.onfinish = null;
       animation.oncancel = null;
       animation.cancel();
-      delete card.dataset.workMotion;
     };
     const cancelAll = () => { for (const card of animations.keys()) cancel(card); };
-    const animate = (card: HTMLElement, kind: Motion, frames: Keyframe[], duration: number, delay = 0) => {
+    const animate = (card: HTMLElement, frames: Keyframe[], duration: number, delay = 0) => {
       if (!allowed() || card.contains(document.activeElement)) return;
       cancel(card);
       try {
         const animation = card.animate(frames, {duration, delay, easing: EASING, fill: 'backwards'});
         animations.set(card, animation);
-        card.dataset.workMotion = kind;
         const done = () => {
           if (animations.get(card) !== animation) return;
           animations.delete(card);
-          delete card.dataset.workMotion;
           animation.onfinish = null;
           animation.oncancel = null;
           animation.cancel();
@@ -70,7 +63,6 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
         // Unsupported animation engines get the complete, still-usable static grid.
         usable = false;
         cancelAll();
-        grid.dataset.workMotion = 'static';
       }
     };
 
@@ -84,14 +76,13 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
         const id = card.dataset.projectId!;
         entrance.unobserve(card);
         observed.delete(card);
-        card.dataset.workRevealed = 'true';
         if (seen.has(id)) continue;
         seen.add(id);
         if (!animations.has(card)) {
           const index = currentCards.indexOf(card);
           const twoColumns = currentCards.length > 1
             && Math.abs(currentCards[0].offsetTop - currentCards[1].offsetTop) < 2;
-          animate(card, 'enter', [
+          animate(card, [
             {opacity: 0, transform: 'translateY(16px)', clipPath: 'inset(0 0 6% 0 round 12px)'},
             {opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0 0 round 0px)'},
           ], 360, twoColumns && index % 2 === 1 ? 48 : 0);
@@ -122,19 +113,17 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
           const y = previous.y - rect.y;
           const unchangedSize = Math.abs(previous.width - rect.width) < 1 && Math.abs(previous.height - rect.height) < 1;
           if (unchangedSize && Math.abs(x) + Math.abs(y) > 1) {
-            animate(card, 'layout', [{transform: `translate(${x}px, ${y}px)`}, {transform: 'translate(0, 0)'}], 320);
+            animate(card, [{transform: `translate(${x}px, ${y}px)`}, {transform: 'translate(0, 0)'}], 320);
           }
         }
-        if (seen.has(id) || !allowed()) {
-          card.dataset.workRevealed = 'true';
-          if (!allowed()) seen.add(id);
-        } else if (!observed.has(card)) {
+        if (!allowed()) {
+          seen.add(id);
+        } else if (!seen.has(id) && !observed.has(card)) {
           observed.add(card);
           entrance.observe(card);
         }
       }
       positions = next;
-      grid.dataset.workMotion = allowed() ? 'ready' : 'static';
     };
 
     const mutation = new MutationObserver(() => collect(true));
@@ -152,7 +141,6 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
         cancelAll();
         entrance.disconnect();
         observed.clear();
-        grid.dataset.workMotion = 'static';
         if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
         resizeFrame = 0;
       } else {
@@ -171,7 +159,6 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
       cancel(card);
       const id = card.dataset.projectId!;
       seen.add(id);
-      card.dataset.workRevealed = 'true';
       entrance.unobserve(card);
       observed.delete(card);
       positions.set(id, position(card));
@@ -194,7 +181,6 @@ export function useWorkMotion(ref: RefObject<HTMLDivElement | null>) {
       document.removeEventListener('visibilitychange', onVisibility);
       grid.removeEventListener('focusin', onFocus);
       preference.removeEventListener('change', onPreference);
-      delete grid.dataset.workMotion;
     };
   }, [ref]);
 }
