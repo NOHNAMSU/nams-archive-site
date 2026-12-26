@@ -18,9 +18,8 @@
 .main-intro-edge { opacity:0; }
 .main-statement, .main-note {
   max-width:100%;
-  font-size:clamp(16px,24 * var(--u),32px);
-  line-height:calc(4 / 3);
-  letter-spacing:-.015em;
+  font-size:clamp(16px,20 * var(--u),32px);
+  line-height:1.4;
   word-break:keep-all;
 }
 .main-statement {
@@ -31,7 +30,6 @@
 /* Stack all lines so long translations never shift the surrounding type. */
 .main-statement > span { grid-area:1/1; align-self:start; }
 .main-statement > [aria-hidden=true] { visibility:hidden; }
-.main-note { text-align:right; }
 @media(min-width:1200px) {
   #archive[data-page=main] > .mast { height:calc(100vw * 116 / 1920); }
 }
@@ -46,12 +44,13 @@
     display:grid;
     grid-template-columns:repeat(12,minmax(0,1fr));
     column-gap:var(--column-gap);
-    grid-template-rows:repeat(3, 1fr auto) 1fr;
+    grid-template-rows:9fr auto 8fr auto 8fr auto 9fr;
   }
-  .main-page > :is(.main-statement, [data-word], .main-note) { grid-column:1 / -1; }
+  .main-page > :is(.main-statement, [data-word], .main-note) { grid-column:2 / -2; }
+  .main-page:lang(ko) :is(.main-statement, .main-note) { letter-spacing:.048em; }
   .main-statement { grid-row:2; justify-self:start; }
   .main-page [data-word] { grid-row:4; }
-  .main-note { grid-row:6; justify-self:end; }
+  .main-note { grid-row:6; justify-self:end; text-box:trim-both cap alphabetic; }
 }
 @media(max-width:1100px) {
   .main-page {
@@ -62,7 +61,8 @@
     min-height:0;
     padding-block:48px;
   }
-  .main-note { align-self:flex-end; }
+  .main-statement, .main-note { line-height:calc(4 / 3); letter-spacing:-.015em; }
+  .main-note { align-self:flex-end; text-align:right; }
 }
 @media(max-width:700px) {
   .main-page { padding:32px 6vw; }
