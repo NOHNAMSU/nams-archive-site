@@ -22,7 +22,7 @@ const pages = {
   404: "const Page = undefined;"
 };
 const styles = {
-  main: ['main'], work: ['project-showcase','for-me'], contact: ['contact']
+  main: ['main'], work: ['work','project-showcase','for-me'], about: ['about'], contact: ['contact']
 };
 function render(page) {
   const server = buildSync({...options, platform:'node', format:'cjs', external:['react','react/*'],
@@ -40,9 +40,9 @@ const typeDefs=renderToString(createElement('svg',{'aria-hidden':true,width:0,he
   createElement('defs',null,paths)));
 // Opt in before external stylesheets load, even on a cold navigation.
 const navigation = '<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
-const preferences = ['theme','locale'].map(name => transformSync(
-  fs.readFileSync(path.join(__dirname,name+'.js'),'utf8'),{minify:true,target:'es2020'}
-).code).join('\n');
+const preferences = transformSync(
+  fs.readFileSync(path.join(__dirname,'preferences.js'),'utf8'), {minify:true,target:'es2020'}
+).code;
 
 async function buildSite() {
   // Virtual entry points avoid shipping the project viewer on every page.

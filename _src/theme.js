@@ -1,14 +1,9 @@
-/* Saved appearance with a soft reveal; the film remains a separate live layer. */
 (() => {
   if (window.NamsTheme) return;
   const root = document.documentElement;
   const storageKey = 'nams-hero-theme';
   const valid = value => value === 'dark' || value === 'light';
-  let saved;
-  try { saved = localStorage.getItem(storageKey); } catch {}
-  const work = /^\/work(?:\/|\/index\.html|\.html)?$/.test(location.pathname);
-  const dark = !work && matchMedia('(prefers-color-scheme: dark)').matches;
-  let mode = valid(saved) ? saved : dark ? 'dark' : 'light';
+  let mode = root.dataset.theme;
   let wantedMode = mode;
   let activeTransition = null;
   let settleTimer;
@@ -64,7 +59,6 @@
     }
   };
   window.NamsTheme = {get:() => mode, set};
-  apply(mode, false);
   window.addEventListener('storage', event => {
     if (event.key === storageKey && valid(event.newValue)) {
       wantedMode = event.newValue;

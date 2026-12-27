@@ -21,7 +21,7 @@ export function AboutPage(){
     return ()=>{clearTimeout(end);node.classList.remove('mark-reveal');};
   },[]);
   const pdfDownload=locale==='en'?'Download PDF':'PDF 다운로드';
-  return <main id="main-content" tabIndex={-1} className="nams-about-page" data-locale={locale}>
+  return <main id="main-content" tabIndex={-1} className="nams-about-page">
     <div className="nams-about-content">
       <section className="nams-about-hero" aria-labelledby="nams-about-title">
         <span ref={mark} className="nams-about-mark" aria-hidden="true"><i/><i/><i/></span>
