@@ -26,6 +26,7 @@ const notes = {
     'I bring my designs to life with code.',
   ],
 };
+const firstStatementDelay = 2800;
 const statementInterval = 4000;
 
 function Lines({lines, step}) {
@@ -44,7 +45,7 @@ function Statements({locale, children}) {
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [paused, setPaused] = useState(false);
-  const remaining = useRef(statementInterval);
+  const remaining = useRef(firstStatementDelay);
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,7 +53,7 @@ function Statements({locale, children}) {
       setPaused(document.hidden || motion.matches);
       if (motion.matches) {
         setTick(0);
-        remaining.current = statementInterval;
+        remaining.current = firstStatementDelay;
       }
     }
     sync();
@@ -70,7 +71,7 @@ function Statements({locale, children}) {
     let fired = false;
     const timer = setTimeout(() => {
       fired = true;
-      // Keep the first full reading interval, then alternate on one shared clock.
+      // Alternate both sides on one shared clock after the initial delay.
       remaining.current = statementInterval / 2;
       setTick(value => value + 1);
     }, remaining.current);
@@ -78,7 +79,7 @@ function Statements({locale, children}) {
       clearTimeout(timer);
       if (!fired) {
         remaining.current = matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? statementInterval : Math.max(0, remaining.current - (performance.now() - started));
+          ? firstStatementDelay : Math.max(0, remaining.current - (performance.now() - started));
       }
     };
   }, [tick, paused, hover, focus]);
