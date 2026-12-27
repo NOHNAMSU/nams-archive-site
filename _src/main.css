@@ -23,13 +23,13 @@
   word-break:keep-all;
 }
 .main-statement {
-  display:grid;
   width:fit-content;
   text-wrap:balance;
 }
 /* Stack all lines so long translations never shift the surrounding type. */
-.main-statement > span { grid-area:1/1; align-self:start; }
-.main-statement > [aria-hidden=true] { visibility:hidden; }
+.statement-lines { display:grid; }
+.statement-lines > span { grid-area:1/1; align-self:start; }
+.statement-lines > [aria-hidden=true] { visibility:hidden; }
 @media(min-width:1200px) {
   #archive[data-page=main] > .mast { height:calc(100vw * 116 / 1920); }
 }
@@ -69,8 +69,8 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   /* Only the outgoing line stays visible briefly after aria-hidden changes. */
-  .main-statement > .statement-out { animation:statement-out 200ms ease-in; }
-  .main-statement > .statement-in { animation:statement-in 360ms cubic-bezier(.33,1,.68,1) 160ms backwards; }
+  .statement-lines > .statement-out { animation:statement-out 200ms ease-in; }
+  .statement-lines > .statement-in { animation:statement-in 360ms cubic-bezier(.33,1,.68,1) 160ms backwards; }
   @keyframes statement-out {
     from { visibility:visible; opacity:1; transform:translateY(0); clip-path:inset(-8px); }
     to { visibility:visible; opacity:0; transform:translateY(-8px); clip-path:inset(8px -8px -8px); }

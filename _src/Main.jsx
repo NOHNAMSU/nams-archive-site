@@ -14,24 +14,44 @@ const statements = {
     'Connecting design and code to create one experience.',
   ],
 };
+const notes = {
+  ko: [
+    '막혀도 멈추지 않고, 계속 성장합니다.',
+    '작은 디테일까지, 끝까지 고민합니다.',
+    '작은 차이로 더 나은 경험을 만듭니다.',
+  ],
+  en: [
+    'I keep moving, learning, and growing.',
+    'I work through every last detail.',
+    'Small changes, a better experience.',
+  ],
+};
 const statementInterval = 4800;
 
-function Statement({locale}) {
-  const [step, setStep] = useState(0);
+function Lines({lines, step}) {
+  const current = step % lines.length;
+  const previous = (step - 1) % lines.length;
+  return lines.map((text, index) => (
+    <span key={index} aria-hidden={index !== current}
+      className={index === previous ? 'statement-out' : step && index === current ? 'statement-in' : undefined}>
+      {text}
+    </span>
+  ));
+}
+
+function Statements({locale, children}) {
+  const [tick, setTick] = useState(0);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [paused, setPaused] = useState(false);
   const remaining = useRef(statementInterval);
-  const lines = statements[locale];
-  const current = step % lines.length;
-  const previous = (step - 1) % lines.length;
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     function sync() {
       setPaused(document.hidden || motion.matches);
       if (motion.matches) {
-        setStep(0);
+        setTick(0);
         remaining.current = statementInterval;
       }
     }
@@ -50,8 +70,9 @@ function Statement({locale}) {
     let fired = false;
     const timer = setTimeout(() => {
       fired = true;
-      remaining.current = statementInterval;
-      setStep(value => value + 1);
+      // Keep the first full reading interval, then alternate on one shared clock.
+      remaining.current = statementInterval / 2;
+      setTick(value => value + 1);
     }, remaining.current);
     return () => {
       clearTimeout(timer);
@@ -60,20 +81,31 @@ function Statement({locale}) {
           ? statementInterval : Math.max(0, remaining.current - (performance.now() - started));
       }
     };
-  }, [step, paused, hover, focus]);
+  }, [tick, paused, hover, focus]);
 
-  return <div className="main-statement" tabIndex={0} role="group"
-    aria-label={locale === 'en' ? 'Main slogan' : '메인 슬로건'}
-    onPointerEnter={event => setHover(event.pointerType === 'mouse')}
-    onPointerLeave={() => setHover(false)} onPointerCancel={() => setHover(false)}
-    onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}>
-    {lines.map((text, index) => (
-      <span key={index} aria-hidden={index !== current}
-        className={index === previous ? 'statement-out' : step && index === current ? 'statement-in' : undefined}>
-        {text}
+  const reading = {
+    tabIndex: 0, role: 'group',
+    onPointerEnter: event => setHover(event.pointerType === 'mouse'),
+    onPointerLeave: () => setHover(false),
+    onPointerCancel: () => setHover(false),
+    onFocus: () => setFocus(true),
+    onBlur: () => setFocus(false),
+  };
+  return <>
+    <div className="main-statement statement-lines" {...reading}
+      aria-label={locale === 'en' ? 'Main slogan' : '메인 슬로건'}>
+      <Lines lines={statements[locale]} step={Math.ceil(tick / 2)}/>
+    </div>
+    {children}
+    <p className="main-note">
+      DIGITAL PRODUCT DESIGN
+      <span className="statement-lines" {...reading}
+        aria-label={locale === 'en' ? 'Design approach' : '디자인 자세'}>
+        <Lines lines={notes[locale]} step={Math.floor(tick / 2)}/>
       </span>
-    ))}
-  </div>;
+      FROM IDEA TO INTERACTION
+    </p>
+  </>;
 }
 
 export function Main() {
@@ -90,12 +122,6 @@ export function Main() {
 
   return <main id="main-content" ref={root} tabIndex="-1" className="main-page">
     <h1 className="sr-only">DESIGNER &amp; CODER</h1>
-    <Statement locale={locale}/>
-    <TypeHeadline/>
-    <p className="main-note">
-      DIGITAL PRODUCT DESIGN<br/>
-      {locale === 'en' ? 'I keep moving, learning, and growing.' : '막혀도 멈추지 않고, 계속 성장합니다.'}<br/>
-      FROM IDEA TO INTERACTION
-    </p>
+    <Statements locale={locale}><TypeHeadline/></Statements>
   </main>;
 }
