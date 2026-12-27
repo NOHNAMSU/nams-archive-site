@@ -17,13 +17,13 @@ const statements = {
 const notes = {
   ko: [
     '막혀도 멈추지 않고, 계속 성장합니다.',
-    '작은 디테일까지, 끝까지 고민합니다.',
-    '작은 차이로 더 나은 경험을 만듭니다.',
+    '복잡한 문제를 단순하게 풀어냅니다.',
+    '설계한 경험을 코드로 완성합니다.',
   ],
   en: [
     'I keep moving, learning, and growing.',
-    'I work through every last detail.',
-    'Small changes, a better experience.',
+    'I simplify complex problems.',
+    'I bring my designs to life with code.',
   ],
 };
 const statementInterval = 4800;
