@@ -4,14 +4,14 @@ import {useLocale} from './settings';
 
 const statements = {
   ko: [
-    'UI 디자인부터, 구현까지 하는 디자이너.',
-    '픽셀에서 코드까지, 직접 완성하는 디자이너',
-    '디자인과 코드를 연결해, 하나의 경험을 만드는 디자이너',
+    'UI 디자인과 개발을 함께하는 노남수입니다.',
+    '웹과 앱을 넘어, 3D 공간까지 만듭니다.',
+    '간결한 디자인과 섬세한 움직임을 추구합니다.',
   ],
   en: [
-    'A designer who takes UI from design to code.',
-    'From pixels to code, I bring ideas to life.',
-    'Connecting design and code to create one experience.',
+    'I’m Namsu\u00a0Noh, a UI designer and developer.',
+    'I create websites, apps, and 3D spaces.',
+    'I aim for clean design and subtle motion.',
   ],
 };
 const notes = {

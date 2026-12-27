@@ -67,10 +67,19 @@
 @media(max-width:700px) {
   .main-page { padding:32px 6vw; }
 }
+/* Keep the original two-line slot below each language's wrap threshold. */
+@media (width < 442px) {
+  .main-statement:lang(en) { min-block-size:2lh; }
+}
+@media (width < 386px) {
+  .main-statement:lang(ko) { min-block-size:2lh; }
+}
 @media(prefers-reduced-motion:no-preference) {
   /* Only the outgoing line stays visible briefly after aria-hidden changes. */
   .statement-lines > .statement-out { animation:statement-out 200ms ease-in; }
   .statement-lines > .statement-in { animation:statement-in 360ms cubic-bezier(.33,1,.68,1) 160ms backwards; }
+  .main-note .statement-out:first-child { animation-duration:160ms; }
+  .main-note .statement-out:first-child + .statement-in { animation-delay:120ms; animation-duration:280ms; }
   @keyframes statement-out {
     from { visibility:visible; opacity:1; transform:translateY(0); clip-path:inset(-8px); }
     to { visibility:visible; opacity:0; transform:translateY(-8px); clip-path:inset(8px -8px -8px); }
