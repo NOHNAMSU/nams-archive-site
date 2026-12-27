@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import type {Mockup} from './showcases';
 
-export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
-  mockup: Mockup; stageHeight: number; alt: string; enabled: boolean; reduce: boolean;
+export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce, startOnOpen}: {
+  mockup: Mockup; stageHeight: number; alt: string; enabled: boolean; reduce: boolean; startOnOpen: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -11,9 +11,9 @@ export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
   const [loaded, setLoaded] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const requiredImages = mockup.panels.length + 1;
-  const shouldLoad = near && !reduce;
+  const shouldLoad = (startOnOpen || near) && !reduce;
   const ready = shouldLoad && !failed && loaded.length === requiredImages;
-  const running = enabled && ready && playingArea && visible;
+  const running = enabled && ready && (startOnOpen || playingArea) && visible;
   const {x,y,width,height,clip,insetTop=0} = mockup.screen;
   const trackLength = mockup.panels.reduce((total, panel) => total + panel.height / panel.width * width, insetTop);
   const travel = Math.max(0, (trackLength-height) / trackLength * 100);
@@ -24,6 +24,7 @@ export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
     function syncVisibility() { setVisible(!document.hidden); }
     syncVisibility();
     document.addEventListener('visibilitychange', syncVisibility);
+    if (startOnOpen) return () => document.removeEventListener('visibilitychange', syncVisibility);
 
     if (!('IntersectionObserver' in window)) {
       setNear(true);
@@ -47,7 +48,7 @@ export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
       playback.disconnect();
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, []);
+  }, [startOnOpen]);
 
   function onReady(file: string) {
     setLoaded(previous => previous.includes(file) ? previous : [...previous,file]);
@@ -64,7 +65,7 @@ export function ShowcaseMockup({mockup, stageHeight, alt, enabled, reduce}: {
   return <div className="showcase-mockup" ref={stage} data-ready={ready} data-running={running}
     style={{aspectRatio:'1920 / '+stageHeight}} data-phone={mockup.phone} role="group" aria-label={alt}>
     <img className="showcase-mockup__poster" src={mockup.poster} width={1920} height={stageHeight}
-      alt="" loading="lazy" decoding="async" onLoad={()=>onReady(mockup.poster)}/>
+      alt="" loading={startOnOpen && !reduce ? 'eager' : 'lazy'} decoding="async" onLoad={()=>onReady(mockup.poster)}/>
     {shouldLoad && !failed &&
       <div className="showcase-mockup__screen" style={screenStyle} aria-hidden="true">
         <div className="showcase-mockup__track" style={{paddingTop:insetTop/width*100+'%'}}>

@@ -101,8 +101,8 @@ export const popShowcase: Showcase = {
       ],
     }},
     {asset:'chess', height:850, alt:'체스판 무대 디테일과 CHESS GAMBIT 모바일 전시 사이트', mockup:{
-      poster:popDirectory+'chess.webp', phone:true, duration:32,
-      screen:{x:1202,y:75,width:306,height:672,insetTop:32,clip:'inset(0 round 12% / 5.5%)'},
+      poster:popDirectory+'chess-queen.webp', phone:true, duration:32,
+      screen:{x:1045,y:75,width:306,height:672,insetTop:32,clip:'inset(0 round 12% / 5.5%)'},
       panels:[
         {src:popDirectory+'chess-1.webp',width:780,height:3100},
         {src:popDirectory+'chess-2.webp',width:780,height:3100},

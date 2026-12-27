@@ -191,7 +191,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {section.cards ? null :
       section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} stageHeight={section.height} alt={section.alt}
-        enabled={settled && !closing} reduce={reduce}/> :
+        startOnOpen={project.slug === 'pop-ing'} enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
