@@ -26,7 +26,7 @@ const notes = {
     'I bring my designs to life with code.',
   ],
 };
-const statementInterval = 4800;
+const statementInterval = 4000;
 
 function Lines({lines, step}) {
   const current = step % lines.length;
