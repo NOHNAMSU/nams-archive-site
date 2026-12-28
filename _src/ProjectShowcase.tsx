@@ -165,7 +165,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}><span aria-hidden="true">↑</span></button>;
 
   return createPortal(<dialog ref={dialog} tabIndex={-1} className="project-showcase" data-project={project.slug} data-site-footer={project.siteFooter}
-    aria-label={project.title} aria-busy={!prepared} data-settled={settled && !closing}
+    aria-label={en && project.titleEn ? project.titleEn : project.title} aria-busy={!prepared} data-settled={settled && !closing}
     style={{backgroundColor:!prepared ? project.opening?.background : undefined}}
     onKeyDown={event => {
       if (event.key !== 'Tab') return;
@@ -185,7 +185,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     {sections.map((section, index) => {
       if ('heading' in section) {
         const overview = section.heading === 'PROJECT OVERVIEW';
-        return <section key={section.asset} lang="ko"
+        return <section key={section.asset} lang={locale}
           className={'showcase-grid showcase-copy ' + (overview ? 'showcase-overview' : 'showcase-notes')}>
           <div>
             <h2 lang="en">{section.heading}</h2>
@@ -196,26 +196,31 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
             </dl>}
           </div>
           <div>
-            {section.paragraphs.map(text=><p key={text}>{text}</p>)}
+            {(en ? section.paragraphsEn : section.paragraphs).map(text=><p key={text}>{text}</p>)}
             {section.links && <nav aria-label={en?'Project links':'프로젝트 링크'} inert={!settled || closing}>
-              {section.links.map(({href,label})=><a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>)}
+              {section.links.map(({href,label,labelEn})=><a key={href} href={href} target="_blank" rel="noreferrer">{en ? labelEn : label}</a>)}
             </nav>}
           </div>
         </section>;
       }
       const isFooter = section.asset === 'footer';
       const retry = retries[section.asset];
-      const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
+      const alt = en && section.altEn ? section.altEn : section.alt;
+      const imageUrl = section.image?.src ?? project.directory + section.asset + '.svg';
+      // Keep the caption fragment after query parameters, including on retry.
+      const src = en && section.localizedCaption
+        ? retryUrl(imageUrl, retry) + (retry ? '&' : '?') + 'lang=en#en'
+        : retryUrl(imageUrl, retry);
       return <div key={section.asset}
         className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
-      section.mockup ? <ShowcaseMockup mockup={section.mockup} stageHeight={section.height} alt={section.alt}
+      section.mockup ? <ShowcaseMockup mockup={section.mockup} stageHeight={section.height} alt={alt}
         startOnOpen={false} enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
         fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
-        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
+        alt={alt} lang={locale} onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {project.slug==='for-me' && isForMeScene(section.asset) && !failed.includes(section.asset) && <ForMeMotion key={retry} scene={section.asset}
         height={section.height} directory={project.directory} enabled={settled && !closing} reduce={reduce}/>}
       {section.clips?.map(({asset,smallAsset,x,y,width,height})=><ShowcaseClip key={asset}
