@@ -22,7 +22,7 @@ const pages = {
   404: "const Page = undefined;"
 };
 const styles = {
-  main: ['main'], work: ['work','project-showcase','for-me'], about: ['about'], contact: ['contact']
+  main: ['main'], work: ['work','project-showcase','for-me','pop-ing'], about: ['about'], contact: ['contact']
 };
 function render(page) {
   const server = buildSync({...options, platform:'node', format:'cjs', external:['react','react/*'],

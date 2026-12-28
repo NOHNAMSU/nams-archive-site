@@ -6,6 +6,7 @@ import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
 import {ShowcaseClip} from './ShowcaseClip';
 import {SkyGardenCompare} from './SkyGardenCompare';
+import {PopStory} from './PopStory';
 import {SiteFooter} from './SiteFooter';
 
 const prefix = '#project=';
@@ -186,12 +187,11 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       const isFooter = section.asset === 'footer';
       const retry = retries[section.asset];
       const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
-      return <div key={section.asset} data-copy={responsiveCopy ? true : undefined} style={section.cards ? {aspectRatio:"1920 / "+section.height} : undefined}
+      return <div key={section.asset} data-copy={responsiveCopy ? true : undefined}
         className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
-      {section.cards ? null :
-      section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
+      {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} stageHeight={section.height} alt={section.alt}
-        startOnOpen={project.slug === 'pop-ing'} enabled={settled && !closing} reduce={reduce}/> :
+        startOnOpen={false} enabled={settled && !closing} reduce={reduce}/> :
       <img ref={index === 0 ? hero : undefined} src={src} srcSet={retry ? undefined : section.image?.srcSet}
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
@@ -204,15 +204,12 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         enabled={settled && !closing} reduce={reduce}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}/>)}
       {section.paragraphs && <div className="sr-only" lang="ko">{responsiveCopy && <h2>{section.alt}</h2>}{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
-      {section.cards?.map(({asset,alt,x,y,width,height})=><div className="showcase-gallery-card" key={asset}
-        style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}>
-        <img src={project.directory+asset} alt={alt} lang="ko" loading="lazy" decoding="async"/>
-      </div>)}
       {failed.includes(section.asset) && <button type="button" className="showcase-retry" onClick={() => {
         setFailed(prev => prev.filter(asset => asset !== section.asset));
         setRetries(prev => ({...prev, [section.asset]:(prev[section.asset] || 0)+1}));
       }}>
         {en ? 'Retry image' : '이미지 다시 불러오기'}</button>}
+      {project.slug === 'pop-ing' && <h1 className="pop-wordmark">POP-ING</h1>}
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
@@ -227,6 +224,7 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {isFooter && topButton}
       </div>;
     })}
+    {project.slug === 'pop-ing' && <PopStory en={en} enabled={settled && !closing} reduce={reduce}/>}
     {project.siteFooter && <div className="showcase-end" inert={!settled || closing}>
       <SiteFooter>{topButton}</SiteFooter>
     </div>}
