@@ -42,7 +42,7 @@ function Gallery({en}:{en:boolean}) {
   const alt = (i:number)=>scenes[i][en?2:1];
   const move = (delta:number)=>select(i=>i===null?null:(i+delta+scenes.length)%scenes.length);
   return <>
-    <div className="pop-grid pop-gallery">
+    <div className="showcase-grid pop-gallery">
       {scenes.map(([id],i)=><button key={id} type="button"
         aria-label={(en?'Enlarge ':'확대 보기 · ')+alt(i)} aria-haspopup="dialog" onClick={event=>{opener.current=event.currentTarget;select(i);}}>
         <img src={image(i)} alt={alt(i)} loading="lazy" decoding="async"/>
@@ -70,7 +70,7 @@ function Gallery({en}:{en:boolean}) {
 export function PopStory({en,enabled,reduce}:{en:boolean; enabled:boolean; reduce:boolean}) {
   const labels = en?['Business site','Visitor site','3D exhibition']:['기업용 웹사이트','관람객용 웹사이트','3D 전시장'];
   return <article className="pop-story" inert={!enabled}>
-    <section className="pop-grid pop-overview">
+    <section className="showcase-grid showcase-copy showcase-overview">
       <div>
         <h2>Project overview</h2>
         <dl>
@@ -90,7 +90,7 @@ export function PopStory({en,enabled,reduce}:{en:boolean; enabled:boolean; reduc
       <ShowcaseMockup mockup={corporate} stageHeight={1080} alt={labels[0]} enabled={enabled} reduce={reduce} startOnOpen/>
       <ShowcaseMockup mockup={phone} stageHeight={1104} alt={labels[1]} enabled={enabled} reduce={reduce} startOnOpen/>
     </div>
-    <section className="pop-grid pop-spatial">
+    <section className="showcase-grid showcase-copy showcase-notes">
       <h2>Spatial experience</h2>
       <div>
         <p>{en?'The circular hall is the starting point. A checkerboard floor leads visitors past towering chess pieces to illustrated walls and a stage wrapped in red and green.':'원형 홀을 중심으로 체스판의 흑백 격자를 따라 전시 공간을 배치했습니다. 멀리서 보이던 체스 말 사이를 지나면 캐릭터 일러스트와 선물 상자로 꾸민 무대가 눈앞에 펼쳐집니다.'}</p>

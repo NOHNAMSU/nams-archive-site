@@ -1,6 +1,6 @@
 import {expandCover,selectedCover} from './coverTransition';
 import {ForMeMotion, isForMeScene} from './ForMeMotion';
-import {useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
+import {Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import type {Showcase} from './showcases';
 import {ShowcaseMockup} from './ShowcaseMockup';
@@ -183,11 +183,30 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
     }}
     onCancel={event => {event.preventDefault(); onClose();}}>
     {sections.map((section, index) => {
-      const responsiveCopy = project.siteFooter && section.paragraphs;
+      if ('heading' in section) {
+        const overview = section.heading === 'PROJECT OVERVIEW';
+        return <section key={section.asset} lang="ko"
+          className={'showcase-grid showcase-copy ' + (overview ? 'showcase-overview' : 'showcase-notes')}>
+          <div>
+            <h2 lang="en">{section.heading}</h2>
+            {section.details && <dl>
+              {section.details.map(([label,value])=><Fragment key={label}>
+                <dt>{label}</dt><dd>{value}</dd>
+              </Fragment>)}
+            </dl>}
+          </div>
+          <div>
+            {section.paragraphs.map(text=><p key={text}>{text}</p>)}
+            {section.links && <nav aria-label={en?'Project links':'프로젝트 링크'} inert={!settled || closing}>
+              {section.links.map(({href,label})=><a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>)}
+            </nav>}
+          </div>
+        </section>;
+      }
       const isFooter = section.asset === 'footer';
       const retry = retries[section.asset];
       const src = retryUrl(section.image?.src ?? project.directory + section.asset + '.svg', retry);
-      return <div key={section.asset} data-copy={responsiveCopy ? true : undefined}
+      return <div key={section.asset}
         className={isFooter ? 'showcase-section showcase-footer' : 'showcase-section'}>
       {section.comparison ? <SkyGardenCompare comparison={section.comparison} locale={locale} enabled={settled && !closing}/> :
       section.mockup ? <ShowcaseMockup mockup={section.mockup} stageHeight={section.height} alt={section.alt}
@@ -196,14 +215,13 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         sizes={section.image?.srcSet ? '100vw' : undefined}
         width={1920} height={section.height} loading={index === 0 ? 'eager' : 'lazy'}
         fetchPriority={index === 0 ? 'high' : undefined} decoding="async"
-        alt={responsiveCopy ? '' : section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
+        alt={section.alt} lang="ko" onError={() => setFailed(prev => prev.includes(section.asset) ? prev : [...prev, section.asset])}/>}
       {project.slug==='for-me' && isForMeScene(section.asset) && !failed.includes(section.asset) && <ForMeMotion key={retry} scene={section.asset}
         height={section.height} directory={project.directory} enabled={settled && !closing} reduce={reduce}/>}
       {section.clips?.map(({asset,smallAsset,x,y,width,height})=><ShowcaseClip key={asset}
         src={project.directory+asset} smallSrc={smallAsset ? project.directory+smallAsset : undefined}
         enabled={settled && !closing} reduce={reduce}
         style={{left:x/1920*100+'%',top:y/section.height*100+'%',width:width/1920*100+'%',height:height/section.height*100+'%'}}/>)}
-      {section.paragraphs && <div className="sr-only" lang="ko">{responsiveCopy && <h2>{section.alt}</h2>}{section.paragraphs.map(p => <p key={p}>{p}</p>)}</div>}
       {failed.includes(section.asset) && <button type="button" className="showcase-retry" onClick={() => {
         setFailed(prev => prev.filter(asset => asset !== section.asset));
         setRetries(prev => ({...prev, [section.asset]:(prev[section.asset] || 0)+1}));
@@ -212,14 +230,6 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
-      {section.links && <nav className="showcase-external-links" data-compact={section.compactLinks || undefined}
-        inert={!settled || closing} aria-label={en?'Project links':'프로젝트 링크'}>
-        {section.links.map(({href,label,x,y,width,height})=><a href={href} key={href}
-          target="_blank" rel="noreferrer"
-          style={{'--link-right':(1920-x-width)/1920*100+'%', '--link-top':(y+height/2)/section.height*100+'%', '--link-width':width/1920*100+'%'} as CSSProperties}>
-          <span>{label}</span>
-        </a>)}
-      </nav>}
       {isFooter && topButton}
       </div>;
     })}
