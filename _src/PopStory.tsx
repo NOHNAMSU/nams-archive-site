@@ -5,12 +5,12 @@ import {popShowcase} from './showcases';
 
 const dir = popShowcase.directory;
 const corporate = {
-  poster:dir+'corporate-matte.webp', duration:40,
+  poster:dir+'corporate-gambit.webp', duration:40,
   screen:{x:314,y:193,width:1291,height:733,clip:'inset(0 round .7% / 1.23%)'},
   panels:[2450,3240,3927].map((height,i)=>({src:dir+'corporate-'+(i+1)+'.webp',width:1920,height})),
 };
 const phone = {
-  poster:dir+'queen-matte.webp', phone:true, duration:32,
+  poster:dir+'queen-gambit.webp', phone:true, duration:32,
   screen:{x:328,y:112,width:400,height:672*400/306,insetTop:32*400/306,clip:'inset(0 round 12% / 5.5%)'},
   panels:[3100,3100,3506].map((height,i)=>({src:dir+'chess-'+(i+1)+'.webp',width:780,height})),
 };
