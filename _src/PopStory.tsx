@@ -5,12 +5,12 @@ import {popShowcase} from './showcases';
 
 const dir = popShowcase.directory;
 const corporate = {
-  poster:dir+'corporate-studio.webp', duration:40,
+  poster:dir+'corporate-matte.webp', duration:40,
   screen:{x:314,y:193,width:1291,height:733,clip:'inset(0 round .7% / 1.23%)'},
   panels:[2450,3240,3927].map((height,i)=>({src:dir+'corporate-'+(i+1)+'.webp',width:1920,height})),
 };
 const phone = {
-  poster:dir+'queen-studio.webp', phone:true, duration:32,
+  poster:dir+'queen-matte.webp', phone:true, duration:32,
   screen:{x:328,y:112,width:400,height:672*400/306,insetTop:32*400/306,clip:'inset(0 round 12% / 5.5%)'},
   panels:[3100,3100,3506].map((height,i)=>({src:dir+'chess-'+(i+1)+'.webp',width:780,height})),
 };
@@ -80,10 +80,9 @@ export function PopStory({en,enabled,reduce}:{en:boolean; enabled:boolean; reduc
         </dl>
       </div>
       <div>
-        <h3>{en?'From a brand brief to a virtual exhibition':'브랜드의 기획에서 관람객의 체험까지'}</h3>
         <p>{en?'POP-ING brings pop-up exhibitions online. Brands choose a format and request a space on the business site. Visitors explore the Christmas edition, CHESS GAMBIT, on their phones and step inside a chessboard in 3D.':'POP-ING은 브랜드가 온라인 팝업 전시를 여는 서비스입니다. 기업은 웹사이트에서 전시 방식을 비교하고 공간을 문의합니다. 관람객은 모바일에서 크리스마스 전시 CHESS GAMBIT을 미리 보고, 3D 체스판 위를 직접 걸으며 작품을 만납니다.'}</p>
         <nav aria-label={en?'Project links':'프로젝트 링크'}>
-          {labels.map((label,i)=><a href={destinations[i]} key={label} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a>)}
+          {labels.map((label,i)=><a href={destinations[i]} key={label} target="_blank" rel="noreferrer">{label}</a>)}
         </nav>
       </div>
     </section>
@@ -94,13 +93,9 @@ export function PopStory({en,enabled,reduce}:{en:boolean; enabled:boolean; reduc
     <section className="pop-grid pop-spatial">
       <h2>Spatial experience</h2>
       <div>
-        <h3>{en?'Inside CHESS GAMBIT':'체스판 위에 펼쳐지는 CHESS GAMBIT'}</h3>
         <p>{en?'The circular hall is the starting point. A checkerboard floor leads visitors past towering chess pieces to illustrated walls and a stage wrapped in red and green.':'원형 홀을 중심으로 체스판의 흑백 격자를 따라 전시 공간을 배치했습니다. 멀리서 보이던 체스 말 사이를 지나면 캐릭터 일러스트와 선물 상자로 꾸민 무대가 눈앞에 펼쳐집니다.'}</p>
       </div>
     </section>
     <Gallery en={en}/>
-    <a className="pop-visit" href={destinations[2]} target="_blank" rel="noreferrer">
-      {en?'Explore CHESS GAMBIT in 3D':'CHESS GAMBIT 3D 전시 입장'} <span aria-hidden="true">↗</span>
-    </a>
   </article>;
 }

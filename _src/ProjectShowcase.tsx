@@ -209,7 +209,6 @@ export function ProjectShowcase({visit, locale, onClose, onExit, trigger}: Props
         setRetries(prev => ({...prev, [section.asset]:(prev[section.asset] || 0)+1}));
       }}>
         {en ? 'Retry image' : '이미지 다시 불러오기'}</button>}
-      {project.slug === 'pop-ing' && <h1 className="pop-wordmark">POP-ING</h1>}
       {index === 0 && project.controls.map(({x,y,width}, i) => <button type="button" key={i}
         className="showcase-control" style={{'--control-x':x/1920*100+'%', '--control-y':y/section.height*100+'%', width:width/1920*100+'%'} as CSSProperties}
         disabled={!settled || closing} onClick={onClose} aria-label={i === 0 ? (en ? 'Return to Work' : 'Work 목록으로 돌아가기') : (en ? 'Close showcase' : '쇼케이스 닫기')}/>)}
