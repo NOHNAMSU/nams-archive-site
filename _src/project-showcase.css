@@ -105,6 +105,14 @@ dialog.project-showcase {
 }
 [data-project="pocket-gentle-monster"] .showcase-end { padding-top: 9.427083vw; }
 .showcase-end .foot { position: relative; }
+/* The showcase is portaled outside #archive, which normally supplies the footer inset. */
+@media (min-width:701px) {
+  .showcase-end .foot {
+    --page-edge:4.6875vw;
+    min-height:80px;
+    padding-bottom:max(16px,1.25vw);
+  }
+}
 .showcase-footer {
   min-height: 64px;
   background: #111;

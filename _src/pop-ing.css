@@ -1,11 +1,3 @@
-/* The showcase is portaled outside #archive, which normally supplies the footer inset. */
-@media (min-width:701px) {
-  [data-project="pop-ing"] .showcase-end .foot {
-    --page-edge:4.6875vw;
-    min-height:80px;
-    padding-bottom:max(16px,1.25vw);
-  }
-}
 [data-project="pop-ing"] > .showcase-section {
   overflow:hidden;
   background:#100e0d;
